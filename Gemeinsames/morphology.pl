@@ -67,7 +67,7 @@ suffix_wait_condition([C|Cs],(C;Rest)) :- suffix_wait_condition(Cs,Rest).
 suffix_stem_choice(Affix,VStems,Stem) :-
   findall(S-Fields-Row,
     (suffix_table(fin,_,Fields,Description,Rows),member(Row,Rows),
-     copyFS(Affix-VStems,A-V),add_to(Description,A),
+     A=Affix,V=VStems,add_to(Description,A),
      suffix_field_nodes(Fields,A,Nodes),suffix_assign_row(Nodes,Row),
      morphology_stem(A,V,Chosen),get_type(Chosen,a_ S),ground(S)),
     Found),sort(Found,Choices),Choices=[_|_],

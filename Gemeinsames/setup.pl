@@ -11,6 +11,15 @@
 % Das Lexikon wird so weit wie möglich gecacht.
 :- ale_flag(lex_stem_cache,_,on).
 
+% Der übersetzte Code für Typ-Promotion und Unifikation wird auf der Platte
+% gecacht (Standard: ~/.cache/trale-sig) und bei unveränderter Signatur
+% geladen statt neu übersetzt. Abschalten mit off, anderes Verzeichnis mit
+% :- ale_flag(sig_cache,_,'/pfad/zum/verzeichnis').
+:- ale_flag(sig_cache,_,on).
+
+% Am Ende des Ladens die gesamte Ladezeit der Grammatik ausgeben.
+:- ale_flag(grammar_load_time,_,on).
+
 % Zeige alle morphologischen Formen, die über Lexikoneregeln erzeugt werden.
 % In Kapiteln kann Ausgabe von Flexionsmerkmalen konfiguriert werden.
 % Pro Kapitel einschalten.
