@@ -161,6 +161,12 @@ mitarbeiters ---> @noun(gen,              mas,sg,mitarbeiter_rel,human).
 mitarbeiter  ---> @noun(nom_or_gen_or_acc,mas,pl,mitarbeiter_rel,human).
 mitarbeitern ---> @noun(dat,              mas,pl,mitarbeiter_rel,human).
 
+montag   ---> @noun(nom_or_dat_or_acc,mas,sg,montag_rel,time).
+montags  ---> @noun(gen,              mas,sg,montag_rel,time).
+montage  ---> @noun(nom_or_gen_or_acc,mas,pl,montag_rel,time).
+montagen ---> @noun(dat,              mas,pl,montag_rel,time).
+
+
 mörder  ---> @noun(nom_or_dat_or_acc,mas,sg,mörder_rel,human).
 mörders ---> @noun(gen,              mas,sg,mörder_rel,human).
 mörder  ---> @noun(nom_or_gen_or_acc,mas,pl,mörder_rel,human).
@@ -1181,6 +1187,9 @@ zu  ---> @comp_prep(zu_pform, dat).
 
 in ---> @location_noun_mod_prep(in_rel).
 in ---> @location_verb_mod_prep(in_rel).
+
+% an einem Montag
+an ---> @location_verb_mod_prep(an_rel).
 
 
 
