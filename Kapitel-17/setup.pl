@@ -126,6 +126,18 @@ generator_phrase_selector_required(zu_infinitive,
 % TDL signature input; TRALE supplies missing least upper bounds.
 :- ale_flag(subintro,_,file).
 
+% Gym-Sätze (ts_gym/8 in test_items_gym.pl) in Testläufen:
+% raw = nur in Läufen ohne Generierungs-Constraints (Standard), on = immer, off = nie.
+:- ale_flag(gym_items,_,raw).
+
+% Allgemeinste Erfüller der Typen beim Übersetzen berechnen (offline) statt
+% Typ-Constraints zur Laufzeit an jedem Knoten durchzusetzen (online).
+% Parse-Suite (343 Sätze, seriell): Summe 2:55 -> 1:17, langsamster Satz
+% 4,41 -> 1,87 s (246), kein Satz mehr über 2 s; Analysen, Kanten (14978)
+% und alle 223 Analysedateien (Bäume, MRS) identisch. Generierung 1067/1068
+% identisch, kaum schneller. Laden kalt 42,5 -> 36,0 s, warm unverändert.
+:- ale_flag(mgsat,_,offline).
+
 % feature hiding and ordering
 % Inspection-only carrier for existing irregular agreement.
 hidden_feat(agreement_generator_).
@@ -1268,3 +1280,19 @@ generator_mother_full([synsem,nonloc]).
 % und inkohärentes Vorfeld unterscheiden sich in SLASH, bis der Füller
 % kombiniert ist (Items 182, 232).
 generator_unique_surface_results.
+
+% Variantenpacken (generator_variants.pl): Eine fertige Kante mit derselben
+% Abdeckung und derselben Mutter-AVM wie eine gespeicherte, aber mit anderen
+% Wörtern (z. B. "der von jedem Kind gekannte Mann" / "der Mann, der von jedem
+% Kind gekannt wird") wird zurückgestellt; generiert wird nur mit der
+% gespeicherten weiter. Zum Schluss laufen die zurückgestellten Kanten noch
+% einmal über die Agenda, aber nur in Kombinationen, die in einer
+% Ergebnisableitung vorkommen. RELS/HCONS (Reihenfolge folgt den Wörtern) und
+% WEIGHT (Zeichenzahl auf sign) werden nicht verglichen, wclass unter SYNSEM
+% schon. 'on' wirkt nur im Rohlauf (ohne Soft-Constraints): ganze Suite
+% 289 -> 186 min CPU, gleiche Sätze und Strafpunkte. 'always' packt auch mit
+% Constraints (ebenfalls exakt, aber dort ohne Zeitgewinn).
+generator_variant_packing(on).
+generator_variant_ignore(rels).
+generator_variant_ignore(hcons).
+generator_variant_ignore(weight).
