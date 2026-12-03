@@ -200,13 +200,22 @@ head_adjunct_phrase *>
 
 
 
+/*
+Das wird nicht mehr gebraucht, weil v_trace das ohnehin aus der Signatur bekommt. 01.12.2026
+Für die Core-Grammar ist das anders, denn das Dänische kann Elemente in SPR haben, also auch bei der Verbspur.
 
 % Entweder in rules.pl spr_h nur für nomina und Determinatoren spezifizieren, oder hier sagen, dass
 % Verbspuren keinen Specifier haben. Das kommt sonst erst, wenn das Verb in Initialstellung mit dem
 % Rest kombiniert wird. Das bedeutet, dass beliebig viele Elemente mit der Verbspur als Spezifikator
 % kombiniert werden könnten.
+
 (phon:[],
  synsem:loc:cat:head:verb) *> synsem:loc:cat:spr:list_of_spirits.
+
+% besser
+v_trace *> synsem:loc:cat:spr:list_of_spirits.
+
+*/
 
 
 head_specifier_phrase *>
