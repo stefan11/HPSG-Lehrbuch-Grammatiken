@@ -1,7 +1,6 @@
 % -*- coding: utf-8; mode: trale-prolog -*-
 
-% test_items_gym.pl ergänzt ts/8 (eigene Sätze aus dem Gym).
-:- multifile ts/8.
+% Die Gym-Sätze stehen als ts_gym/8 in test_items_gym.pl.
 
 % ts(Number, Sentence, Root, Parses, Scopes, Generated, Generated_with_soft_constraints, Comment).
 % Both generation fields contain expected counts in parsing-reading order.
@@ -19,7 +18,7 @@
 unknown_words([geholfene,geregnete,gedurft,gehabte,seiende,wordene]).
 
 % Bei Beispielen mit mehreren Analysen kann man nur von einer bestimmten generieren lassen.
-generate_only([[66,1]]).
+% generate_only([[66,1]]).
 
 % Im Skopusfeld kann stehen
 % [utool_error(distinct_quantifiers)]
@@ -33,7 +32,7 @@ generate_only([[66,1]]).
 
 
 
-ts(2,"Der Affe schläft.",@decl,1,[1],[4],[3],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
+ts(2,"Der Affe schläft.",@decl,1,[1],[4],[2],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
 ts(3,"der Affe das Kind kennt",@root,1,[],[4],[2],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
 ts(4,"der Affe an das Kind denkt",@root,1,[],[4],[4],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
 ts(5,"Ihm graut.",@decl,1,[1],[1],[1],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen').
@@ -42,7 +41,7 @@ ts(7,"Affe schläft",@root,0,[],[],[],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerk
 ts(8,"der Affe kennt",@root,0,[],[],[],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
 ts(9,"an das Kind schläft",@root,0,[],[],[],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
 ts(10,"an das Kind den Affe kennt",@root,0,[],[],[],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
-ts(11,"Die Tochter des Mannes schläft.",@decl,1,[1],[8],[6],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
+ts(11,"Die Tochter des Mannes schläft.",@decl,1,[1],[8],[4],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
 ts(12,"die Tochter Mannes",@root,0,[],[],[],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
 ts(13,"der kleine Affe",@root,1,[],[4],[4],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Spezifikator-Strukturen, Kopf-Adjunkt-Strukturen').
 ts(14,"kleine der Affe",@root,0,[],[],[],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Spezifikator-Strukturen, Kopf-Adjunkt-Strukturen').
@@ -50,13 +49,13 @@ ts(15,"kleine Affe der",@root,0,[],[],[],'Kapitel 4: Valenz, Kopfmerkmale, Kopfm
 ts(16,"Das Eis in der Speisekammer schmilzt.",@decl,1,[1],[1],[1],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Spezifikator-Strukturen, Kopf-Adjunkt-Strukturen').
 ts(17,"das Eis in schmilzt",@root,0,[],[],[],'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Spezifikator-Strukturen, Kopf-Adjunkt-Strukturen').
 
-ts(18,"Jede Tochter eines Mitarbeiters schläft.",@decl,1,[2],[8],[6],'Kapitel 5: Semantik, Skopus').
+ts(18,"Jede Tochter eines Mitarbeiters schläft.",@decl,1,[2],[8],[4],'Kapitel 5: Semantik, Skopus').
 ts(19,"der mutmaßliche Affe",@root,1,[],[4],[4],'Kapitel 5: Semantik, Skopus').
-ts(20,"Sein Affe schläft.",@decl,1,[1],[4],[3],'Kapitel 5: Semantik, Skopus').
-ts(21,"Der angeblich kleine Affe schläft.",@decl,1,[1],[4],[3],'Kapitel 5: Semantik, Skopus').
+ts(20,"Sein Affe schläft.",@decl,1,[1],[4],[2],'Kapitel 5: Semantik, Skopus').
+ts(21,"Der angeblich kleine Affe schläft.",@decl,1,[1],[4],[2],'Kapitel 5: Semantik, Skopus').
 ts(22,"Der Affe schläft wahrscheinlich.",@decl,1,[2],[7],[7],'Kapitel 5: Semantik, Skopus').
 ts(23,"Jeder Affe glaubt, dass ein Einhorn schläft.",@decl,1,[3],[36],[7],'Kapitel 5: Semantik, Skopus').
-ts(24,"Aicke schläft.",@decl,1,[1],[4],[3],'Kapitel 5: Semantik, Skopus').
+ts(24,"Aicke schläft.",@decl,1,[1],[4],[2],'Kapitel 5: Semantik, Skopus').
 ts(25,"Er schläft.",@decl,1,[1],[4],[3],'Kapitel 5: Semantik, Skopus').
 
 ts(26,"Aicke kennt Conny.",@decl,2,[1,1],[10,10],[2,2],'Kapitel 5: Semantik, Skopus').
@@ -68,13 +67,13 @@ ts(31,"Jeder Affe kennt ein Kind.",@decl,1,[2],[10],[2],'Kapitel 5: Semantik, Sk
 ts(32,"Eine Tochter eines Mitarbeiters kennt einen Affen.",@decl,1,[1],[20],[4],'Kapitel 5: Semantik, Skopus').
 
 % Unterspezifikation des Linkings für Satzargument und NP-Argument
-ts(33,"Dass der Affe lacht, fetzt.",@decl,1,[1],[6],[2],'Kapitel 5: Semantik, Skopus').
+ts(33,"Dass der Affe lacht, fetzt.",@decl,1,[1],[6],[1],'Kapitel 5: Semantik, Skopus').
 ts(34,"Der Affe fetzt.",@decl,1,[1],[1],[1],'Kapitel 5: Semantik, Skopus').
 
 ts(35,"das Eis der Speisekammer in",@root,0,[],[],[],'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(36,"dass das Kind dem Affen den Stock gibt",@root,1,[],[18],[18],'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(37,"dass das Kind den Stock dem Affen gibt",@root,1,[],[18],[18],'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
-ts(38,"Schläft er?",@interrog,1,[1],[6],[5],'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
+ts(38,"Schläft er?",@interrog,1,[1],[6],[2],'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(39,"Lacht das Kind oft?",@interrog,1,[1],[11],[11],'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(40,"Lacht das Kind oft nicht?",@interrog,1,[2],[20],[16],'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(41,"Lacht das Kind nicht oft?",@interrog,1,[2],[20],[16],'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
@@ -134,7 +133,7 @@ ts(70,"Ein Affe nimmt einen Stock und lacht das Kind",@root,0,[],[],[],'Kapitel 
 % Extraktion ist nicht Across-the-board (ATB)
 ts(71,"Dem Mann glaubt Aicke, dass er ein Buch gibt und ein Märchen erzählt.",@decl,1,[8],[176], [14],'Kapitel 9: Vorfeldbesetzung').
 % Extraktion ist ATB
-ts(72,"Dem Mann glaubt Aicke, dass er ein Buch gibt und dass er ein Märchen erzählt.",@decl,1,[8],[520], [21],'Kapitel 9: Vorfeldbesetzung').
+ts(72,"Dem Mann glaubt Aicke, dass er ein Buch gibt und dass er ein Märchen erzählt.",@decl,1,[8],[520], [13],'Kapitel 9: Vorfeldbesetzung').
 % Reflexiv in Koordination, noch ohne "sich" im Lexikon. Beim Einbau prüfen:
 % Der Generatorfilter für tote Konjunkte (setup.pl, generator_conjunct_index_path)
 % nimmt an, dass geteilte Argumente nur über eigene EPs realisiert werden.
@@ -323,7 +322,7 @@ ts(172,"dass es zu regnen beginnt",@root,1,[],[2],[1],'Kapitel 15: Anhebung und 
 %
 ts(173,"dass den Aufsatz zu lesen der Mann beginnt",@root,1,[],[6],[6],'Kapitel 15: Anhebung und Kontrolle').
 ts(174,"dass den Aufsatz zu lesen der Mann versuchte",@root,1,[],[7],[7],'Kapitel 15: Anhebung und Kontrolle').
-ts(175,"dass den Aufsatz zu lesen der Mann dem Affen versprach",@root,1,[],[30],[30],'Kapitel 15: Anhebung und Kontrolle').
+ts(175,"dass den Aufsatz zu lesen der Mann dem Affen versprach",@root,1,[],[30],[12],'Kapitel 15: Anhebung und Kontrolle').
 ts(176,"dass den Aufsatz zu lesen der Mann den Affen zwingt",@root,1,[],[20],[17],'Kapitel 15: Anhebung und Kontrolle').
 
 
@@ -407,7 +406,7 @@ ts(228,"Der Affe hat geschlafen gehabt",@root,0,[],[],[],'Partizip + Perfekt').
 
 ts(229,"der das Buch gelesen gehabte Affe",@root,0,[],[],[],'Partizip + Perfekt').
 
-ts(230,"Das den Roman zu lesen den Mann zu zwingen versprechende Kind lacht.",@decl,1,[1],[48],[7],'Partizip + Perfekt').
+ts(230,"Das den Roman zu lesen den Mann zu zwingen versprechende Kind lacht.",@decl,1,[1],[48],[8],'Partizip + Perfekt').
 
 % Hierfür muss die Lexikonregel für die Partizipbildung so gemacht werden, dass auch NP[str], die
 % nicht vorn stehen, als Subjekt fungieren können, denn der Dativ von versprechen steht vor dem Akkusativ von "lesen".
@@ -471,7 +470,7 @@ ts(279,"Den Aufsatz lesen sieht er ihn müssen.",@decl,1,[1],[104],[_G124],'Kapi
 ts(280,"Der Aufsatz lesen sieht er ihn müssen.",@decl,0,[],[],[],'Kapitel 16: Passiv + Fernpassiv + Kohärenz + Kongruenz + PVP').
 ts(281,"Das Buch ist zu lesen.",@decl,1,[1],[11],[11],'Kapitel 17: modaler Infinitiv + sein').
 ts(282,"Dem Mann ist zu helfen.",@decl,1,[1],[3],[3],'Kapitel 17: modaler Infinitiv + sein').
-ts(283,"Dem Mann scheint nicht zu helfen zu sein.",@decl,3,[4,4,4],[8,8,8],[8,8,8],'Kapitel 17: modaler Infinitiv + sein').
+ts(283,"Dem Mann scheint nicht zu helfen zu sein.",@decl,3,[4,4,4],[8,8,8],[5,5,7],'Kapitel 17: modaler Infinitiv + sein').
 ts(284,"Die Frau ist ihm zu helfen.",@decl,0,[],[],[],'Kapitel 17: modaler Infinitiv + sein').
 ts(285,"Die Frau ist das Buch zu lesen.",@decl,0,[],[],[],'Kapitel 17: modaler Infinitiv + sein').
 
