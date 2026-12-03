@@ -6,6 +6,7 @@
 % Phrases sum their immediate daughters; empty signs contribute zero.
 
 :- multifile '*>'/2.
+:- discontiguous '*>'/2.
 :- multifile if/2.
 :- discontiguous if/2.
 
