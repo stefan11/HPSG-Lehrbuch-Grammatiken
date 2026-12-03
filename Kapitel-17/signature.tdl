@@ -811,6 +811,7 @@ mann_rel         := arg0_relation.
 mädchen_rel      := arg0_relation.
 märchen_rel      := arg0_relation.
 mitarbeiter_rel  := arg0_relation.
+montag_rel       := arg0_relation.
 mörder_rel       := arg0_relation.
 roman_rel        := arg0_relation.
 speisekammer_rel := arg0_relation.
@@ -828,14 +829,15 @@ named_rel := arg0_relation & [
 
 regnen_rel := arg0_relation.
 
-temporal_rel :< arg1_relation.
 
-gestern_rel := temporal_rel.
-heute_rel   := temporal_rel.
-jetzt_rel   := temporal_rel.
-morgen_rel  := temporal_rel.
+temporal_arg1_rel :< arg1_relation.
 
-frequency_rel :< temporal_rel.
+gestern_rel := temporal_arg1_rel.
+heute_rel   := temporal_arg1_rel.
+jetzt_rel   := temporal_arg1_rel.
+morgen_rel  := temporal_arg1_rel.
+
+frequency_rel :< temporal_arg1_rel.
 
 immer_rel   := frequency_rel.
 oft_rel     := frequency_rel.
@@ -1080,9 +1082,21 @@ besitzen_rel  := verbal_arg012_relation.
 
 gelingen_rel  := verbal_arg012_relation.
 
-locative_rel :< arg12_relation.
 
-in_rel       :< locative_rel.
+locative_or_temporal_arg12_rel :< arg12_relation.
+
+locative_arg12_rel :< locative_or_temporal_arg12_rel.
+
+temporal_arg12_rel :< locative_or_temporal_arg12_rel.
+
+
+in_rel       :< locative_arg12_rel.
+
+; an der Wand / an einem Montag 
+an_rel          :< locative_or_temporal_arg12_rel.
+an_temporal_rel := an_rel & temporal_arg12_rel.
+an_locative_rel := an_rel & locative_arg12_rel.
+
 
 bild_rel    := arg02_relation.
 tochter_rel := arg02_relation.
