@@ -347,9 +347,12 @@ lp_rule('matrix dative < embedded object',
 % A single violation equals the generation budget and is therefore allowed;
 % another positive cost (eg animate < inanimate) can put the analysis over budget.
 lp_rule('short nominative < gen/dat/acc',
-        (loc:cat:head:(noun,case:(case_type:str,morph_case:nom)),
+        (loc:cat:head:(noun,
+                       case:(case_type:str,
+                             morph_case:nom)),
          wclass:short),
-        loc:cat:head:(noun,case:morph_case:gen_or_dat_or_acc),
+        loc:cat:head:(noun,
+                      case:morph_case:gen_or_dat_or_acc),
         [apply(generation),penalty(84)]).
 
 % Claude, 27.11.: Schwache Pronomen vor vollen NPs (Wackernagel).
@@ -366,26 +369,62 @@ lp_rule('short nominative < gen/dat/acc',
 %  ? zu lesen verspricht jemand ihm den aufsatz (Bewertung 10)
 % ?* er zwingt den aufsatz ihn zu lesen
 lp_rule('pronoun < NP[nom]',
-        (loc:cat:head:(noun,case:morph_case:gen_or_dat_or_acc),
+        (loc:cat:head:(noun,
+                       case:morph_case:gen_or_dat_or_acc),
          wclass:short),
-        (loc:cat:head:(noun,case:morph_case:nom),
+        (loc:cat:head:(noun,
+                       case:morph_cas e:nom),
          wclass:nonshort),
         [apply(generation),penalty(33)]).
 
 lp_rule('pronoun < NP[obl]',
-        (loc:cat:head:(noun,case:morph_case:gen_or_dat_or_acc),
+        (loc:cat:head:(noun,
+                       case:morph_case:gen_or_dat_or_acc),
          wclass:short),
-        (loc:cat:head:(noun,case:morph_case:gen_or_dat_or_acc),
+        (loc:cat:head:(noun,
+                       case:morph_case:gen_or_dat_or_acc),
          wclass:nonshort),
         [apply(generation),penalty(66)]).
 
 % Claude, 27.11.: Pronomen vor Satznegation. "nicht er" geht nur als
 % Konstituentennegation.
 % ?* oft gibt nicht er den stock dem affen   (bisher 22 Punkte)
+% Fit an der Neubewertung vom 03.12.: 44 -> 101 (eine Verletzung über das Budget).
 lp_rule('pronoun < nicht',
         (loc:cat:head:noun,
          wclass:short),
         loc:cont:key:nicht_rel,
+        [domain(adjunct_argument),apply(generation),penalty(101)]).
+
+% Claude, 03.12.: Satznegation steht hinter definiten und gegebenen Argumenten.
+% Eine definite NP nach "nicht" ergibt Konstituentennegation (Kontrastakzent,
+% sondern-Fortsetzung). Pronomen bestraft schon 'pronoun < nicht'.
+% Definitheit: SYNSEM:DEFINITENESS (signature.tdl, le_macros.pl).
+%   ?* er gibt nicht dem Affen den Stock oft
+%      er gibt dem Affen den Stock nicht oft
+% Fit an der Neubewertung vom 03.12. (alle 69 Sätze 80-100): schon eine Verletzung
+% muss über das Budget, also 101.
+lp_rule('definite NP < nicht',
+        (loc:cat:head:noun,
+         definiteness:definite,
+         wclass:nonshort),
+        loc:cont:key:nicht_rel,
+        [domain(adjunct_argument),apply(generation),penalty(101)]).
+
+% Claude, 03.12.: Die Agens-von-PP verhält sich wie ein Subjekt.
+%   ?* den Stock gegeben bekommt der Affe nicht von ihm oft
+% Fit 03.12.: mindestens 35 ("gelacht wird nicht oft von ihm").
+lp_rule('von-PP < nicht',
+        loc:cat:head:(prep,pform:von_pform),
+        loc:cont:key:nicht_rel,
+        [domain(adjunct_argument),apply(generation),penalty(35)]).
+
+% Claude, 03.12.: Schwache Pronomen stehen vor Frequenzadverbien (Wackernagel).
+%   ?* den Stock gibt dem Affen nicht oft er
+lp_rule('pronoun < oft',
+        (loc:cat:head:noun,
+         wclass:short),
+        loc:cont:key:frequency_rel,
         [domain(adjunct_argument),apply(generation),penalty(44)]).
 
 % Noch nicht umgesetzt: definit < indefinit. Die bewerteten Paare im

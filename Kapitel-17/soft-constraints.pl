@@ -329,20 +329,91 @@ soft_constraint('pronoun nominative in fronted VP',
      head_dtr:synsem:loc:cat:head:vform:non_fin),
     [apply(generation),penalty(33)]).
 
-% Claude, 27.11.: Ein Hilfsverb (Perfekt, Passiv, Futur) ist mit vorangestellt, und ein
+% Ein Hilfsverb (Perfekt, Passiv, Futur) ist mit vorangestellt, und ein
 % weiteres Verb bleibt allein in der rechten Satzklammer.
-% * von ihm gelesen werden wird der aufsatz dürfen
-% * dem affen der aufsatz geschenkt worden wird sein
+%
+% * Von ihm gelesen werden wird der Aufsatz dürfen
+% * Dem Affen der Aufsatz geschenkt worden wird sein
+%
 % Vorangestellte Modalverben (lachen können wird er wollen) zählen nicht.
+%
 soft_constraint('stranded verb after fronted auxiliary',
-    ((head_cluster_phrase;head_complement_phrase),
+    (head_cluster_phrase,
+     % ;head_complement_phrase), % auch für inkohärente Konstruktionen? Geliebt zu werden hat Klaus versprochen
      head_dtr:phon:ne_list,
      non_head_dtrs:hd:synsem:(trace:extraction,
-                              loc:cat:head:(verb,aux:plus))),
+                              loc:cat:head:(verb,
+                                            aux:plus))),
     [apply(generation),penalty(44)]).
 
-% Claude, 27.11.: Passiv allgemein ganz leicht (werden, bekommen), unabhängig von der von-PP.
+% Passiv allgemein ganz leicht (werden, bekommen), unabhängig von der von-PP.
 soft_constraint('passive',
-    (intro_complex_sign_dtr,
-     dtr:(agentive_passive_aux_verb;dative_passive_aux_verb)),
+    dtr:passive_aux_verb,
     [apply(generation),penalty(11)]).
+
+
+% Verbales Vorfeld mit leerem oder zu schwachem Mittelfeld (Gym 03.12.,
+% Rohlauf DIAG-off: 1056 bewertete Sätze mit leerem Mittelfeld, 1049 schlecht).
+% Ist der Rest hinter dem finiten Verb ganz leer, greift '* (P)VP V1 _' (89).
+% (a) Hinter dem finiten Verb stehen nur noch Verben (Verbalkomplex):
+%   * Ihm geholfen hat zu werden.
+%   * Dem Mann nicht zu helfen scheint zu sein.
+%   * Der Kran repariert ist gewesen.
+% Fit: >= 79 (Grundwerte bis 22), kein gut bewerteter Satz betroffen.
+soft_constraint('verbal fronting with empty Mittelfeld',
+    (head_filler_phrase,
+     non_head_dtrs:hd:synsem:loc:cat:head:verb,
+     head_dtr:(phon:tl:ne_list,
+               non_head_dtrs:hd:(head_cluster_phrase;word_or_v_trace))),
+    [apply(generation),penalty(89)]).
+
+% (b) Das Mittelfeld besteht nur aus einem einwortigen Adjunkt:
+%   * Dem Mann zu helfen zu sein scheint nicht.         (55)
+%   * Dem Mann zu helfen scheint nicht zu sein.         (70)
+%     Dem Mann zu helfen zu sein scheint in dieser Woche nicht.  (besser)
+%     Zu helfen zu sein scheint dem Mann nicht.         (30)
+% Fit: >= 90 (Grundwert des 55ers: 11). Ersetzt die beiden 283-Constraints.
+soft_constraint('verbal fronting with one-word Mittelfeld',
+    (head_filler_phrase,
+     non_head_dtrs:hd:synsem:loc:cat:head:verb,
+     head_dtr:non_head_dtrs:hd:(head_adjunct_phrase,
+                                non_head_dtrs:hd:phon:(ne_list,tl:e_list),
+                                head_dtr:(head_cluster_phrase;word_or_v_trace))),
+    [apply(generation),penalty(90)]).
+
+/*
+
+% Rezipientenpassiv mit geben ist bei menschlichem Empfänger schlecht, mit
+% schenken oder herausgeben gut:
+%   * Er bekommt das Buch gegeben.
+%     Er bekam das Brot durchs Fenster herausgegeben.
+% Hentschel & Weydt, Das leidige bekommen-Passiv (nach Eroms 1978:
+% Archilexem-Charakter von geben; bekommen ist die Konverse von geben, die
+% Erweiterung mit gegeben ist überflüssig). Mit tierischem Empfänger ist es
+% spielerisch und besser (Stefan, 03.12.):
+%     Der Affe bekommt den Stock gegeben.
+% Das Hilfsverb teilt CONT mit dem Partizip und sieht dessen KEY. Der Empfänger
+% ist das Subjekt von bekommen, bei geben das vierte ARG-ST-Element (VP,
+% Akkusativ, von-PP, Subjekt); die Dativstelle von geben selbst ist nur
+% agentive. Pronomen der 3. Person ("er") haben keine Sorte und bleiben
+% unbestimmt. Nur Generierung.
+soft_constraint('geben in bekommen passive',
+    (dative_passive_aux_verb,
+     synsem:loc:cat:arg_st:(hd:arg:loc:cont:key:geben_rel,
+                            tl:tl:tl:hd:arg:loc:cont:ind:sort:human)),
+    [apply(generation),penalty(89)]).
+
+*/
+               
+% Rezipientenpassiv zweistelliger Dativverben wird nicht von allen akzeptiert, daher nur leicht:
+%
+%   ? Ich bekomme von der Frau geholfen.
+%     Ich bekomme den Aufsatz geschenkt.
+%
+% Das Partizip hat dann nur zwei COMPS-Elemente (Dativ-NP und optionale
+% von-PP); bei ditransitiven Verben kommt das Akkusativobjekt hinzu.
+%
+soft_constraint('bekommen passive of dative-only verb',
+    (dative_passive_aux_verb,
+     synsem:loc:cat:arg_st:hd:arg:loc:cat:comps:tl:tl:e_list),
+    [apply(generation),penalty(22)]).
