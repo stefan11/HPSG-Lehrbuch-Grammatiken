@@ -80,7 +80,7 @@ lp_rule('belebt < unbelebt',
              cont:ind:sort:agentive),
         loc:(cat:head:(noun;prep),
              cont:ind:sort:non_agentive),
-        [apply(both),penalty(22),reward(22)]).
+        [apply(both),penalty(17),reward(22)]).
 
 
 
@@ -250,7 +250,7 @@ lp_rule('NP[nom, matrix] < NP[acc, embedded]',
                selected(arg:loc:cat:head:verb,
                         [arg,loc,cat,comps]),
                [arg]),
-         apply(generation), penalty(80)]).
+         apply(generation), penalty(72)]).
 
 
 % ?  Lässt den Mann der Affe den Kran reparieren?
@@ -279,7 +279,7 @@ lp_rule('NP[nom, matrix] < NP[acc, embedded subject]',
                         [arg,loc,cat,head,subj]),
                [arg]),
          apply(generation),
-         penalty(80)]).
+         penalty(90)]).
 
 
 % Prefer the embedded subject before its object in an AcI construction.
@@ -333,7 +333,7 @@ lp_rule('matrix dative < embedded object',
         [roles(independent,
                selected(arg:loc:cat:head:verb,[arg,loc,cat,comps]),
                [arg]),
-         apply(generation),penalty(11)]).
+         apply(generation),penalty(18)]).
 
 
 % A locally realized 2/3-letter nominative precedes an accusative.
@@ -373,7 +373,7 @@ lp_rule('pronoun < NP[nom]',
                        case:morph_case:gen_or_dat_or_acc),
          wclass:short),
         (loc:cat:head:(noun,
-                       case:morph_cas e:nom),
+                       case:morph_case:nom),
          wclass:nonshort),
         [apply(generation),penalty(33)]).
 

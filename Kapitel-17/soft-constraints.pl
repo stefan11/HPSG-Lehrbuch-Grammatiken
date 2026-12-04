@@ -316,7 +316,7 @@ soft_constraint('nominative in fronted VP',
                                                                  % Ein Lügner zu sein scheint Conny.
                                                 morph_case:nom), % Argument mit Kasus Nominativ muss eine NP sein.
      head_dtr:synsem:loc:cat:head:vform:non_fin),
-    [apply(generation),penalty(77)]).
+    [apply(generation),penalty(34)]).
 
 
 % Zusätzlich für ein Pronomen: informationsstrukturell schlecht und schwer zu
@@ -417,3 +417,259 @@ soft_constraint('bekommen passive of dative-only verb',
     (dative_passive_aux_verb,
      synsem:loc:cat:arg_st:hd:arg:loc:cat:comps:tl:tl:e_list),
     [apply(generation),penalty(22)]).
+
+% Claude, 04.12.: Abstand zwischen Filler und Lücke bzw. Filler und regierendem Verb
+% (Gibson, Dependency Locality). Auskommentiert: Der Fit auf RAW7 (2431 bewertete
+% Strings) gibt der Wortzahl kein Gewicht. Schon 2 Punkte pro Wort ergeben
+% (zu streng, zu locker) = (44,137) statt (37,139). Im Budget korreliert die
+% Wortzahl mit r=+0,36 mit der Bewertung, die Zahl voller NPs mit +0,18,
+% die Satzlänge aber mit +0,43; ohne Satzlänge bleiben +0,16 bzw. +0,08.
+% Mit Strafe 0 kosten die Constraints bei der Generierung Faktor 1,4-1,8.
+%
+% Zählweise (jedes Constraint feuert einmal pro passender Phrase):
+%   S   Konstituente links neben einer Konstituente mit nichtleerem SLASH
+%       (zählt über Satzgrenzen; lokal steht die Spur ganz links und zählt nichts).
+%   VE  Konstituente vor einem verbletzten Kopf, der die Spur noch in COMPS hat.
+%   V2  dasselbe in V2-Sätzen. Das zählt nur, wenn das regierende Verb ein
+%       eingebettetes Verb im Verbalkomplex ist (dann steht es rechts). Das zeigt
+%       der Marker an, aber nur für den ganzen Satz; die Verrechnung
+%       VE + (V2, falls Marker) wurde außerhalb der Grammatik gemacht.
+%       Eine lokale Fassung, die den Kopfpfad zum Verbalkomplex hinunterläuft,
+%       machte die Generierung 3-4 mal langsamer (siehe claude-bench/gym-negation/
+%       soft-constraints.RAW6-gdist.pl).
+%   Woerter k: Konstituente mit mindestens k Wörtern. Die Summe über k = 1..8
+%       ist die Wortzahl (exakt bis 8 Wörter pro Konstituente). Für ein Gewicht
+%       pro Wort bekommen alle Stufen dieselbe Strafe.
+% Pronomen (wclass:short) hatten keinen Effekt auf die Bewertungen.
+/*
+% Ein Element unter den ersten fünf Elementen einer Liste erfüllt D. Ein echtes member
+% geht in Soft-Constraints nicht (nur variablenfreie Beschreibungen ohne Relationen).
+% Das Makro wird zur selben Disjunktion expandiert. Ohne die multifile-Deklaration
+% fragt SICStus, ob macro/2 (aus speed.pl) neu definiert werden soll. Die Form
+% mit := hing beim Kompilieren ("Verifying macros...").
+:- multifile macro/2.
+:- discontiguous macro/2.
+in_comps5(D) macro (hd:D;
+                    tl:hd:D;
+                    tl:tl:hd:D;
+                    tl:tl:tl:hd:D;
+                    tl:tl:tl:tl:hd:D).
+
+
+% DIAG für Test-Beschränkungen.
+%
+soft_constraint('DIAG S volle NP',
+    (head_complement_phrase,
+     non_head_dtrs:hd:synsem:(loc:cat:head:noun,
+                              wclass:nonshort),
+     head_dtr:synsem:nonloc:slash:ne_list),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG VE volle NP',
+    (head_complement_phrase,
+     non_head_dtrs:hd:synsem:(loc:cat:head:noun,
+                              wclass:nonshort),
+     head_dtr:synsem:loc:cat:(head:dsl:none,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG V2 volle NP',
+    (head_complement_phrase,
+     non_head_dtrs:hd:synsem:(loc:cat:head:noun,
+                              wclass:nonshort),
+     head_dtr:synsem:loc:cat:(head:dsl:local,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG S Pronomen',
+    (head_complement_phrase,
+     non_head_dtrs:hd:synsem:(loc:cat:head:noun,
+                              wclass:short),
+     head_dtr:synsem:nonloc:slash:ne_list),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG VE Pronomen',
+    (head_complement_phrase,
+     non_head_dtrs:hd:synsem:(loc:cat:head:noun,
+                              wclass:short),
+     head_dtr:synsem:loc:cat:(head:dsl:none,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG V2 Pronomen',
+    (head_complement_phrase,
+     non_head_dtrs:hd:synsem:(loc:cat:head:noun,
+                              wclass:short),
+     head_dtr:synsem:loc:cat:(head:dsl:local,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG Marker Spur bei eingebettetem Verb',
+    (head_cluster_phrase,
+     non_head_dtrs:hd:synsem:loc:cat:comps: @in_comps5(arg:trace:extraction)),
+    [apply(generation),penalty(0)]).
+
+% Das Constraint DIAG S Woerter 2 feuert für jede Kopf-Komplement- oder Kopf-Adjunkt-Phrase mit einer Lücke im Kopf,
+% bei der die Nicht-Kopftochter mindestens zwei Wörter hat; über die Stufen 1 bis 8 ergibt sich so die
+% Strafe pro Wort, gekappt bei 8.
+
+soft_constraint('DIAG S Woerter 1',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:ne_list,
+     head_dtr:synsem:nonloc:slash:ne_list),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG S Woerter 2',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:ne_list,
+     head_dtr:synsem:nonloc:slash:ne_list),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG S Woerter 3',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:ne_list,
+     head_dtr:synsem:nonloc:slash:ne_list),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG S Woerter 4',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:ne_list,
+     head_dtr:synsem:nonloc:slash:ne_list),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG S Woerter 5',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:nonloc:slash:ne_list),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG S Woerter 6',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:nonloc:slash:ne_list),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG S Woerter 7',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:nonloc:slash:ne_list),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG S Woerter 8',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:nonloc:slash:ne_list),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG VE Woerter 1',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:none,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG VE Woerter 2',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:none,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG VE Woerter 3',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:none,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG VE Woerter 4',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:none,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG VE Woerter 5',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:none,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG VE Woerter 6',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:none,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG VE Woerter 7',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:none,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG VE Woerter 8',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:none,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG V2 Woerter 1',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:local,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG V2 Woerter 2',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:local,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG V2 Woerter 3',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:local,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG V2 Woerter 4',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:local,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG V2 Woerter 5',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:local,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG V2 Woerter 6',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:local,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG V2 Woerter 7',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:local,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+
+soft_constraint('DIAG V2 Woerter 8',
+    ((head_complement_phrase;head_adjunct_phrase),
+     non_head_dtrs:hd:phon:tl:tl:tl:tl:tl:tl:tl:ne_list,
+     head_dtr:synsem:loc:cat:(head:dsl:local,
+                              comps: @in_comps5(arg:trace:extraction))),
+    [apply(generation),penalty(0)]).
+*/

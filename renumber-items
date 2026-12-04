@@ -1,0 +1,116 @@
+#!/usr/bin/env python3
+"""Renumber active and commented ts/… facts in file order, preserving bytes and comments."""
+import argparse
+import re
+from pathlib import Path
+
+
+def renumber(data):
+    # Mask quoted code without changing byte positions. Keep commented tests.
+    masked = bytearray(data)
+    i = 0
+    while i < len(data):
+        start = i
+        if data[i:i+1] == b'%':
+            end = data.find(b'\n', i)
+            i = len(data) if end < 0 else end
+            continue
+        elif data[i:i+2] == b'/*':
+            i += 2
+            depth = 1
+            while i < len(data) and depth:
+                if data[i:i+2] == b'/*': depth += 1; i += 2
+                elif data[i:i+2] == b'*/': depth -= 1; i += 2
+                else: i += 1
+            if depth: raise ValueError('Unclosed block comment')
+            continue
+        elif data[i] in (34, 39):
+            quote = data[i]; i += 1
+            while i < len(data):
+                if data[i] == 92: i += 2
+                elif data[i] == quote:
+                    i += 1
+                    if i < len(data) and data[i] == quote: i += 1
+                    else: break
+                else: i += 1
+            else: raise ValueError('Unclosed quoted text')
+        else:
+            i += 1
+            continue
+        for j in range(start, min(i, len(data))):
+            if data[j] not in (10, 13): masked[j] = 32
+    matches = list(re.finditer(rb'(?m)^[ \t]*(?:(?:%+[ \t]*)|(?:/\*[ \t]*)|(?:\*[ \t]+))?ts\s*\(\s*([0-9]+)\s*,', masked))
+    mapping = {}
+    edits = []
+    for number, match in enumerate(matches, 1):
+        old = int(data[match.start(1):match.end(1)])
+        mapping.setdefault(old, []).append(number)
+        edits.append((*match.span(1), str(number).encode('ascii')))
+    prefix = rb'(?m)^[ \t]*(?:(?:%+[ \t]*)|(?:/\*[ \t]*)|(?:\*[ \t]+))?'
+    for declaration in re.finditer(prefix + rb'skip_generator_test\s*\(', masked):
+        argument = re.match(rb'\s*(\[[0-9,\s]*\]|[0-9]+)\s*\)\s*\.',
+                            masked[declaration.end():])
+        if argument is None:
+            raise ValueError('skip_generator_test must contain a literal number or number list')
+        offset = declaration.end() + argument.start(1)
+        value = argument.group(1)
+        if value.startswith(b'[') and not re.fullmatch(rb'\[\s*(?:[0-9]+(?:\s*,\s*[0-9]+)*)?\s*\]', value):
+            raise ValueError('Invalid number list in skip_generator_test')
+        for reference in re.finditer(rb'[0-9]+', value):
+            old = int(reference.group())
+            targets = mapping.get(old, [])
+            if len(targets) != 1:
+                reason = 'ambiguous (duplicate test number)' if targets else 'missing test number'
+                raise ValueError(f'skip_generator_test reference {old}: {reason}; file unchanged')
+            edits.append((offset + reference.start(), offset + reference.end(),
+                          str(targets[0]).encode('ascii')))
+    # Only the first element of each [Item, Reading] pair is an item ID.
+    pair = rb'\[\s*([0-9]+)\s*,\s*([0-9]+)\s*\]'
+    pair_list = rb'\s*(\[\s*(?:' + pair + rb'(?:\s*,\s*' + pair + rb')*)?\s*\])\s*\)\s*\.'
+    for declaration in re.finditer(prefix + rb'generate_only\s*\(', masked):
+        argument = re.match(pair_list, masked[declaration.end():])
+        if argument is None:
+            raise ValueError('generate_only must contain a literal list of [Item, Reading] pairs')
+        offset = declaration.end() + argument.start(1)
+        for reference in re.finditer(pair, argument.group(1)):
+            old = int(reference.group(1))
+            if old <= 0 or int(reference.group(2)) <= 0:
+                raise ValueError('generate_only requires positive item and reading numbers')
+            targets = mapping.get(old, [])
+            if len(targets) != 1:
+                reason = 'ambiguous (duplicate test number)' if targets else 'missing test number'
+                raise ValueError(f'generate_only reference {old}: {reason}; file unchanged')
+            edits.append((offset + reference.start(1), offset + reference.end(1),
+                          str(targets[0]).encode('ascii')))
+    result = data
+    for start, end, value in sorted(edits, reverse=True):
+        result = result[:start] + value + result[end:]
+    return result, len(matches)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('files', nargs='*', default=['test_items.pl'])
+    parser.add_argument('--check', action='store_true', help='Report changes without writing files')
+    args = parser.parse_args()
+    seen = set()
+    prepared = []
+    # Validate every file before writing any, so ambiguous references abort safely.
+    for filename in args.files:
+        path = Path(filename).resolve()
+        if path in seen: continue
+        seen.add(path)
+        before = path.read_bytes()
+        try:
+            after, count = renumber(before)
+        except ValueError as error:
+            parser.error(f'{filename}: {error}')
+        prepared.append((filename, path, before, after, count))
+    for filename, path, before, after, count in prepared:
+        if after != before and not args.check: path.write_bytes(after)
+        action = ('would renumber' if args.check else 'renumbered') if after != before else 'unchanged'
+        print(f'{filename}: {count} tests; {action}')
+
+
+if __name__ == '__main__':
+    main()
