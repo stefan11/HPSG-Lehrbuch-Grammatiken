@@ -1318,6 +1318,20 @@ dative_passive_aux_verb *>
                            |promote_dat(Comps)]),
                cont:Cont)).
 
+% Eroms, 1978: Zur Konversion der Dativphrasen, S. 385
+%
+% Weiter sind die Restriktionen bei geben zu prüfen. Gebe
+% t nicht einfach lexikalische Konverse von bekommen, sondern
+% ilexem im Paradigma dreisteiliger Verben, die im Aktiv
+% Aktanten im Dativ aufweisen. Es wurde weiter oben (11.)
+% igt, daß aus Gründen der System-Redundanz sich kein be-
+% -Passiv bilden läßt.
+
+% (51) Ich gebe dir das Buch.
+% (52) Du bekommst das Buch von mir.
+
+dative_passive_aux_verb *>
+     synsem:loc:cont:key: @not(geben_rel).
 
 % Modale Infinitive
 
