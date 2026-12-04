@@ -167,6 +167,15 @@ determiner(Case,Numerus,Genus,DType) :=
  synsem:loc:cat:head:(case:morph_case:Case,
                       gen:Genus)).
 
+% Definitheit (SYNSEM:DEFINITENESS) für LP-Regeln, nach dem Quantor des
+% Determinators. Das Nomen übernimmt den Wert seines Determinators
+% (det_noun_word), Kopfphrasen mit nominalem Kopf den Wert der Kopftochter
+% (rules.pl). Possessiva haben def_q.
+(determiner_word, rels:hd:def_q)    *> synsem:definiteness:definite.
+(determiner_word, rels:hd:exists_q) *> synsem:definiteness:indefinite.
+(determiner_word, rels:hd:udef_q)   *> synsem:definiteness:indefinite.
+(determiner_word, rels:hd:every_q)  *> synsem:definiteness:universal.
+
 % Genau ein Element in der RELS- und HCONS-Liste.
 % Ließe sich mit rels:tl:e_liste effizienter aufschreiben. Aber weniger lesbar.
 determiner *> 
@@ -452,20 +461,22 @@ det_noun_word *>
 (%noun_word,
   %non_scopal_le
   %relational_arg0_word,  % enthält auch lbl:LTop
-  synsem:loc:(cat:(head:case:Case,
+  synsem:(definiteness:Def, % vom Determinator, siehe unten
+          loc:(cat:(head:case:Case,
                    spr:[_],
                                 % Das letzte Element der ARG-ST-Liste ist der Determinator.
                    arg_st:last((@argument,
-                                arg:loc:cat:(head:(det,
+                                arg:(definiteness:Def,
+                                     loc:cat:(head:(det,
                                                   case:Case,
                                                   num:Numerus,
                                                   gen:Genus),
                                             spr:[],
-                                            comps:[])))),
+                                            comps:[]))))),
               cont:ind:(        % Der Typ index folgt aus der Anwesneheit der Merkmale per, num, gen
                                 per:third,
                                 num:Numerus,
-                                gen:Genus) )).
+                                gen:Genus) ))).
  
 
 % alle einfachen Nomina (ohne Argument)
@@ -553,6 +564,11 @@ pers_pronoun *>
   %saturated_word
   loc:cont:ind:ref).
 */
+
+pers_pronoun *> synsem:definiteness:definite.
+expl_pronoun *> synsem:definiteness:nonreferential.
+nominal_rel_pronoun *> synsem:definiteness:definite.
+proper_noun *> synsem:definiteness:definite.
 
 pers_pronoun(Case,Person,Numerus,Genus) :=
  (pers_pronoun,

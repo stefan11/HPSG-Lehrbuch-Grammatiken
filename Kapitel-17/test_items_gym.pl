@@ -103,3 +103,5 @@ ts_gym(1088,"Zu lesen verspricht ihm den Aufsatz der Mann, den jedes Kind kennt.
 ts_gym(1089,"Zu lesen verspricht ihm den Aufsatz ein Mann, den jedes Kind kennt.",@decl,1,_,_,_,'Gym: eigener Satz').  % = 1074
 ts_gym(1090,"Zu reparieren versucht wurde der Kran von einem Mann, den jedes Kind kennt.",@decl,1,_,_,_,'Gym: eigener Satz').  % = 1076
 ts_gym(1091,"Zu reparieren versuchte den Kran der Mann, den jedes Kind kennt.",@decl,1,_,_,_,'Gym: eigener Satz').  % = 1077
+ts_gym(1092,"Zu lesen ist in der speisekammer der aufsatz von dem Mann, dem jeder Roman gelingt.",@decl,1,_,_,_,'Gym: eigener Satz').
+ts_gym(1093,"Zu lesen ist der Aufsatz in der speisekammer von dem Mann, dem jeder Roman gelingt.",@decl,2,_,_,_,'Gym: eigener Satz').

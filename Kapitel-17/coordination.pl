@@ -228,6 +228,39 @@ coord_phrase *>
                                   realized:plus)]),
                      cont:Cont)]).
 
+% Definitheit koordinierter NPs: Gleiche Konjunkte vererben ihren Wert.
+% Verschiedene Konjunkte (auch mit einer schon gemischten Koordination)
+% ergeben mixed_definiteness. Dafür gibt es keine Abfolgeregel;
+% 'definite NP < nicht' gilt nur für rein definite Koordinationen.
+(coord_phrase,
+ synsem:loc:cat:head:noun) *>
+  (synsem:definiteness:Def,
+   dtrs:[synsem:definiteness:Def1,
+         synsem:loc:cat:comps:[arg:definiteness:Def2]])
+  goal coord_definiteness(Def1,Def2,Def).
+
+coord_definiteness(Def1,Def2,Def) if
+  when((Def1=(definite;indefinite;universal;nonreferential;mixed_definiteness),
+        Def2=(definite;indefinite;universal;nonreferential;mixed_definiteness)),
+       coord_definiteness_known(Def1,Def2,Def)).
+
+coord_definiteness_known(definite,definite,definite) if true.
+coord_definiteness_known(definite,indefinite,mixed_definiteness) if true.
+coord_definiteness_known(definite,universal,mixed_definiteness) if true.
+coord_definiteness_known(definite,mixed_definiteness,mixed_definiteness) if true.
+coord_definiteness_known(indefinite,definite,mixed_definiteness) if true.
+coord_definiteness_known(indefinite,indefinite,indefinite) if true.
+coord_definiteness_known(indefinite,universal,mixed_definiteness) if true.
+coord_definiteness_known(indefinite,mixed_definiteness,mixed_definiteness) if true.
+coord_definiteness_known(universal,definite,mixed_definiteness) if true.
+coord_definiteness_known(universal,indefinite,mixed_definiteness) if true.
+coord_definiteness_known(universal,universal,universal) if true.
+coord_definiteness_known(universal,mixed_definiteness,mixed_definiteness) if true.
+coord_definiteness_known(mixed_definiteness,definite,mixed_definiteness) if true.
+coord_definiteness_known(mixed_definiteness,indefinite,mixed_definiteness) if true.
+coord_definiteness_known(mixed_definiteness,universal,mixed_definiteness) if true.
+coord_definiteness_known(mixed_definiteness,mixed_definiteness,mixed_definiteness) if true.
+
 x_conj_y rule (coord_phrase,
                   dtrs:[Dtr1,Dtr2])
   ===>

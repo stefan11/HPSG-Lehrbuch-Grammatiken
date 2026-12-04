@@ -38,6 +38,7 @@ synsem := none_or_synsem & [
  phrase bool,
  v2     bool,
  wclass wclass, ; Gewichtsklasse, aus weight berechnet (weights.pl)
+ definiteness definiteness, ; Definitheit nominaler Projektionen, vom Quantor (le_macros.pl)
  max_   bool].
 
 
@@ -1385,6 +1386,16 @@ v_stems := bot & [
 ; unifizieren mit diesen Typen statt Disjunktionen über weight.
 ; Weitere Bereiche: neue Obertypen über den Blatttypen; feinere Blatttypen
 ; erfordern eine Anpassung von weights_class_type/2.
+; Definitheit einer NP für LP-Regeln. Sie hängt an SYNSEM, nicht am Index
+; (Koindizierung: ein Affe ... er) und nicht an HEAD (Koordination teilt HEAD:
+; einen Film und den Roman). Gesetzt in le_macros.pl.
+definiteness := bot.
+definite := definiteness.       ; def_q, Personalpronomen, Eigennamen
+indefinite := definiteness.     ; exists_q, udef_q, jemand
+universal := definiteness.      ; every_q
+nonreferential := definiteness. ; expletives es
+mixed_definiteness := definiteness. ; Koordination aus Konjunkten verschiedener Definitheit (coordination.pl)
+
 wclass := bot.
 weight_0 := wclass.          ; leere Elemente
 light := wclass.             ; bis 10 Zeichen

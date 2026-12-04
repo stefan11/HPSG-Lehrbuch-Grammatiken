@@ -50,6 +50,13 @@ headed_phrase *>
    (synsem:loc:cat:da:DA,
     head_dtr:synsem:loc:cat:da:DA).
 
+% DEFINITENESS (Definitheit für LP-Regeln) ist aus demselben Grund kein Kopfmerkmal:
+% "einen Film und den Roman" teilt HEAD. Kopfphrasen übernehmen den Wert der Kopftochter,
+% Koordination siehe coordination.pl.
+headed_phrase *>
+   (synsem:definiteness:Def,
+    head_dtr:synsem:definiteness:Def).
+
 % DA ist nur für Verben und adjektivische Partizipien relevant
 head:(noun;adj;prep;comp) *> da:e_list.
 

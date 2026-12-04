@@ -116,6 +116,9 @@ ec_root_contribution(minus,_,_,(ec_indices:[],rels:[],hcons:[])) if true.
 ec_root_contribution(plus,Rels,Protected,Content) if existential_closure(Rels,Protected,Content).
 
 % Trial realization vocabulary, unchanged from the earlier experiment.
+% jemand, etwas: indefinit (SYNSEM:DEFINITENESS, le_macros.pl).
+ec_trial_pronoun *> synsem:definiteness:indefinite.
+
 ec_pronoun(Case,Gender,Relation,Sort) :=
  (ec_trial_pronoun,
   synsem:(lex:minus,nonloc:rel:[],
