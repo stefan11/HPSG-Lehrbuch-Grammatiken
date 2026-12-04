@@ -105,3 +105,4 @@ ts_gym(1090,"Zu reparieren versucht wurde der Kran von einem Mann, den jedes Kin
 ts_gym(1091,"Zu reparieren versuchte den Kran der Mann, den jedes Kind kennt.",@decl,1,_,_,_,'Gym: eigener Satz').  % = 1077
 ts_gym(1092,"Zu lesen ist in der speisekammer der aufsatz von dem Mann, dem jeder Roman gelingt.",@decl,1,_,_,_,'Gym: eigener Satz').
 ts_gym(1093,"Zu lesen ist der Aufsatz in der speisekammer von dem Mann, dem jeder Roman gelingt.",@decl,2,_,_,_,'Gym: eigener Satz').
+ts_gym(1094,"Ein aufsatz geschenkt wurde mir von jemandem.",@decl,1,_,_,_,'Gym: eigener Satz').
