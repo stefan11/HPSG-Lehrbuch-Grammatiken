@@ -84,10 +84,23 @@ argument_synsem :=
 %% Type negation - delay until type T and then die.
 not(Type) macro not_type(a_ Type).
 fun not_type(+,-).
-( not_type((a_ Type),FS) if
-      when(FS=Type,
-           prolog(fail)) ) :-
-        type(Type).
+% Ein einziger Arbeiter statt einer Klausel pro Signaturtyp (wie in Kapitel 17,
+% Messungen siehe dort in speed.pl). @not(noun) wartet, solange das Argument
+% noch ein Nomen werden kann, scheitert, sobald es eines ist, und entfällt,
+% sobald der bekannte Typ Nomen ausschließt.
+%
+% Bisherige Fassung:
+% ( not_type((a_ Type),FS) if
+%       when(FS=Type,prolog(fail)) ) :- type(Type).
+not_type((a_ Type),FS) if
+  prolog(delayed_type_negation(Type,FS)).
+
+delayed_type_negation(Type,FS) :-
+  type(Type),
+  ( Type == bot ->
+      fail
+  ; when_type(Type,FS,fail)
+  ).
 
 
 % Folgendes schließt finite Verben als Argumente (der Verbspur) ganz aus, da
