@@ -34,6 +34,26 @@
 soft_constraints_budget(parsing,450).
 soft_constraints_budget(generation,100).
 
+% Einstellungen für den Fit der Gewichte an die Satzbewertungen
+% (Bewertung 0 = gut .. 100 = schlecht; ab 50 gilt ein Satz als schlecht).
+%
+% keep_rating          Sätze mit Bewertung bis zu diesem Wert müssen im Budget bleiben.
+% borderline_weight    Kosten eines Satzes zwischen keep_rating und 49, der aus dem
+%                      Budget fällt, relativ zu einem schlecht bewerteten Satz im Budget (1).
+% fixed                Gewicht, das der Fit nicht verändert (eine Zeile pro Name).
+% exclude              Wortfolge, deren Bewertung der Fit nicht berücksichtigt (eine Zeile pro Satz).
+% range                Kleinster-größter Wert für ein Gewicht.
+:- dynamic soft_constraints_fit/2.
+:- multifile soft_constraints_fit/2.
+
+soft_constraints_fit(keep_rating,20).
+soft_constraints_fit(borderline_weight,1.5).
+%soft_constraints_fit(fixed,'passive').
+soft_constraints_fit(fixed,'* nicht V1').
+%soft_constraints_fit(fixed,'PP < VP[inf]').
+%soft_constraints_fit(exclude,'der aufsatz den zu lesen jemand versprach fetzt').
+soft_constraints_fit(range,0-150).
+
 % constraint_debug(on).
 % Das zeigt verletzte bzw. noch unbestimmte Constraints, Strafpunkte und frühe Abbrüche.
 %
@@ -196,7 +216,7 @@ soft_constraint('von-PP ARG-ST [NP|_] ppp',
                                      arg:loc:cat:head:pform:von_pform),
                                  tl:ne_list))),
 %     [apply(both),penalty(hard)]).
-    [apply(generation),penalty(44)]).
+    [apply(generation),penalty(39)]).
 
 % Leider kann die von-PP auch hinter dem eingebetteten Verb stehen
 % er von ihm zu lesen gezwungen wird
@@ -209,7 +229,7 @@ soft_constraint('von-PP ARG-ST [NP|_] inf',
                                      arg:loc:cat:head:pform:von_pform),
                                  tl:ne_list))),
 %     [apply(both),penalty(hard)]).
-    [apply(generation),penalty(44)]).
+    [apply(generation),penalty(60)]).
 
 
 
@@ -220,7 +240,7 @@ soft_constraint('von-PP ARG-ST [NP|_] inf',
 soft_constraint('nonempty verbal-cluster step',
     (head_cluster_phrase,
      phon:ne_list),
-    [apply(generation),penalty(11)]).
+    [apply(generation),penalty(1)]).
 
 % Eingebettete VP. Da wir optional kohärente Verben mit nur einer Struktur analysieren wollen, wenn die Ergebnisse gleich sind, müssen die Strafen für eingebettete VPen glaich sein.
 % dass den Kran zu reparieren versucht wurde (genauso markiert wie der Kran)
@@ -230,7 +250,7 @@ soft_constraint('VP embedding step',
      non_head_dtrs:hd:synsem:(loc:cat:head:(verb,
                                             vform:inf), % sonst wird die finite Projektion der Verbspur bestraft.
                               trace:minus)),
-    [apply(generation),penalty(11)]).
+    [apply(generation),penalty(0)]).
 
 
 
@@ -257,7 +277,7 @@ soft_constraint('non-specific von jemandem PP',
      non_head_dtrs:hd:(phon:[a_ von,a_ jemandem],
                        synsem:loc:cat:head:(prep,
                                             pform:von_pform))),
-    [apply(generation),penalty(11)]). % Variante A (27.11.), vorher 67
+    [apply(generation),penalty(22)]). % Variante A (27.11.), vorher 67
 
 % Claude, 27.11.: Agens-PP mit Personalpronomen. Das Agens ist dann schon im
 % Kontext, die PP bringt kaum Information (wie "von jemandem", aber ein
@@ -269,7 +289,7 @@ soft_constraint('pronominal von PP',
     (head_complement_phrase,
      non_head_dtrs:hd:(phon:[a_ von,(a_ ihm;a_ ihr;a_ mir;a_ dir;a_ uns;a_ euch;a_ ihnen)],
                       synsem:loc:cat:head:(prep,pform:von_pform))),
-    [apply(generation),penalty(11)]).
+    [apply(generation),penalty(16)]).
 
 
 % Charge 44 points when an AcI governor selects a base-form auxiliary.
@@ -279,7 +299,7 @@ soft_constraint('pronominal von PP',
 soft_constraint('AcI embedding an auxiliary',
     (aci_verb,
      synsem:loc:cat:arg_st:hd:arg:loc:cat:head:(vform:bse,aux:plus)),
-    [apply(generation),penalty(44)]).
+    [apply(generation),penalty(49)]).
 
 /*
 % Claude, 27.11.: Nominativ in einer vorangestellten (P)VP.
@@ -344,7 +364,7 @@ soft_constraint('stranded verb after fronted auxiliary',
      non_head_dtrs:hd:synsem:(trace:extraction,
                               loc:cat:head:(verb,
                                             aux:plus))),
-    [apply(generation),penalty(44)]).
+    [apply(generation),penalty(53)]).
 
 % Passiv allgemein ganz leicht (werden, bekommen), unabhängig von der von-PP.
 soft_constraint('passive',
