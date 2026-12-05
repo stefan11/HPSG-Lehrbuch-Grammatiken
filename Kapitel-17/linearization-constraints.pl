@@ -80,7 +80,7 @@ lp_rule('belebt < unbelebt',
              cont:ind:sort:agentive),
         loc:(cat:head:(noun;prep),
              cont:ind:sort:non_agentive),
-        [apply(both),penalty(17),reward(22)]).
+        [apply(both),penalty(15),reward(22)]).
 
 
 
@@ -145,7 +145,7 @@ lp_rule('pronoun < PP',
         (%phrase:plus,
          loc:cat:head:prep),
 %        [apply(both),penalty(hard)]).
-        [apply(generation),penalty(15)]). % in addition to the 44 below
+        [apply(generation),penalty(34)]). % in addition to the 44 below
 
 
 % NP < PP 
@@ -153,7 +153,7 @@ lp_rule('NP < PP',
         loc:cat:head:noun,
         loc:cat:head:prep,
 %        [apply(both),penalty(hard)]).
-        [apply(generation),penalty(26)]).
+        [apply(generation),penalty(33)]).
 
 
 
@@ -279,7 +279,7 @@ lp_rule('NP[nom, matrix] < NP[acc, embedded subject]',
                         [arg,loc,cat,head,subj]),
                [arg]),
          apply(generation),
-         penalty(90)]).
+         penalty(100)]).
 
 
 % Prefer the embedded subject before its object in an AcI construction.
@@ -333,7 +333,7 @@ lp_rule('matrix dative < embedded object',
         [roles(independent,
                selected(arg:loc:cat:head:verb,[arg,loc,cat,comps]),
                [arg]),
-         apply(generation),penalty(18)]).
+         apply(generation),penalty(20)]).
 
 
 % A locally realized 2/3-letter nominative precedes an accusative.
@@ -353,7 +353,7 @@ lp_rule('short nominative < gen/dat/acc',
          wclass:short),
         loc:cat:head:(noun,
                       case:morph_case:gen_or_dat_or_acc),
-        [apply(generation),penalty(84)]).
+        [apply(generation),penalty(86)]).
 
 % Claude, 27.11.: Schwache Pronomen vor vollen NPs (Wackernagel).
 % Nur oblique Pronomen; ein spätes Nominativpronomen bestraft schon
@@ -441,7 +441,7 @@ lp_rule('pronoun < oft',
 lp_rule('PP < VP[inf]',
         loc:cat:head:prep,
         loc:cat:head:(verb,vform:inf),
-        [apply(generation),penalty(111)]).
+        [apply(generation),penalty(25)]).
 
 
 
@@ -558,7 +558,7 @@ spirit_lp_member(S,[H|T]) if
 lp_rule('NP[nom] < adjunct PP',
         loc:cat:head:noun,
         loc:cat:head:mod_prep,%cont:key:in_rel,
-        [domain(adjunct_argument),apply(generation),penalty(20)]).
+        [domain(adjunct_argument),apply(generation),penalty(17)]).
 
 % temporal – kausal – modal – lokal
 % Example of an adjunct-only preference, left disabled for calibration:
