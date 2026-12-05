@@ -130,13 +130,6 @@ generator_phrase_selector_required(zu_infinitive,
 % raw = nur in Läufen ohne Generierungs-Constraints (Standard), on = immer, off = nie.
 :- ale_flag(gym_items,_,raw).
 
-% Allgemeinste Erfüller der Typen beim Übersetzen berechnen (offline) statt
-% Typ-Constraints zur Laufzeit an jedem Knoten durchzusetzen (online).
-% Parse-Suite (343 Sätze, seriell): Summe 2:55 -> 1:17, langsamster Satz
-% 4,41 -> 1,87 s (246), kein Satz mehr über 2 s; Analysen, Kanten (14978)
-% und alle 223 Analysedateien (Bäume, MRS) identisch. Generierung 1067/1068
-% identisch, kaum schneller. Laden kalt 42,5 -> 36,0 s, warm unverändert.
-:- ale_flag(mgsat,_,offline).
 
 % feature hiding and ordering
 % Inspection-only carrier for existing irregular agreement.
