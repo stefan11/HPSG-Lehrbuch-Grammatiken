@@ -2,6 +2,15 @@
 % Gemeinsame Einstellungen aller Lehrbuchgrammatiken. Speicherwerte in MiB.
 % Bei einer Grammatik-Neuladung erneut konsultieren (nicht ensure_loaded).
 
+% Allgemeinste Erfüller der Typen beim Übersetzen berechnen (offline) statt
+% Typ-Constraints zur Laufzeit an jedem Knoten durchzusetzen (online).
+% Kapitel 17:
+% Parse-Suite (343 Sätze, seriell): Summe 2:55 -> 1:17, langsamster Satz
+% 4,41 -> 1,87 s (246), kein Satz mehr über 2 s; Analysen, Kanten (14978)
+% und alle 223 Analysedateien (Bäume, MRS) identisch. Generierung 1067/1068
+% identisch, kaum schneller. Laden kalt 42,5 -> 36,0 s, warm unverändert.
+:- ale_flag(mgsat,_,offline).
+
 :- ale_flag(msl,_,off).
 % Inkonsistente Regeln nicht vorab berechnen.
 :- ale_flag(efdcheck,_,on).
