@@ -23,7 +23,7 @@ ts(16,"das Eis in schmilzt",@root,0,[],_Generated,'Kapitel 4: Valenz, Kopfmerkma
 
 ts(17,"Jede Tochter eines Mitarbeiters schläft.",@decl,1,[2],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(18,"der mutmaßliche Affe",@root,1,[],_Generated,'Kapitel 5: Semantik, Skopus').
-ts(19,"Ihr Affe schläft.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
+ts(19,"Sein Affe schläft.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(20,"Der angeblich kleine Affe schläft.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(21,"Der Affe schläft wahrscheinlich.",@decl,1,[2],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(22,"Jeder Affe glaubt, dass ein Einhorn schläft.",@decl,1,[3],_Generated,'Kapitel 5: Semantik, Skopus').
@@ -64,7 +64,7 @@ ts(48,"Kennt der Affe lacht und den Stock?",@interrog,0,[],_Generated,'Kapitel 8
 ts(49,"Gibt der Affe lacht und dem Kind den Stock?",@interrog,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 
 % Spielt das Kind [spielt und lacht]. mit [spielt und lacht] statt Spur.
-ts(50,"Spielt das Kind spielt und lacht?",@interrog,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
+ts(50,"Spielt das Kind spielt und lacht",@root,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 
 ts(51,"dass das Kind dem Affen den Stock morgen gibt",@root,1,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(52,"dass das Kind dem Affen morgen den Stock gibt",@root,1,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
@@ -88,6 +88,11 @@ ts(66,"Er den Stock gibt dem Affen.",@decl,0,[],_Generated,'Kapitel 9: Vorfeldbe
 ts(67,"Der Affe nimmt den Stock und lacht.",@decl,1,[1],_Generated,'Kapitel 9: Vorfeldbesetzung').
 % Satztyp:
 ts(68,"Ein Affe nimmt einen Stock und das Kind lacht.",@decl,1,[1],_Generated,'Kapitel 9: Vorfeldbesetzung').
+ts(69,"Ein Affe nimmt einen Stock und lacht das Kind",@root,0,[],_Generated,'Kapitel 9: Vorfeldbesetzung').
+% Extraktion ist nicht Across-the-board (ATB)
+ts(70,"Dem Mann glaubt Aicke, dass er ein Buch gibt und ein Märchen erzählt.",@decl,1,[8],_Generated,'Kapitel 9: Vorfeldbesetzung').
+% Extraktion ist ATB
+ts(71,"Dem Mann glaubt Aicke, dass er ein Buch gibt und dass er ein Märchen erzählt.",@decl,1,[8],_Generated,'Kapitel 9: Vorfeldbesetzung').
 % Klaus ist ein Idiot und warum merkt das außer mir niemand?
 
 

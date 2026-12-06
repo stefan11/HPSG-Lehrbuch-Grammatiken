@@ -31,7 +31,7 @@ que_symbol(@interrog).
 imp_symbol(@imp).
 
 % specify signature file
-signature('signature.tdl').
+signature(tdl(['signature.tdl','../Gemeinsames/verbmobil-ontology.tdl'])).
 
 % macros for the lexicon
 :- [le_macros].
@@ -66,6 +66,9 @@ signature('signature.tdl').
 
 % load relational constraints for rules
 :- [constraints].
+
+% Gewicht (Zeichenzahl) und Gewichtsklasse WCLASS
+:- [weights].
 
 % load a test sequence
 :- [test_items].

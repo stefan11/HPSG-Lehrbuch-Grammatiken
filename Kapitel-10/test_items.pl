@@ -26,7 +26,7 @@ ts(16,"das Eis in schmilzt",@root,0,[],_Generated,'Kapitel 4: Valenz, Kopfmerkma
 
 ts(17,"Jede Tochter eines Mitarbeiters schläft.",@decl,1,[2],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(18,"der mutmaßliche Affe",@root,1,[],_Generated,'Kapitel 5: Semantik, Skopus').
-ts(19,"Ihr Affe schläft.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
+ts(19,"Sein Affe schläft.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(20,"Der angeblich kleine Affe schläft.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(21,"Der Affe schläft wahrscheinlich.",@decl,1,[2],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(22,"Jeder Affe glaubt, dass ein Einhorn schläft.",@decl,1,[3],_Generated,'Kapitel 5: Semantik, Skopus').
@@ -67,7 +67,7 @@ ts(48,"Kennt der Affe lacht und den Stock?",@interrog,0,[],_Generated,'Kapitel 8
 ts(49,"Gibt der Affe lacht und dem Kind den Stock?",@interrog,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 
 % Spielt das Kind [spielt und lacht]. mit [spielt und lacht] statt Spur.
-ts(50,"Spielt das Kind spielt und lacht?",@interrog,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
+ts(50,"Spielt das Kind spielt und lacht",@root,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 
 ts(51,"dass das Kind dem Affen den Stock morgen gibt",@root,1,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(52,"dass das Kind dem Affen morgen den Stock gibt",@root,1,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
@@ -91,29 +91,34 @@ ts(66,"Er den Stock gibt dem Affen.",@decl,0,[],_Generated,'Kapitel 9: Vorfeldbe
 ts(67,"Der Affe nimmt den Stock und lacht.",@decl,1,[1],_Generated,'Kapitel 9: Vorfeldbesetzung').
 % Satztyp:
 ts(68,"Ein Affe nimmt einen Stock und das Kind lacht.",@decl,1,[1],_Generated,'Kapitel 9: Vorfeldbesetzung').
+ts(69,"Ein Affe nimmt einen Stock und lacht das Kind",@root,0,[],_Generated,'Kapitel 9: Vorfeldbesetzung').
+% Extraktion ist nicht Across-the-board (ATB)
+ts(70,"Dem Mann glaubt Aicke, dass er ein Buch gibt und ein Märchen erzählt.",@decl,1,[8],_Generated,'Kapitel 9: Vorfeldbesetzung').
+% Extraktion ist ATB
+ts(71,"Dem Mann glaubt Aicke, dass er ein Buch gibt und dass er ein Märchen erzählt.",@decl,1,[8],_Generated,'Kapitel 9: Vorfeldbesetzung').
 % Klaus ist ein Idiot und warum merkt das außer mir niemand?
 
 
-ts(69,"Der Affe, der schläft, kennt das Kind.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
-ts(70,"die Speisekammer, in der er schläft",@root,1,[],_Generated,'Kapitel 10: Relativsätze').
+ts(72,"Der Affe, der schläft, kennt das Kind.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
+ts(73,"die Speisekammer, in der er schläft",@root,1,[],_Generated,'Kapitel 10: Relativsätze').
 % Relativsatz als Prämodifier
-ts(71,"der, der schläft, Affe",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(74,"der, der schläft, Affe",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
 % Relativphrase nach dem finiten Satz
-ts(72,"Der Affe, schläft der, kennt das Kind.",@decl,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(75,"Der Affe, schläft der, kennt das Kind.",@decl,0,[],_Generated,'Kapitel 10: Relativsätze').
 % komplexe Relativphrase mit Relativwort in der postnominalen PP.
-ts(73,"die Speisekammer, der Affe in der schläft",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
-ts(74,"Ein Affe, dessen Kind schläft, lacht.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
+ts(76,"die Speisekammer, der Affe in der schläft",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(77,"Ein Affe, dessen Kind schläft, lacht.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
 % Wenn REL nicht nach oben gereicht wird, kann "der Affe" einfach als Relativphrase verwendet werden.
-ts(75,"Der Affe, der Affe schläft, lacht",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(78,"Der Affe, der Affe schläft, lacht",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
 % Relativsatz mit Verbspur statt mit overtem Verb
-ts(76,"Der Affe, der den Stock, lacht",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
-ts(77,"Der Affe, dessen Stock und dessen Roman ich kenne, schläft.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
-ts(78,"Der Affe, von dessen Kind er ein Bild kennt, lacht.",@decl,1,[2],_Generated,'Kapitel 10: Relativsätze').
+ts(79,"Der Affe, der den Stock, lacht",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(80,"Der Affe, dessen Stock und dessen Roman ich kenne, schläft.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
+ts(81,"Der Affe, von dessen Kind er ein Bild malt, lacht.",@decl,1,[2],_Generated,'Kapitel 10: Relativsätze').
 
-ts(79,"Der Affe, ein Bild von dessen Kind er kennt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
-ts(80,"Der Affe, ein Bild dessen Kindes er kennt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
-ts(81,"Der Affe, dessen Kind er ein Bild von kennt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
-ts(82,"Der Affe, dessen Kindes er ein Bild kennt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(82,"Der Affe, ein Bild von dessen Kind er malt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(83,"Der Affe, ein Bild dessen Kindes er malt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(84,"Der Affe, dessen Kind er ein Bild von malt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(85,"Der Affe, dessen Kindes er ein Bild malt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
 
 
 tg(1,"Lacht der Affe?",@interrog,2,'Generierung').

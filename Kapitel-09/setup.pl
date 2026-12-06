@@ -96,3 +96,16 @@ parser_head_movement_filter(
   [loc],                         % Wert des lexikalischen Lizenzgebers
   [loc,cat,head,dsl], % zu lizenzierender Wert
   local, before, bypass(loc:cat:head:coord)).
+
+% Personalpronomen haben keine eigene Relation. Ohne zusätzliche Abdeckung
+% kann der Generator dasselbe Pronomen beliebig oft verwenden (z. B.
+% [ihn,ihn,lesen]). Wie Kapitel 15-17: Jedes Personalpronomen deckt eine
+% Generatorrelation mit seinem Index ab; RELS und MRS bleiben unverändert.
+generator_rels_path([generator_rels]).
+generator_extra_rels(FS,Extra) :-
+   get_type(FS,Type),
+   (Type \== 0,
+    sub_type(pers_pronoun,Type)
+    -> add_to(generator_pers_pronoun_rel,EP),ind_path(Path),gen_pathval(Path,FS,bot,Index,bot),
+       gen_pathval([generator_index],EP,bot,Argument,bot),Argument=Index,Extra=[EP]
+    ; Extra=[]).

@@ -25,7 +25,7 @@ ts(16,"das Eis in schmilzt",@root,0,[],_Generated,'Kapitel 4: Valenz, Kopfmerkma
 % eigentlich keine Deklarativsätze, aber V2 kommt erst im nächsten Kapitel
 ts(17,"Schläft jede Tochter eines Mitarbeiters.",@interrog,1,[2],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(18,"der mutmaßliche Affe",@root,1,[],_Generated,'Kapitel 5: Semantik, Skopus').
-ts(19,"Schläft ihr Affe?",@interrog,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
+ts(19,"Schläft sein Affe?",@interrog,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(20,"Schläft der angeblich kleine Affe?",@interrog,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(21,"Schläft der Affe wahrscheinlich?",@interrog,1,[2],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(22,"Glaubt jeder Affe, dass ein Einhorn schläft?",@interrog,1,[3],_Generated,'Kapitel 5: Semantik, Skopus').
@@ -65,7 +65,7 @@ ts(48,"Kennt der Affe lacht und den Stock?",@interrog,0,[],_Generated,'Kapitel 8
 ts(49,"Gibt der Affe lacht und dem Kind den Stock?",@interrog,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 
 % Spielt das Kind [spielt und lacht]. mit [spielt und lacht] statt Spur.
-ts(50,"Spielt das Kind spielt und lacht?",@interrog,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
+ts(50,"Spielt das Kind spielt und lacht",@root,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 
 ts(51,"dass das Kind dem Affen den Stock morgen gibt",@root,1,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(52,"dass das Kind dem Affen morgen den Stock gibt",@root,1,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').

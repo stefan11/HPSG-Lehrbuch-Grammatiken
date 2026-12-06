@@ -300,22 +300,26 @@ simple_noun *>
 
 % Bei Mädchen, Weib usw. sind SynGenus und SemGenus
 % verschieden.
-noun(Case,SynGenus,SemGenus,Numerus,Relation) :=
+noun(Case,SynGenus,SemGenus,Numerus,Relation,Sort) :=
  (simple_noun,
   synsem:loc:(cat:(head:case:morph_case:Case,
                    spr:[loc:cat:head:gen:SynGenus]),
               cont:ind:(num:Numerus,
-                        gen:SemGenus)),
+                        gen:SemGenus,
+                        sort:Sort)),
   rels:[Relation]).
 
 % Normalerweise sind die Genus-Werte aber gleich.
 % Haus
 noun(Case,Genus,Numerus,Relation) :=
- (@noun(Case,Genus,Genus,Numerus,Relation)).
+ (@noun(Case,Genus,Genus,Numerus,Relation,anything)).
+
+noun(Case,Genus,Numerus,Relation,Sort) :=
+ (@noun(Case,Genus,Genus,Numerus,Relation,Sort)).
 
 % Beamter, Verwandter
-adj_noun(Case,Genus,Numerus,DType,Relation) :=
- (@noun(Case,Genus,Genus,Numerus,Relation),
+adj_noun(Case,Genus,Numerus,DType,Relation,Sort) :=
+ (@noun(Case,Genus,Genus,Numerus,Relation,Sort),
   synsem:loc:cat:spr:[loc:cat:head:dtype:DType]).
 
 
@@ -468,13 +472,15 @@ one_place_verb *>
   synsem:loc:cat:arg_st:[_]).
 
 
-np_verb(Per,Num,Relation) :=
+np_verb(Per,Num,Relation,Sort) :=
  (np_verb,
-  @fin_verb(Per,Num,Relation)).
+  @fin_verb(Per,Num,Relation),
+  rels:hd:arg1:sort:Sort).
 
-np_verb(VForm,Relation) :=
+np_verb(VForm,Relation,Sort) :=
  (np_verb,
-  @verb(VForm,Relation)).
+  @verb(VForm,Relation),
+  rels:hd:arg1:sort:Sort).
 
 cp_verb(VForm,Relation) :=
  (cp_verb,
@@ -615,13 +621,15 @@ scopal_arg2_verb *>
 %glauben_denken_verb *>
 % subj_np_verb & scopal_arg2_word
 
-glauben_denken_verb(Per,Num,Relation) :=
+glauben_denken_verb(Per,Num,Relation,Sort) :=
  (glauben_denken_verb,
-  @fin_verb(Per,Num,Relation)).
+  @fin_verb(Per,Num,Relation),
+  rels:hd:arg1:sort:Sort).
 
-glauben_denken_verb(VForm,Relation) :=
+glauben_denken_verb(VForm,Relation,Sort) :=
  (glauben_denken_verb,
-  @verb(VForm,Relation)).
+  @verb(VForm,Relation),
+  rels:hd:arg1:sort:Sort).
 
 
 % Das sind die Beschränkungen, die nötig sind, damit
@@ -912,3 +920,80 @@ complementizer_word *>
 complementizer(CForm) :=
  (complementizer_word,
   synsem:loc:cat:head:cform:CForm).
+
+
+% Sorten an nominalen Indizes (wie Kapitel 16)
+relational_noun(Case,Genus,Numerus,Relation,Sort) :=
+ (@relational_noun(Case,Genus,Numerus,Relation),
+  synsem:loc:cont:ind:sort:Sort).
+
+proper_noun(Genus,Name,Sort) :=
+ (@proper_noun(Genus,Name),
+  synsem:loc:cont:ind:sort:Sort).
+
+(pers_pronoun,
+ synsem:loc:cont:ind:(per:first,
+                      num:sg))  *> synsem:loc:cont:ind:sort:human.
+
+% wir oder ihr können Katzen einschließen.
+(pers_pronoun,
+ synsem:loc:cont:ind:(per:first,
+                      num:pl))  *> synsem:loc:cont:ind:sort:agentive.
+
+(pers_pronoun,
+ synsem:loc:cont:ind:per:second) *> synsem:loc:cont:ind:sort:agentive.
+
+
+% Sorten (Selektionsrestriktionen) wie in Kapitel 16, z. B. für die
+% LP-Regel belebt < unbelebt. Die Sorten stehen am Index (event_or_index:sort),
+% die Typen stammen aus ../Gemeinsames/verbmobil-ontology.tdl.
+
+
+
+np_np_dat_verb(VForm,Relation,Sort1,Sort2) :=
+ (@np_np_dat_verb(VForm,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
+np_np_dat_verb(Per,Num,Relation,Sort1,Sort2) :=
+ (@np_np_dat_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
+np_np_np_verb(VForm,Relation,Sort1,Sort2,Sort3) :=
+ (@np_np_np_verb(VForm,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2,
+          arg3:sort:Sort3)).
+
+np_np_np_verb(Per,Num,Relation,Sort1,Sort2,Sort3) :=
+ (@np_np_np_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2,
+          arg3:sort:Sort3)).
+
+np_np_verb(VForm,Relation,Sort1,Sort2) :=
+ (@np_np_verb(VForm,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
+np_np_verb(Per,Num,Relation,Sort1,Sort2) :=
+ (@np_np_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
+np_pp_verb(VForm,PForm,Case,Relation,Sort1,Sort2) :=
+ (@np_pp_verb(VForm,PForm,Case,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
+np_pp_verb(Per,Num,PForm,Case,Relation,Sort1,Sort2) :=
+ (@np_pp_verb(Per,Num,PForm,Case,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
+
+
+subjlos_np_verb(VForm,Case,Relation,Sort) :=
+ (@subjlos_np_verb(VForm,Case,Relation),
+  rels:hd:(arg1:sort:Sort)).

@@ -130,15 +130,15 @@ aufsatzes ---> @noun(gen,              mas,sg,aufsatz_rel,info_bearer).
 aufsätze  ---> @noun(nom_or_gen_or_acc,mas,pl,aufsatz_rel,info_bearer).
 aufsätzen ---> @noun(dat,              mas,pl,aufsatz_rel,info_bearer).
 
-ball   ---> @noun(nom_or_dat_or_acc,mas,sg,ball_rel).
-balls  ---> @noun(gen,              mas,sg,ball_rel).
-bälle  ---> @noun(nom_or_gen_or_acc,mas,pl,ball_rel).
-bällen ---> @noun(dat,              mas,pl,ball_rel).
+ball   ---> @noun(nom_or_dat_or_acc,mas,sg,ball_rel,thing).
+balls  ---> @noun(gen,              mas,sg,ball_rel,thing).
+bälle  ---> @noun(nom_or_gen_or_acc,mas,pl,ball_rel,thing).
+bällen ---> @noun(dat,              mas,pl,ball_rel,thing).
 
-film   ---> @noun(nom_or_dat_or_acc,mas,sg,film_rel).
-films  ---> @noun(gen,              mas,sg,film_rel).
-filme  ---> @noun(nom_or_gen_or_acc,mas,pl,film_rel).
-filmen ---> @noun(dat,              mas,pl,film_rel).
+film   ---> @noun(nom_or_dat_or_acc,mas,sg,film_rel,info_bearer).
+films  ---> @noun(gen,              mas,sg,film_rel,info_bearer).
+filme  ---> @noun(nom_or_gen_or_acc,mas,pl,film_rel,info_bearer).
+filmen ---> @noun(dat,              mas,pl,film_rel,info_bearer).
 
 kran    ---> @noun(nom_or_dat_or_acc,mas,sg,kran_rel,instrument).
 kranes  ---> @noun(gen,              mas,sg,kran_rel,instrument).

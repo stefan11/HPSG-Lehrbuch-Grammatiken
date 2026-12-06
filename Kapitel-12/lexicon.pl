@@ -73,104 +73,104 @@ deren  ---> @possessive_rel_pronoun(fem,sg).
 
 % Nomina neutr
 
-buch    ---> @noun(nom_or_dat_or_acc,neu,sg,buch_rel).
-buches  ---> @noun(gen,              neu,sg,buch_rel).
-bücher  ---> @noun(nom_or_gen_or_acc,neu,pl,buch_rel).
-büchern ---> @noun(dat,              neu,pl,buch_rel).
+buch    ---> @noun(nom_or_dat_or_acc,neu,sg,buch_rel,info_bearer).
+buches  ---> @noun(gen,              neu,sg,buch_rel,info_bearer).
+bücher  ---> @noun(nom_or_gen_or_acc,neu,pl,buch_rel,info_bearer).
+büchern ---> @noun(dat,              neu,pl,buch_rel,info_bearer).
 
-kind   ---> @noun(nom_or_dat_or_acc,neu,sg,kind_rel).
-kindes ---> @noun(gen,              neu,sg,kind_rel).
-kinder ---> @noun(nom_or_gen_or_acc,neu,pl,kind_rel).
-kindern ---> @noun(dat,             neu,pl,kind_rel).
+kind   ---> @noun(nom_or_dat_or_acc,neu,sg,kind_rel,human).
+kindes ---> @noun(gen,              neu,sg,kind_rel,human).
+kinder ---> @noun(nom_or_gen_or_acc,neu,pl,kind_rel,human).
+kindern ---> @noun(dat,             neu,pl,kind_rel,human).
 
 
-beispiel ---> @noun(nom_or_dat_or_acc,neu,sg,beispiel_rel).
+beispiel ---> @noun(nom_or_dat_or_acc,neu,sg,beispiel_rel,info_content).
 
-bild   ---> @relational_noun(nom_or_dat_or_acc,neu,sg,bild_rel).
+bild   ---> @relational_noun(nom_or_dat_or_acc,neu,sg,bild_rel,info_bearer).
 
-buch   ---> @noun(nom_or_dat_or_acc,neu,sg,buch_rel).
+buch   ---> @noun(nom_or_dat_or_acc,neu,sg,buch_rel,info_bearer).
 
-buches ---> @noun(gen,neu,sg,buch_rel).
+buches ---> @noun(gen,neu,sg,buch_rel,info_bearer).
 
-einhorn ---> @noun(nom_or_dat_or_acc,neu,sg,einhorn_rel).
+einhorn ---> @noun(nom_or_dat_or_acc,neu,sg,einhorn_rel,animal).
 
-einhorns ---> @noun(gen,neu,sg,einhorn_rel).
+einhorns ---> @noun(gen,neu,sg,einhorn_rel,animal).
 
-fahrrad  ---> @noun(nom_or_dat_or_acc,neu,sg,fahrrad_rel).
+fahrrad  ---> @noun(nom_or_dat_or_acc,neu,sg,fahrrad_rel,vehicle).
 
 
 % Achtung! Mädchen hat das Genus Neutrum, für Pronomenbindung
 % ist allerdings feminin oder neutrum möglich.
 % Das Mädchen ... Sie/es ...
 
-mädchen  ---> @noun(nom_or_dat_or_acc,neu,  fem_or_neu,sg,mädchen_rel).
-mädchens ---> @noun(gen,              neu,  fem_or_neu,sg,mädchen_rel).
-mädchen  ---> @noun(case,             genus,fem_or_neu,pl,mädchen_rel).
+mädchen  ---> @noun(nom_or_dat_or_acc,neu,  fem_or_neu,sg,mädchen_rel,human).
+mädchens ---> @noun(gen,              neu,  fem_or_neu,sg,mädchen_rel,human).
+mädchen  ---> @noun(case,             genus,fem_or_neu,pl,mädchen_rel,human).
 
 
 % Nomina mask
 
-affe   ---> @noun(nom,       mas,sg,affe_rel).
-affen  ---> @noun(gen_or_dat_or_acc,mas,sg,affe_rel).
-affen  ---> @noun(case,      mas,pl,affe_rel).
+affe   ---> @noun(nom,       mas,sg,affe_rel,animal).
+affen  ---> @noun(gen_or_dat_or_acc,mas,sg,affe_rel,animal).
+affen  ---> @noun(case,      mas,pl,affe_rel,animal).
 
 
-ball   ---> @noun(nom_or_dat_or_acc,mas,sg,ball_rel).
-balls  ---> @noun(gen,              mas,sg,ball_rel).
-bälle  ---> @noun(nom_or_gen_or_acc,mas,pl,ball_rel).
-bällen ---> @noun(dat,              mas,pl,ball_rel).
+ball   ---> @noun(nom_or_dat_or_acc,mas,sg,ball_rel,thing).
+balls  ---> @noun(gen,              mas,sg,ball_rel,thing).
+bälle  ---> @noun(nom_or_gen_or_acc,mas,pl,ball_rel,thing).
+bällen ---> @noun(dat,              mas,pl,ball_rel,thing).
 
-film   ---> @noun(nom_or_dat_or_acc,mas,sg,film_rel).
-films  ---> @noun(gen,              mas,sg,film_rel).
-filme  ---> @noun(nom_or_gen_or_acc,mas,pl,film_rel).
-filmen ---> @noun(dat,              mas,pl,film_rel).
+film   ---> @noun(nom_or_dat_or_acc,mas,sg,film_rel,info_bearer).
+films  ---> @noun(gen,              mas,sg,film_rel,info_bearer).
+filme  ---> @noun(nom_or_gen_or_acc,mas,pl,film_rel,info_bearer).
+filmen ---> @noun(dat,              mas,pl,film_rel,info_bearer).
 
-mann    ---> @noun(nom_or_dat_or_acc,mas,sg,mann_rel).
-mannes  ---> @noun(gen,              mas,sg,mann_rel).
-männer  ---> @noun(nom_or_gen_or_acc,mas,pl,mann_rel).
-männern ---> @noun(dat,              neu,pl,mann_rel).
+mann    ---> @noun(nom_or_dat_or_acc,mas,sg,mann_rel,human).
+mannes  ---> @noun(gen,              mas,sg,mann_rel,human).
+männer  ---> @noun(nom_or_gen_or_acc,mas,pl,mann_rel,human).
+männern ---> @noun(dat,              neu,pl,mann_rel,human).
 
-mitarbeiter  ---> @noun(nom_or_dat_or_acc,mas,sg,mitarbeiter_rel).
-mitarbeiters ---> @noun(gen,              mas,sg,mitarbeiter_rel).
-mitarbeiter  ---> @noun(nom_or_gen_or_acc,mas,pl,mitarbeiter_rel).
-mitarbeitern ---> @noun(dat,              mas,pl,mitarbeiter_rel).
+mitarbeiter  ---> @noun(nom_or_dat_or_acc,mas,sg,mitarbeiter_rel,human).
+mitarbeiters ---> @noun(gen,              mas,sg,mitarbeiter_rel,human).
+mitarbeiter  ---> @noun(nom_or_gen_or_acc,mas,pl,mitarbeiter_rel,human).
+mitarbeitern ---> @noun(dat,              mas,pl,mitarbeiter_rel,human).
 
-mörder  ---> @noun(nom_or_dat_or_acc,mas,sg,mörder_rel).
-mörders ---> @noun(gen,              mas,sg,mörder_rel).
-mörder  ---> @noun(nom_or_gen_or_acc,mas,pl,mörder_rel).
-mördern ---> @noun(dat,              neu,pl,mörder_rel).
+mörder  ---> @noun(nom_or_dat_or_acc,mas,sg,mörder_rel,human).
+mörders ---> @noun(gen,              mas,sg,mörder_rel,human).
+mörder  ---> @noun(nom_or_gen_or_acc,mas,pl,mörder_rel,human).
+mördern ---> @noun(dat,              neu,pl,mörder_rel,human).
 
-roman   ---> @noun(nom_or_dat_or_acc,mas,sg,roman_rel).
-romans  ---> @noun(gen,              mas,sg,roman_rel).
-romane  ---> @noun(nom_or_gen_or_acc,mas,pl,roman_rel).
-romanen ---> @noun(dat,              mas,pl,roman_rel).
+roman   ---> @noun(nom_or_dat_or_acc,mas,sg,roman_rel,info_bearer).
+romans  ---> @noun(gen,              mas,sg,roman_rel,info_bearer).
+romane  ---> @noun(nom_or_gen_or_acc,mas,pl,roman_rel,info_bearer).
+romanen ---> @noun(dat,              mas,pl,roman_rel,info_bearer).
 
 
-stock    ---> @noun(nom_or_dat_or_acc,mas,sg,stock_rel).
-stockes  ---> @noun(gen,              mas,sg,stock_rel).
-stöcker  ---> @noun(nom_or_gen_or_acc,mas,pl,stock_rel).
-stöckern ---> @noun(dat,              mas,pl,stock_rel).
+stock    ---> @noun(nom_or_dat_or_acc,mas,sg,stock_rel,thing).
+stockes  ---> @noun(gen,              mas,sg,stock_rel,thing).
+stöcker  ---> @noun(nom_or_gen_or_acc,mas,pl,stock_rel,thing).
+stöckern ---> @noun(dat,              mas,pl,stock_rel,thing).
 
-eis  ---> @noun(nom_or_dat_or_acc,neu,sg,eis_rel).
-eises ---> @noun(gen,              neu,sg,eis_rel).
+eis  ---> @noun(nom_or_dat_or_acc,neu,sg,eis_rel,substance).
+eises ---> @noun(gen,              neu,sg,eis_rel,substance).
 
 
 
 % Nomina fem
 
-frau   ---> @noun(case,fem,sg,frau_rel).
-frauen ---> @noun(case,fem,pl,frau_rel).
+frau   ---> @noun(case,fem,sg,frau_rel,human).
+frauen ---> @noun(case,fem,pl,frau_rel,human).
 
-speisekammer  ---> @noun(case,fem,sg,speisekammer_rel).
-speisekammern ---> @noun(case,fem,pl,speisekammer_rel).
+speisekammer  ---> @noun(case,fem,sg,speisekammer_rel,nongeo_location).
+speisekammern ---> @noun(case,fem,pl,speisekammer_rel,nongeo_location).
 
-tochter  ---> @relational_noun(case,             fem,sg,tochter_rel).
-töchter  ---> @relational_noun(nom_or_gen_or_acc,fem,pl,tochter_rel).
-töchtern ---> @relational_noun(dat,              fem,pl,tochter_rel).
+tochter  ---> @relational_noun(case,             fem,sg,tochter_rel,human).
+töchter  ---> @relational_noun(nom_or_gen_or_acc,fem,pl,tochter_rel,human).
+töchtern ---> @relational_noun(dat,              fem,pl,tochter_rel,human).
 
-wurst   ---> @noun(case,fem,sg,wurst_rel).
-würste  ---> @noun(nom_or_gen_or_acc,fem,pl,wurst_rel).
-würsten ---> @noun(dat,              fem,pl,wurst_rel).
+wurst   ---> @noun(case,fem,sg,wurst_rel,food).
+würste  ---> @noun(nom_or_gen_or_acc,fem,pl,wurst_rel,food).
+würsten ---> @noun(dat,              fem,pl,wurst_rel,food).
 
 
 % adjektivisch flektierte Nomina
@@ -190,16 +190,16 @@ würsten ---> @noun(dat,              fem,pl,wurst_rel).
 % Er ließ ihn Beamten werden.
 
 
-beamte ---> @adj_noun(nom_or_acc,fem,        sg,dtype, beamter_rel).
-beamte ---> @adj_noun(nom,       mas,        sg,strong,beamter_rel).
-beamte ---> @adj_noun(nom_or_acc,fem_or_mas, pl,weak,  beamter_rel).
+beamte ---> @adj_noun(nom_or_acc,fem,        sg,dtype, beamter_rel, human).
+beamte ---> @adj_noun(nom,       mas,        sg,strong,beamter_rel,human).
+beamte ---> @adj_noun(nom_or_acc,fem_or_mas, pl,weak,  beamter_rel, human).
 
-beamten ---> @adj_noun(gen_or_dat,fem_or_mas,sg,strong,beamter_rel).
+beamten ---> @adj_noun(gen_or_dat,fem_or_mas,sg,strong,beamter_rel,human).
 %beamten ---> @adj_noun(gen,       mas,       sg,weak,  beamter_rel).  % nicht gebraucht
-beamten ---> @adj_noun(case,      fem_or_mas,pl,strong,beamter_rel).
-beamten ---> @adj_noun(acc,       mas,       sg,dtype, beamter_rel).
-beamten ---> @adj_noun(gen,       mas,       pl,weak,  beamter_rel).
-beamten ---> @adj_noun(dat,       fem_or_mas,pl,weak,  beamter_rel).
+beamten ---> @adj_noun(case,      fem_or_mas,pl,strong,beamter_rel,human).
+beamten ---> @adj_noun(acc,       mas,       sg,dtype, beamter_rel, human).
+beamten ---> @adj_noun(gen,       mas,       pl,weak,  beamter_rel, human).
+beamten ---> @adj_noun(dat,       fem_or_mas,pl,weak,  beamter_rel, human).
 
 %beamtem ---> @adj_noun(dat,       mas,       sg,weak,  beamter_rel).  % nicht gebraucht
 
@@ -207,8 +207,8 @@ beamten ---> @adj_noun(dat,       fem_or_mas,pl,weak,  beamter_rel).
 %
 %beamter ---> @noun(gen_or_dat,fem,       sg,weak,  beamter_rel).      % nicht gebraucht
 
-beamter ---> @adj_noun(nom,       mas,       sg,weak,  beamter_rel).
-beamter ---> @adj_noun(gen,       fem_or_mas,pl,weak,  beamter_rel).
+beamter ---> @adj_noun(nom,       mas,       sg,weak,  beamter_rel, human).
+beamter ---> @adj_noun(gen,       fem_or_mas,pl,weak,  beamter_rel, human).
 
 
 
@@ -320,106 +320,113 @@ seines ---> @possessive(gen,       third, sg,mas_or_neu,sg,mas_or_neu,strong).
 
 
 
-aicke ---> @proper_noun(fem_or_mas,'Aicke').
+aicke ---> @proper_noun(fem_or_mas,'Aicke',human).
 
-conny ---> @proper_noun(fem_or_mas,'Conny').
+conny ---> @proper_noun(fem_or_mas,'Conny',human).
 
 % Verben
 
-belle    ---> @np_verb(first, sg, bellen_rel).
-bellst   ---> @np_verb(second,sg, bellen_rel).
-bellt    ---> @np_verb(third, sg, bellen_rel).
+belle    ---> @np_verb(first, sg, bellen_rel, agentive).
+bellst   ---> @np_verb(second,sg, bellen_rel, agentive).
+bellt    ---> @np_verb(third, sg, bellen_rel, agentive).
 
-bellen   ---> @np_verb(first_or_third, pl, bellen_rel).
-bellt    ---> @np_verb(second,         pl, bellen_rel).
+bellen   ---> @np_verb(first_or_third, pl, bellen_rel, agentive).
+bellt    ---> @np_verb(second,         pl, bellen_rel, agentive).
 
-lache    ---> @np_verb(first, sg, lachen_rel).
-lachst   ---> @np_verb(second,sg, lachen_rel).
-lacht    ---> @np_verb(third, sg, lachen_rel).
+lache    ---> @np_verb(first, sg, lachen_rel, agentive).
+lachst   ---> @np_verb(second,sg, lachen_rel, agentive).
+lacht    ---> @np_verb(third, sg, lachen_rel, agentive).
 
-lachen   ---> @np_verb(first_or_third, pl, lachen_rel).
-lacht    ---> @np_verb(second,         pl, lachen_rel).
+lachen   ---> @np_verb(first_or_third, pl, lachen_rel, agentive).
+lacht    ---> @np_verb(second,         pl, lachen_rel, agentive).
 
-schlafe  ---> @np_verb(first, sg, schlafen_rel).
-schläfst ---> @np_verb(second,sg, schlafen_rel).
-schläft  ---> @np_verb(third, sg, schlafen_rel).
+schlafe  ---> @np_verb(first, sg, schlafen_rel, agentive).
+schläfst ---> @np_verb(second,sg, schlafen_rel, agentive).
+schläft  ---> @np_verb(third, sg, schlafen_rel, agentive).
 
-schmilzt  ---> @np_verb(third, sg, schmelzen_rel).
+schmilzt  ---> @np_verb(third, sg, schmelzen_rel, thing_or_substance).
 
-schlafen ---> @np_verb(first_or_third, pl, schlafen_rel).
-schlaft  ---> @np_verb(second,         pl, schlafen_rel).
+schlafen ---> @np_verb(first_or_third, pl, schlafen_rel, agentive).
+schlaft  ---> @np_verb(second,         pl, schlafen_rel, agentive).
 
-spiele  ---> @np_verb(first,  sg, spielen_rel).
-spielst ---> @np_verb(second, sg, spielen_rel).
-spielt  ---> @np_verb(third,  sg, spielen_rel).
+spiele  ---> @np_verb(first,  sg, spielen_rel, agentive).
+spielst ---> @np_verb(second, sg, spielen_rel, agentive).
+spielt  ---> @np_verb(third,  sg, spielen_rel, agentive).
 
-spielen ---> @np_verb(first_or_third, pl, spielen_rel).
-spielt  ---> @np_verb(second,         pl, spielen_rel).
-
-
-graut   ---> @subjlos_np_verb(dat,grauen_rel).
+spielen ---> @np_verb(first_or_third, pl, spielen_rel, agentive).
+spielt  ---> @np_verb(second,         pl, spielen_rel, agentive).
 
 
-helfe    ---> @np_np_dat_verb(first, sg, helfen_rel).
-hilfst   ---> @np_np_dat_verb(second,sg, helfen_rel).
-hilft    ---> @np_np_dat_verb(third, sg, helfen_rel).
-
-helfen   ---> @np_np_dat_verb(first_or_third, pl, helfen_rel).
-helft    ---> @np_np_dat_verb(second,         pl, helfen_rel).
-
-jage     ---> @np_np_verb(first, sg, jagen_rel).
-jagst    ---> @np_np_verb(second,sg, jagen_rel).
-jagt     ---> @np_np_verb(third, sg, jagen_rel).
-
-kenne    ---> @np_np_verb(first, sg, kennen_rel).
-kennst   ---> @np_np_verb(second,sg, kennen_rel).
-kennt    ---> @np_np_verb(third, sg, kennen_rel).
-
-kennen   ---> @np_np_verb(first_or_third, pl, kennen_rel).
-kennt    ---> @np_np_verb(second,         pl, kennen_rel).
-
-liebe    ---> @np_np_verb(first, sg, lieben_rel).
-liebst   ---> @np_np_verb(second,sg, lieben_rel).
-liebt    ---> @np_np_verb(third, sg, lieben_rel).
-
-lieben   ---> @np_np_verb(first_or_third, pl, lieben_rel).
-liebt    ---> @np_np_verb(second,         pl, lieben_rel).
+graut   ---> @subjlos_np_verb(dat,grauen_rel,human).
 
 
-nehme  ---> @np_np_verb(first, sg, nehmen_rel).
-nimmst ---> @np_np_verb(second,sg, nehmen_rel).
-nimmt  ---> @np_np_verb(third, sg, nehmen_rel).
+helfe    ---> @np_np_dat_verb(first, sg, helfen_rel, object, agentive).
+hilfst   ---> @np_np_dat_verb(second,sg, helfen_rel, object, agentive).
+hilft    ---> @np_np_dat_verb(third, sg, helfen_rel, object, agentive).
 
-nehmen ---> @np_np_verb(first_or_third, pl, nehmen_rel).
-nehmt  ---> @np_np_verb(second,         pl, nehmen_rel).
+helfen   ---> @np_np_dat_verb(first_or_third, pl, helfen_rel, object, agentive).
+helft    ---> @np_np_dat_verb(second,         pl, helfen_rel, object, agentive).
+
+jage     ---> @np_np_verb(first, sg, jagen_rel, agentive, agentive).
+jagst    ---> @np_np_verb(second,sg, jagen_rel, agentive, agentive).
+jagt     ---> @np_np_verb(third, sg, jagen_rel, agentive, agentive).
+
+kenne    ---> @np_np_verb(first, sg, kennen_rel, agentive, anything).
+kennst   ---> @np_np_verb(second,sg, kennen_rel, agentive, anything).
+kennt    ---> @np_np_verb(third, sg, kennen_rel, agentive, anything).
+
+kennen   ---> @np_np_verb(first_or_third, pl, kennen_rel, agentive, anything).
+kennt    ---> @np_np_verb(second,         pl, kennen_rel, agentive, anything).
+
+male     ---> @np_np_verb(first, sg, malen_rel, agentive, anything).
+malst    ---> @np_np_verb(second,sg, malen_rel, agentive, anything).
+malt     ---> @np_np_verb(third, sg, malen_rel, agentive, anything).
+
+malen    ---> @np_np_verb(first_or_third, pl, malen_rel, agentive, anything).
+malt     ---> @np_np_verb(second,         pl, malen_rel, agentive, anything).
+
+liebe    ---> @np_np_verb(first, sg, lieben_rel, agentive, anything).
+liebst   ---> @np_np_verb(second,sg, lieben_rel, agentive, anything).
+liebt    ---> @np_np_verb(third, sg, lieben_rel, agentive, anything).
+
+lieben   ---> @np_np_verb(first_or_third, pl, lieben_rel, agentive, anything).
+liebt    ---> @np_np_verb(second,         pl, lieben_rel, agentive, anything).
 
 
-gebe  ---> @np_np_np_verb(first, sg, geben_rel).
-gibst ---> @np_np_np_verb(second,sg, geben_rel).
-gibt  ---> @np_np_np_verb(third, sg, geben_rel).
+nehme  ---> @np_np_verb(first, sg, nehmen_rel, agentive, object).
+nimmst ---> @np_np_verb(second,sg, nehmen_rel, agentive, object).
+nimmt  ---> @np_np_verb(third, sg, nehmen_rel, agentive, object).
 
-geben ---> @np_np_np_verb(first_or_third, pl, geben_rel).
-gebt  ---> @np_np_np_verb(second,         pl, geben_rel).
+nehmen ---> @np_np_verb(first_or_third, pl, nehmen_rel, agentive, object).
+nehmt  ---> @np_np_verb(second,         pl, nehmen_rel, agentive, object).
 
-gab   ---> @np_np_np_verb(first_or_third, sg, geben_rel).
 
-denke  ---> @np_pp_verb(first, sg, an_pform,acc,denken_an_rel).
-denkst ---> @np_pp_verb(second,sg, an_pform,acc,denken_an_rel).
-denkt  ---> @np_pp_verb(third, sg, an_pform,acc,denken_an_rel).
+gebe  ---> @np_np_np_verb(first, sg, geben_rel, agentive, agentive, object).
+gibst ---> @np_np_np_verb(second,sg, geben_rel, agentive, agentive, object).
+gibt  ---> @np_np_np_verb(third, sg, geben_rel, agentive, agentive, object).
 
-denken ---> @np_pp_verb(first_or_third, pl, an_pform,acc,denken_an_rel).
-denkt  ---> @np_pp_verb(second,         pl, an_pform,acc,denken_an_rel).
+geben ---> @np_np_np_verb(first_or_third, pl, geben_rel, agentive, agentive, object).
+gebt  ---> @np_np_np_verb(second,         pl, geben_rel, agentive, agentive, object).
+
+gab   ---> @np_np_np_verb(first_or_third, sg, geben_rel, agentive, agentive, object).
+
+denke  ---> @np_pp_verb(first, sg, an_pform,acc,denken_an_rel,agentive,anything).
+denkst ---> @np_pp_verb(second,sg, an_pform,acc,denken_an_rel,agentive,anything).
+denkt  ---> @np_pp_verb(third, sg, an_pform,acc,denken_an_rel,agentive,anything).
+
+denken ---> @np_pp_verb(first_or_third, pl, an_pform,acc,denken_an_rel,agentive,anything).
+denkt  ---> @np_pp_verb(second,         pl, an_pform,acc,denken_an_rel,agentive,anything).
 
 % NP-/Satzargument mit unterspezifiziertem Linking.
 fetze ---> @np_or_cp_verb(first,sg,fetzen_rel).
 fetzt ---> @np_or_cp_verb(second_or_third,sg,fetzen_rel).
 
-glaube  ---> @glauben_denken_verb(first, sg,glauben_rel).
-glaubst ---> @glauben_denken_verb(second,sg,glauben_rel).
-glaubt  ---> @glauben_denken_verb(third,sg,glauben_rel).
+glaube  ---> @glauben_denken_verb(first, sg,glauben_rel,agentive).
+glaubst ---> @glauben_denken_verb(second,sg,glauben_rel,agentive).
+glaubt  ---> @glauben_denken_verb(third,sg,glauben_rel,agentive).
 
-glauben ---> @glauben_denken_verb(first_or_third,pl,glauben_rel).
-glaubt  ---> @glauben_denken_verb(second,        pl,glauben_rel).
+glauben ---> @glauben_denken_verb(first_or_third,pl,glauben_rel,agentive).
+glaubt  ---> @glauben_denken_verb(second,        pl,glauben_rel,agentive).
 
 
 an  ---> @comp_prep(an_pform,acc).

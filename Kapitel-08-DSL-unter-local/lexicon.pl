@@ -70,57 +70,57 @@ schwierige   ---> @attr_adj(schwierig_rel).
 
 
 
-affe   ---> @noun(nom,       mas,sg,affe_rel).
-affen  ---> @noun(gen_or_dat_or_acc,mas,sg,affe_rel).
-affen  ---> @noun(case,      mas,pl,affe_rel).
+affe   ---> @noun(nom,       mas,sg,affe_rel,animal).
+affen  ---> @noun(gen_or_dat_or_acc,mas,sg,affe_rel,animal).
+affen  ---> @noun(case,      mas,pl,affe_rel,animal).
 
-beispiel ---> @noun(nom_or_dat_or_acc,neu,sg,beispiel_rel).
+beispiel ---> @noun(nom_or_dat_or_acc,neu,sg,beispiel_rel,info_content).
 
-buch   ---> @noun(nom_or_dat_or_acc,neu,sg,buch_rel).
+buch   ---> @noun(nom_or_dat_or_acc,neu,sg,buch_rel,info_bearer).
 
-buches ---> @noun(gen,neu,sg,buch_rel).
+buches ---> @noun(gen,neu,sg,buch_rel,info_bearer).
 
-einhorn ---> @noun(nom_or_dat_or_acc,neu,sg,einhorn_rel).
+einhorn ---> @noun(nom_or_dat_or_acc,neu,sg,einhorn_rel,animal).
 
-einhorns ---> @noun(gen,neu,sg,einhorn_rel).
+einhorns ---> @noun(gen,neu,sg,einhorn_rel,animal).
 
-film ---> @noun(nom_or_dat_or_acc,mas,sg,film_rel).
+film ---> @noun(nom_or_dat_or_acc,mas,sg,film_rel,info_bearer).
 
-frau ---> @noun(case,fem,sg,frau_rel).
+frau ---> @noun(case,fem,sg,frau_rel,human).
 
-kind   ---> @noun(nom_or_dat_or_acc,neu,sg,kind_rel).
+kind   ---> @noun(nom_or_dat_or_acc,neu,sg,kind_rel,human).
 
-kindes ---> @noun(gen,neu,sg,kind_rel).
+kindes ---> @noun(gen,neu,sg,kind_rel,human).
 
-mann ---> @noun(nom_or_dat_or_acc,mas,sg,mann_rel).
+mann ---> @noun(nom_or_dat_or_acc,mas,sg,mann_rel,human).
 
-mannes ---> @noun(gen,mas,sg,mann_rel).
+mannes ---> @noun(gen,mas,sg,mann_rel,human).
 
-mörder  ---> @noun(nom_or_dat_or_acc,mas,sg,mörder_rel).
+mörder  ---> @noun(nom_or_dat_or_acc,mas,sg,mörder_rel,human).
 
-mörders ---> @noun(gen,mas,sg,mörder_rel).
+mörders ---> @noun(gen,mas,sg,mörder_rel,human).
 
-mitarbeiter ---> @noun(nom_or_dat_or_acc,mas,sg,mitarbeiter_rel).
+mitarbeiter ---> @noun(nom_or_dat_or_acc,mas,sg,mitarbeiter_rel,human).
 
-mitarbeiters ---> @noun(gen,mas,sg,mitarbeiter_rel).
+mitarbeiters ---> @noun(gen,mas,sg,mitarbeiter_rel,human).
 
-roman ---> @noun(nom_or_dat_or_acc,mas,sg,roman_rel).
+roman ---> @noun(nom_or_dat_or_acc,mas,sg,roman_rel,info_bearer).
 
-romans ---> @noun(gen,mas,sg,roman_rel).
+romans ---> @noun(gen,mas,sg,roman_rel,info_bearer).
 
-speisekammer ---> @noun(case,fem,sg,speisekammer_rel).
+speisekammer ---> @noun(case,fem,sg,speisekammer_rel,nongeo_location).
 
-stock   ---> @noun(nom_or_dat_or_acc,mas,sg,stock_rel).
+stock   ---> @noun(nom_or_dat_or_acc,mas,sg,stock_rel,thing).
 
-stockes ---> @noun(gen,mas,sg,stock_rel).
+stockes ---> @noun(gen,mas,sg,stock_rel,thing).
 
-tochter ---> @relational_noun(case,fem,sg,tochter_rel).
+tochter ---> @relational_noun(case,fem,sg,tochter_rel,human).
 
-eis   ---> @noun(nom_or_dat_or_acc,neu,sg,eis_rel).
+eis   ---> @noun(nom_or_dat_or_acc,neu,sg,eis_rel,substance).
 
-eises ---> @noun(gen,neu,sg,eis_rel).
+eises ---> @noun(gen,neu,sg,eis_rel,substance).
 
-wurst ---> @noun(case,fem,sg,wurst_rel).
+wurst ---> @noun(case,fem,sg,wurst_rel,food).
 
 
 er  ---> @pers_pronoun(nom,third,sg,mas).
@@ -131,42 +131,42 @@ ihn ---> @pers_pronoun(acc,third,sg,mas).
 
 sie ---> @pers_pronoun(nom_or_acc,third,sg,fem).
 
-aicke ---> @proper_noun(fem_or_mas,'Aicke').
+aicke ---> @proper_noun(fem_or_mas,'Aicke',human).
 
-conny ---> @proper_noun(fem_or_mas,'Conny').
-
-
-bellt   ---> @np_verb(bellen_rel).
-
-lacht   ---> @np_verb(lachen_rel).
-
-schläft ---> @np_verb(schlafen_rel).
-
-schmilzt ---> @np_verb(schmelzen_rel).
-
-spielt  ---> @np_verb(spielen_rel).
-
-graut   ---> @subjlos_np_verb(dat,grauen_rel).
+conny ---> @proper_noun(fem_or_mas,'Conny',human).
 
 
-jagt  ---> @np_np_verb(jagen_rel).
+bellt   ---> @np_verb(bellen_rel,agentive).
 
-kennt ---> @np_np_verb(kennen_rel).
+lacht   ---> @np_verb(lachen_rel,agentive).
 
-liebt ---> @np_np_verb(lieben_rel).
+schläft ---> @np_verb(schlafen_rel,agentive).
+
+schmilzt ---> @np_verb(schmelzen_rel,thing_or_substance).
+
+spielt  ---> @np_verb(spielen_rel,agentive).
+
+graut   ---> @subjlos_np_verb(dat,grauen_rel,human).
 
 
-gab   ---> @np_np_np_verb(geben_rel).
+jagt  ---> @np_np_verb(jagen_rel,agentive,agentive).
 
-gibt  ---> @np_np_np_verb(geben_rel).
+kennt ---> @np_np_verb(kennen_rel,agentive,anything).
+
+liebt ---> @np_np_verb(lieben_rel,agentive,anything).
 
 
-denkt ---> @np_pp_verb(an_pform,acc,denken_an_rel).
+gab   ---> @np_np_np_verb(geben_rel,agentive,agentive,object).
+
+gibt  ---> @np_np_np_verb(geben_rel,agentive,agentive,object).
+
+
+denkt ---> @np_pp_verb(an_pform,acc,denken_an_rel,agentive,anything).
 
 % NP-/Satzargument mit unterspezifiziertem Linking.
 fetzt ---> @np_or_cp_verb(fetzen_rel).
 
-glaubt ---> @glauben_denken_verb(glauben_rel).
+glaubt ---> @glauben_denken_verb(glauben_rel,agentive).
 
 
 an ---> @comp_prep(an_pform).

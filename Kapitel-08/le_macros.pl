@@ -515,3 +515,62 @@ complementizer_word *>
 complementizer(CForm) :=
  (complementizer_word,
   loc:cat:head:cform:CForm).
+
+
+% Sorten an nominalen Indizes (wie Kapitel 16)
+noun(Case,Genus,Numerus,Relation,Sort) :=
+ (@noun(Case,Genus,Numerus,Relation),
+  loc:cont:ind:sort:Sort).
+
+relational_noun(Case,Genus,Numerus,Relation,Sort) :=
+ (@relational_noun(Case,Genus,Numerus,Relation),
+  loc:cont:ind:sort:Sort).
+
+proper_noun(Genus,Name,Sort) :=
+ (@proper_noun(Genus,Name),
+  loc:cont:ind:sort:Sort).
+
+(pers_pronoun,
+ loc:cont:ind:(per:first,
+               num:sg))  *> loc:cont:ind:sort:human.
+
+% wir oder ihr können Katzen einschließen.
+(pers_pronoun,
+ loc:cont:ind:(per:first,
+               num:pl))  *> loc:cont:ind:sort:agentive.
+
+(pers_pronoun,
+ loc:cont:ind:per:second) *> loc:cont:ind:sort:agentive.
+
+
+% Sorten (Selektionsrestriktionen) wie in Kapitel 16, z. B. für die
+% LP-Regel belebt < unbelebt. Die Sorten stehen am Index (event_or_index:sort),
+% die Typen stammen aus ../Gemeinsames/verbmobil-ontology.tdl.
+
+glauben_denken_verb(Relation,Sort) :=
+ (@glauben_denken_verb(Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort)).
+
+np_np_np_verb(Relation,Sort1,Sort2,Sort3) :=
+ (@np_np_np_verb(Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort1,
+                   arg2:sort:Sort2,
+                   arg3:sort:Sort3)).
+
+np_np_verb(Relation,Sort1,Sort2) :=
+ (@np_np_verb(Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort1,
+                   arg2:sort:Sort2)).
+
+np_pp_verb(PForm,Case,Relation,Sort1,Sort2) :=
+ (@np_pp_verb(PForm,Case,Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort1,
+                   arg2:sort:Sort2)).
+
+np_verb(Relation,Sort) :=
+ (@np_verb(Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort)).
+
+subjlos_np_verb(Case,Relation,Sort) :=
+ (@subjlos_np_verb(Case,Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort)).

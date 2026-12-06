@@ -247,10 +247,10 @@ ts(184,"Er sieht den Affen schlafen.",@decl,1,[1],_Generated,'Kapitel 15: Anhebu
 ts(185,"Er sieht es schlafen.",@decl,1,[1],_Generated,'Kapitel 15: Anhebung und Kontrolle').
 ts(186,"Er versucht, den Aufsatz zu lesen.",@decl,2,[1,1],_Generated,'Kapitel 15: Anhebung und Kontrolle').
 ts(187,"Er verspricht ihm, den Aufsatz zu lesen.",@decl,2,[1,1],_Generated,'Kapitel 15: Anhebung und Kontrolle').
-ts(188,"Er zwingt ihn, den Aufsatz zu lesen.",@decl,3,[1,1,1],_Generated,'Kapitel 15: Anhebung und Kontrolle').
+ts(188,"Er zwingt ihn, den Aufsatz zu lesen.",@decl,2,[1,1],_Generated,'Kapitel 15: Anhebung und Kontrolle').
 ts(189,"dass ihn der Mann zu lesen versucht",@root,1,[],_Generated,'Kapitel 15: Anhebung und Kontrolle').
 ts(190,"dass ihn zu lesen der Mann versucht",@root,1,[],_Generated,'Kapitel 15: Anhebung und Kontrolle').
-ts(191,"dass er ihn den Aufsatz lesen sah",@root,2,[],_Generated,'Kapitel 15: Anhebung und Kontrolle').
+ts(191,"dass er ihn den Aufsatz lesen sah",@root,1,[],_Generated,'Kapitel 15: Anhebung und Kontrolle').
 ts(192,"Zu lachen beginnt er.",@decl,1,[1],_Generated,'Kapitel 15: Anhebung und Kontrolle').
 ts(193,"Den Aufsatz zu lesen beginnt er.",@decl,1,[1],_Generated,'Kapitel 15: Anhebung und Kontrolle').
 % es-expl < XP

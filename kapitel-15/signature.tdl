@@ -707,7 +707,10 @@ perfect_rel := arg03_relation.
 
 
 
-event_or_index := bot.
+; SORT: Sorte (Ontologie aus ../Gemeinsames/verbmobil-ontology.tdl), z. B. für
+; Selektionsrestriktionen und die LP-Regel belebt < unbelebt.
+event_or_index := bot & [
+      sort anything].
 
 event := event_or_index & [
   mode mode ].

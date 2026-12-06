@@ -51,6 +51,13 @@ coord_phrase *>
          trace:minus),
         trace:minus].
 
+% Die Kombination aus Verbspur und Extraktionsspur ist trace:minus und wird
+% oben nicht ausgeschlossen. "und" braucht ein overtes zweites Konjunkt
+% (wie Kapitel 17). Sonst bildet der Generator z. B. Koordinationen ohne
+% "und" mit leerem zweitem Konjunkt.
+(head_complement_phrase,
+ head_dtr:conj_word) *> non_head_dtrs:hd:phon:ne_list.
+
 x_conj_y_coord_phrase :=
   (coord_phrase,
    loc:(cat:Cat,
