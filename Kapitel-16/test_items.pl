@@ -14,8 +14,7 @@
 % skip_generator_test([37,43,47,53,54,55,133,134,135,137,139,140]).
 
 % Diese Wortform darf auch durch Lexikonregeln nicht erzeugt werden.
-% geschlafene und gegraute existieren jetzt für die Partikelverben. =:-(
-unknown_words([geholfene,geregnete,gedurft,gehabte,seiende,wordene]).
+unknown_words([geholfene,geregnete,geschlafene,gegraute,gedurft,gehabte,seiende,wordene]).
 
 % Bei Beispielen mit mehreren Analysen kann man nur von einer bestimmten generieren lassen.
 % generate_only([[66,1]]).
