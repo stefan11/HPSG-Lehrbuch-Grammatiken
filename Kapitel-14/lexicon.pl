@@ -402,6 +402,15 @@ kennt    ---> @np_np_verb(second,         pl, kennen_rel).
 
 kennen   ---> @np_np_verb(bse, kennen_rel).
 
+male     ---> @np_np_verb(first, sg, malen_rel).
+malst    ---> @np_np_verb(second,sg, malen_rel).
+malt     ---> @np_np_verb(third, sg, malen_rel).
+
+malen    ---> @np_np_verb(first_or_third, pl, malen_rel).
+malt     ---> @np_np_verb(second,         pl, malen_rel).
+
+malen    ---> @np_np_verb(bse, malen_rel).
+
 lese     ---> @np_np_verb(first, sg, lesen_rel).
 liest    ---> @np_np_verb(second,sg, lesen_rel).
 liest    ---> @np_np_verb(third, sg, lesen_rel).

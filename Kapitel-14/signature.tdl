@@ -13,7 +13,8 @@ sign := bot & [
  synsem synsem,
  v2     bool,
  rels  list,
- hcons list ].
+ hcons list,
+ generator_rels list ]. ; nur für die Abdeckung beim Generieren (setup.pl)
 
 list := bot.
 e_list := list.
@@ -516,6 +517,7 @@ jagen_rel     := arg012_relation.
 kennen_rel    := arg012_relation.
 lesen_rel     := arg012_relation.
 lieben_rel    := arg012_relation.
+malen_rel     := arg012_relation.
 nehmen_rel    := arg012_relation.
 singen_rel    := arg012_relation.
 
@@ -684,3 +686,7 @@ minus_or_vm         := minus_or_extraction_or_vm.
 extraction := extraction_or_minus & extraction_or_vm.
 minus      := extraction_or_minus & minus_or_vm          & bool.
 vm         := extraction_or_vm    & minus_or_vm.
+
+; Nur für die Abdeckung beim Generieren, nie Teil der RELS-Liste (setup.pl).
+generator_relation := bot & [generator_index event_or_index].
+generator_pers_pronoun_rel := generator_relation & [generator_index index].

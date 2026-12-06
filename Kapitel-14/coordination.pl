@@ -131,6 +131,13 @@ coord_phrase *>
          synsem:trace:minus),
         synsem:trace:minus].
 
+% Die Kombination aus Verbspur und Extraktionsspur ist trace:minus und wird
+% oben nicht ausgeschlossen. "und" braucht ein overtes zweites Konjunkt
+% (wie Kapitel 17). Sonst bildet der Generator z. B. Koordinationen ohne
+% "und" mit leerem zweitem Konjunkt.
+(head_complement_phrase,
+ head_dtr:conj_word) *> non_head_dtrs:hd:phon:ne_list.
+
 % Unklar warum bei EFD-Berechnungt 4 x conj y phrasen lizenziert werden.
 %coord_phrase *>
 %  dtrs:[phon:ne_list,phon:ne_list].

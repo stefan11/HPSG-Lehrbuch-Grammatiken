@@ -27,7 +27,7 @@ ts(16,"das Eis in schmilzt",@root,0,[],_Generated,'Kapitel 4: Valenz, Kopfmerkma
 
 ts(17,"Jede Tochter eines Mitarbeiters schläft.",@decl,1,[2],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(18,"der mutmaßliche Affe",@root,1,[],_Generated,'Kapitel 5: Semantik, Skopus').
-ts(19,"Ihr Affe schläft.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
+ts(19,"Sein Affe schläft.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(20,"Der angeblich kleine Affe schläft.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(21,"Der Affe schläft wahrscheinlich.",@decl,1,[2],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(22,"Jeder Affe glaubt, dass ein Einhorn schläft.",@decl,1,[3],_Generated,'Kapitel 5: Semantik, Skopus').
@@ -68,7 +68,7 @@ ts(48,"Kennt der Affe lacht und den Stock?",@interrog,0,[],_Generated,'Kapitel 8
 ts(49,"Gibt der Affe lacht und dem Kind den Stock?",@interrog,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 
 % Spielt das Kind [spielt und lacht]. mit [spielt und lacht] statt Spur.
-ts(50,"Spielt das Kind spielt und lacht?",@interrog,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
+ts(50,"Spielt das Kind spielt und lacht",@root,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 
 ts(51,"dass das Kind dem Affen den Stock morgen gibt",@root,1,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(52,"dass das Kind dem Affen morgen den Stock gibt",@root,1,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
@@ -92,130 +92,142 @@ ts(66,"Er den Stock gibt dem Affen.",@decl,0,[],_Generated,'Kapitel 9: Vorfeldbe
 ts(67,"Der Affe nimmt den Stock und lacht.",@decl,1,[1],_Generated,'Kapitel 9: Vorfeldbesetzung').
 % Satztyp:
 ts(68,"Ein Affe nimmt einen Stock und das Kind lacht.",@decl,1,[1],_Generated,'Kapitel 9: Vorfeldbesetzung').
+ts(69,"Ein Affe nimmt einen Stock und lacht das Kind",@root,0,[],_Generated,'Kapitel 9: Vorfeldbesetzung').
+% Extraktion ist nicht Across-the-board (ATB)
+ts(70,"Dem Mann glaubt Aicke, dass er ein Buch gibt und ein Märchen erzählt.",@decl,1,[8],_Generated,'Kapitel 9: Vorfeldbesetzung').
+% Extraktion ist ATB
+ts(71,"Dem Mann glaubt Aicke, dass er ein Buch gibt und dass er ein Märchen erzählt.",@decl,1,[8],_Generated,'Kapitel 9: Vorfeldbesetzung').
 % Klaus ist ein Idiot und warum merkt das außer mir niemand?
 
 
-ts(69,"Der Affe, der schläft, kennt das Kind.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
-ts(70,"die Speisekammer, in der er schläft",@root,1,[],_Generated,'Kapitel 10: Relativsätze').
+ts(72,"Der Affe, der schläft, kennt das Kind.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
+ts(73,"die Speisekammer, in der er schläft",@root,1,[],_Generated,'Kapitel 10: Relativsätze').
 % Relativsatz als Prämodifier
-ts(71,"der, der schläft, Affe",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(74,"der, der schläft, Affe",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
 % Relativphrase nach dem finiten Satz
-ts(72,"Der Affe, schläft der, kennt das Kind.",@decl,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(75,"Der Affe, schläft der, kennt das Kind.",@decl,0,[],_Generated,'Kapitel 10: Relativsätze').
 % komplexe Relativphrase mit Relativwort in der postnominalen PP.
-ts(73,"die Speisekammer, der Affe in der schläft",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
-ts(74,"Ein Affe, dessen Kind schläft, lacht.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
+ts(76,"die Speisekammer, der Affe in der schläft",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(77,"Ein Affe, dessen Kind schläft, lacht.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
 % Wenn REL nicht nach oben gereicht wird, kann "der Affe" einfach als Relativphrase verwendet werden.
-ts(75,"Der Affe, der Affe schläft, lacht",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(78,"Der Affe, der Affe schläft, lacht",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
 % Relativsatz mit Verbspur statt mit overtem Verb
-ts(76,"Der Affe, der den Stock, lacht",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
-ts(77,"Der Affe, dessen Stock und dessen Roman ich kenne, schläft.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
-ts(78,"Der Affe, von dessen Kind er ein Bild kennt, lacht.",@decl,1,[2],_Generated,'Kapitel 10: Relativsätze').
+ts(79,"Der Affe, der den Stock, lacht",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(80,"Der Affe, dessen Stock und dessen Roman ich kenne, schläft.",@decl,1,[1],_Generated,'Kapitel 10: Relativsätze').
+ts(81,"Der Affe, von dessen Kind er ein Bild malt, lacht.",@decl,1,[2],_Generated,'Kapitel 10: Relativsätze').
 
-ts(79,"Der Affe, ein Bild von dessen Kind er kennt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
-ts(80,"Der Affe, ein Bild dessen Kindes er kennt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
-ts(81,"Der Affe, dessen Kind er ein Bild von kennt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
-ts(82,"Der Affe, dessen Kindes er ein Bild kennt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(82,"Der Affe, ein Bild von dessen Kind er malt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(83,"Der Affe, ein Bild dessen Kindes er malt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(84,"Der Affe, dessen Kind er ein Bild von malt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
+ts(85,"Der Affe, dessen Kindes er ein Bild malt, lacht.",@root,0,[],_Generated,'Kapitel 10: Relativsätze').
 
 
-ts(83,"Ich schlafe.",@decl,1,[1],_Generated,'Kapitel 12: Kongruenz').
-ts(84,"Du schläfst.",@decl,1,[1],_Generated,'Kapitel 12: Kongruenz').
-ts(85,"Er schläft.",@decl,1,[1],_Generated,'Kapitel 12: Kongruenz').
-ts(86,"Er schläfst.",@decl,0,[],_Generated,'Kapitel 12: Kongruenz').
-ts(87,"die Männern",@root,0,[],_Generated,'Kapitel 12: Kongruenz').
-ts(88,"der kluge  Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(89,"des klugen Mannes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(90,"dem klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(91,"den klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(92,"die klugen Männer",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(93,"der klugen Männer",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(94,"den klugen Männern",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(95,"das kluge  Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(96,"des klugen Kindes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(97,"dem klugen Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(86,"Ich schlafe.",@decl,1,[1],_Generated,'Kapitel 12: Kongruenz').
+ts(87,"Du schläfst.",@decl,1,[1],_Generated,'Kapitel 12: Kongruenz').
+ts(88,"Er schläft.",@decl,1,[1],_Generated,'Kapitel 12: Kongruenz').
+ts(89,"Er schläfst.",@decl,0,[],_Generated,'Kapitel 12: Kongruenz').
+ts(90,"die Männern",@root,0,[],_Generated,'Kapitel 12: Kongruenz').
+ts(91,"der kluge  Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(92,"des klugen Mannes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(93,"dem klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(94,"den klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(95,"die klugen Männer",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(96,"der klugen Männer",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(97,"den klugen Männern",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(98,"das kluge  Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(99,"des klugen Kindes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(100,"dem klugen Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
 
-ts(98,"die klugen Kinder",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(99,"der klugen Kinder",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(100,"den klugen Kindern",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(101,"die kluge  Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(102,"der klugen Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(103,"die klugen Frauen",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(104,"der klugen Frauen",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(105,"den klugen Frauen",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(106,"ein   kluger Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(107,"eines klugen Mannes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(108,"einem klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(109,"einen klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(110,"ein   kluges Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(111,"eines klugen Kindes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(112,"einem klugen Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(113,"eine  kluge  Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(114,"einer klugen Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(115,"seine kluge Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(116,"sein kluger Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(117,"sein kluges Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(118,"seiner klugen Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(119,"seines klugen Mannes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(120,"seines klugen Kindes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(121,"seinem klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(122,"seinem klugen Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(123,"seinen klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(124,"ein kluger Beamter",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(125,"eines klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(126,"einem klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(127,"einen klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(128,"eine kluge Beamte",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(129,"einer klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(130,"der kluge Beamte",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(131,"des klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(132,"dem klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(133,"den klugen Beamten",@root,2,[],_Generated,'Kapitel 12: Kongruenz').
-ts(134,"die kluge Beamte",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
-ts(135,"der klugen Beamten",@root,2,[],_Generated,'Kapitel 12: Kongruenz').
-ts(136,"Die kleinen Kinder schlafen.",@decl,1,[1],_Generated,'Kapitel 12: Kongruenz').
-ts(137,"Kleine Kinder schlafen.",@decl,1,[1],_Generated,'Kapitel 12: Kongruenz').
-ts(138,"Die kleine Kinder schlafen.",@decl,0,[],_Generated,'Kapitel 12: Kongruenz').
-ts(139,"Kleinen Kinder schlafen.",@decl,0,[],_Generated,'Kapitel 12: Kongruenz').
+ts(101,"die klugen Kinder",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(102,"der klugen Kinder",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(103,"den klugen Kindern",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(104,"die kluge  Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(105,"der klugen Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(106,"die klugen Frauen",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(107,"der klugen Frauen",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(108,"den klugen Frauen",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(109,"ein   kluger Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(110,"eines klugen Mannes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(111,"einem klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(112,"einen klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(113,"ein   kluges Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(114,"eines klugen Kindes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(115,"einem klugen Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(116,"eine  kluge  Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(117,"einer klugen Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(118,"seine kluge Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(119,"sein kluger Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(120,"sein kluges Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(121,"seiner klugen Frau",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(122,"seines klugen Mannes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(123,"seines klugen Kindes",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(124,"seinem klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(125,"seinem klugen Kind",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(126,"seinen klugen Mann",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(127,"ein kluger Beamter",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(128,"eines klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(129,"einem klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(130,"einen klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(131,"eine kluge Beamte",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(132,"einer klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(133,"der kluge Beamte",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(134,"des klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(135,"dem klugen Beamten",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(136,"den klugen Beamten",@root,2,[],_Generated,'Kapitel 12: Kongruenz').
+ts(137,"die kluge Beamte",@root,1,[],_Generated,'Kapitel 12: Kongruenz').
+ts(138,"der klugen Beamten",@root,2,[],_Generated,'Kapitel 12: Kongruenz').
+ts(139,"Die kleinen Kinder schlafen.",@decl,1,[1],_Generated,'Kapitel 12: Kongruenz').
+ts(140,"Kleine Kinder schlafen.",@decl,1,[1],_Generated,'Kapitel 12: Kongruenz').
+ts(141,"Die kleine Kinder schlafen.",@decl,0,[],_Generated,'Kapitel 12: Kongruenz').
+ts(142,"Kleinen Kinder schlafen.",@decl,0,[],_Generated,'Kapitel 12: Kongruenz').
 
 % Kongruenz bei nominalem Argument von fetzen.
-ts(140,"Ich fetze.",@decl,1,[1],[1],'Kapitel 12: Kongruenz').
-ts(141,"Du  fetzt.",@decl,1,[1],[1],'Kapitel 12: Kongruenz').
+ts(143,"Ich fetze.",@decl,1,[1],[1],'Kapitel 12: Kongruenz').
+ts(144,"Du  fetzt.",@decl,1,[1],[1],'Kapitel 12: Kongruenz').
 
-%ts(142,"Er arbeitet der ganze Tag", @root,0,[],_Generated,'Kapitel 13: Kasus').
-%ts(143,"weil der ganze Tag gearbeitet wurde"@root,0,[],_Generated,'Kapitel 13: Kasus').
+%ts(145,"Er arbeitet der ganze Tag", @root,0,[],_Generated,'Kapitel 13: Kasus').
+%ts(146,"weil der ganze Tag gearbeitet wurde"@root,0,[],_Generated,'Kapitel 13: Kasus').
 
-%ts(144,"Dass Aicke lacht, freut mich.",@decl,1,[1],_Generated,'Kapitel 13: Kasus').
-%ts(145,"Dass Aicke lacht, freut er.",  @decl,0,[],_Generated,'Kapitel 13: Kasus').
+%ts(147,"Dass Aicke lacht, freut mich.",@decl,1,[1],_Generated,'Kapitel 13: Kasus').
+%ts(148,"Dass Aicke lacht, freut er.",  @decl,0,[],_Generated,'Kapitel 13: Kasus').
 
 
 
 % Verbalkomplexe
-ts(146,"dass er lachen wird",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex').
-ts(147,"dass lachen er wird",@root,0,[],_Generated,'Kapitel 14: Verbalkomplex').
-ts(148,"dass er den Aufsatz lesen wird",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex').
-ts(149,"dass lesen er den Aufsatz wird",@root,0,[],_Generated,'Kapitel 14: Verbalkomplex').
-ts(150,"dass er lesen den Aufsatz wird",@root,0,[],_Generated,'Kapitel 14: Verbalkomplex').
-ts(151,"Er wird das Lied singen dürfen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex').
-ts(152,"Er wird lachen können wollen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex').
+ts(149,"dass er lachen wird",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex').
+ts(150,"dass lachen er wird",@root,0,[],_Generated,'Kapitel 14: Verbalkomplex').
+ts(151,"dass er den Aufsatz lesen wird",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex').
+ts(152,"dass lesen er den Aufsatz wird",@root,0,[],_Generated,'Kapitel 14: Verbalkomplex').
+ts(153,"dass er lesen den Aufsatz wird",@root,0,[],_Generated,'Kapitel 14: Verbalkomplex').
+ts(154,"Er wird den Aufsatz lesen dürfen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex').
+ts(155,"Er wird das Lied singen dürfen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex').
+ts(156,"Er wird lachen können wollen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex').
 
 % Partial Verb Phrase Fronting
-ts(153,"Lachen muss er.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + PVP').
-ts(154,"Dem Kind erzählen muss er das Märchen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + PVP').
-ts(155,"Ein Märchen erzählen muss er dem Kind.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + PVP').
-ts(156,"Ein Märchen erzählen wird er ihm müssen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + PVP').
-ts(157,"Müssen wird er ihm ein Märchen erzählen.",@decl,0,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(157,"Lachen muss er.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(158,"Dem Kind erzählen muss er das Märchen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(159,"Ein Märchen erzählen muss er dem Kind.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(160,"Ein Märchen erzählen wird er ihm müssen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(161,"Müssen wird er ihm ein Märchen erzählen.",@decl,0,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
 
 % Oberfeldumstellung z.T. mit Ersatzinfinitiv
-ts(158,"dass Aicke den Roman wird lesen dürfen",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
-ts(159,"dass Aicke den Roman hat lesen dürfen",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
-ts(160,"dass Aicke den Roman wird haben lesen dürfen",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
-ts(161,"Aicke wird haben schlafen wollen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + Oberfeldumstellung').
+ts(162,"dass Aicke den Roman wird lesen dürfen",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(163,"dass Aicke den Roman lesen dürfen wird",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(164,"dass Aicke den Roman hat lesen dürfen",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(165,"dass Aicke den Roman lesen dürfen hat",@root,0,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(166,"dass Aicke den Roman hat lesen gedurft",@root,0,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(167,"dass Aicke den Roman wird haben lesen dürfen",@root,1,[],_Generated,'Kapitel 14: Verbalkomplex + PVP').
+ts(168,"Aicke wird haben schlafen wollen.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + Oberfeldumstellung').
+ts(169,"Schlafen wollen wird Aicke haben.",@decl,1,[1],_Generated,'Kapitel 14: Verbalkomplex + Oberfeldumstellung').
+% Das hat zwei Lesarten, wenn man eine FLIP+-Spur erlaubt. Dann kann wird vor der Extraktionsspur stehen.
+ts(170,"Einen Aufsatz lesen müssen, glaubt er, dass Aicke wird.",@decl,1,[4],_Generated,'Kapitel 14: Verbalkomplex + Oberfeldumstellung').
 
 
 % scheinbar mehrfache Vorfeldbesetzung uncomment loding :- ['mehrfache-vorfeldbesetzung']. in theory.pl
-% ts(162,"Der Frau das Buch gibt er nicht.",@decl,1,_Scopes,_Generated,'Kapitel 14: Merhfache Vorfeldbesetzung').
-% ts(163,"Der Frau den Aufsatz will er geben.",@decl,1,_Scopes,_Generated,'Kapitel 14: Merhfache Vorfeldbesetzung').
-% ts(164,"Der Frau der Aufsatz gibt er.",@root,0,_Scopes,_Generated,'Kapitel 14: Merhfache Vorfeldbesetzung').
-% ts(165,"Der Frau der Aufsatz will er geben.",@root,0,_Scopes,_Generated,'Kapitel 14: Merhfache Vorfeldbesetzung').
+% ts(171,"Der Frau das Buch gibt er nicht.",@decl,1,_Scopes,_Generated,'Kapitel 14: Merhfache Vorfeldbesetzung').
+% ts(172,"Der Frau den Aufsatz will er geben.",@decl,1,_Scopes,_Generated,'Kapitel 14: Merhfache Vorfeldbesetzung').
+% ts(173,"Der Frau der Aufsatz gibt er.",@root,0,_Scopes,_Generated,'Kapitel 14: Merhfache Vorfeldbesetzung').
+% ts(174,"Der Frau der Aufsatz will er geben.",@root,0,_Scopes,_Generated,'Kapitel 14: Merhfache Vorfeldbesetzung').
 
 
 % Generierungstests: tg(Nummer,Eingabe,Startsymbol,AnzahlAbleitungen,Kommentar).
