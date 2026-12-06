@@ -40,6 +40,26 @@ head_complement_phrase *>
                                                             realized:minus)],LastPart)),
     non_head_dtrs:[synsem:NonHeadDtr]).
 
+
+% DA ist nicht wirklich ein Valenzmerkmal. In früheren Auflagen des Buches war es ein Kopfmerkmal,
+% aber das geht wegen der Koordination nicht. Wenn es ein Kopf-Merkmal wäre, würden die Indizes der
+% beiteiligten Subjekte identifiziert und eine von-PP im zweiten Konjunkt würde als von-PP zu beiden
+% Verben interpretiert.
+% Aicke kennt und liebt den Roman. -*-> Der Roman wird gekannt und von Aicxke geliebt.
+headed_phrase *>
+   (synsem:loc:cat:da:DA,
+    head_dtr:synsem:loc:cat:da:DA).
+
+% DEFINITENESS (Definitheit für LP-Regeln) ist aus demselben Grund kein Kopfmerkmal:
+% "einen Film und den Roman" teilt HEAD. Kopfphrasen übernehmen den Wert der Kopftochter,
+% Koordination siehe coordination.pl.
+headed_phrase *>
+   (synsem:definiteness:Def,
+    head_dtr:synsem:definiteness:Def).
+
+% DA ist nur für Verben und adjektivische Partizipien relevant
+head:(noun;adj;prep;comp) *> da:e_list.
+
 % specifiers are taken off the list from the beginning of the list
 % so the prefix must be a list of spirits.
 head_specifier_phrase *>
@@ -130,17 +150,23 @@ headed_phrase *>
 */
 
 headed_phrase *>
-   (synsem:loc:cont:ind:Ind,
-    head_dtr:synsem:loc:cont:ind:Ind).
+   (synsem:loc:cont:(ind:Ind,
+                     key:Key),
+    head_dtr:synsem:loc:cont:(ind:Ind,
+                              key:Key)).
 
 % head_complement_phrase, head_specifier_phrase, head_filler_phrase
 head_non_adjunct_phrase *>
-   (synsem:loc:cont:ltop:LTop,
-    head_dtr:synsem:loc:cont:ltop:LTop).
+   (synsem:loc:cont:(ltop:LTop,
+                     aktionsart:Aktionsart),
+    head_dtr:synsem:loc:cont:(ltop:LTop,
+                              aktionsart:Aktionsart)).
 
 head_adjunct_phrase *>
-   (synsem:loc:cont:ltop:LTop,
-    non_head_dtrs:[synsem:loc:cont:ltop:LTop]).
+   (synsem:loc:cont:(ltop:LTop,
+                     aktionsart:Aktionsart),
+    non_head_dtrs:[synsem:loc:cont:(ltop:LTop,
+                                    aktionsart:Aktionsart)]).
 
 % Wegen „ein scheinbar schwieriges Beispiel“ kann sich „schwieriges“ nicht im Lexikon den LTop-Wert
 % von „Beispiel“ nehmen, denn der LTop-Wert von „Beispiel“ muss mit dem von „scheinbar schwieriges“ gleichgesetzt werden.
@@ -171,6 +197,7 @@ verb_movement_rule *>
   phon:Phon,
   synsem:(loc:(cat:(head:(verb,
                           subj:raise(Subj)),
+                    da:DA,
                     comps:hd:arg:loc:(cat:head:dsl:Loc,
                                       cont:Cont)),
                cont:Cont),
@@ -183,9 +210,10 @@ verb_movement_rule *>
   dtrs:[( %word,
           phon:Phon,
           synsem:(loc:(Loc,
-                       cat:head:(verb,
-                                 initial:minus,
-                                 subj:Subj)),
+                       cat:(head:(verb,
+                                  initial:minus,
+                                  subj:Subj),
+                            da:DA)),
                   nonloc:Nonloc,
                   trace:Trace,
                   lex:Lex,
@@ -254,8 +282,27 @@ verb_initial_rule *>
 % Auch * [[Den Roman kennt] und [schläft]] er.
 
 (verb_initial_rule,
- dtrs:[coord_phrase]) *> dtrs:hd:dtrs:[synsem:phrase:minus,              % X
+ dtrs:hd:coord_phrase) *> dtrs:hd:dtrs:[synsem:phrase:minus,              % X
                                        dtrs:tl:hd:synsem:phrase:minus].  % Y
+
+% Das schließt einstellige Verben als Konjunkte aus, wenn deren Argument im Vorfeld steht.
+%
+% Er arbeitet und lacht.
+%
+% Sonst wäre beides möglich:
+% Er_i [arbeitet und lacht]_j _i _j
+% Er_i [arbeitet_j _i _j] und [lacht_k _i _k].
+%
+% Möglich bleibt:
+%
+% Er kennt und liebt diesen Roman.
+% Er arbeitet oft und lacht nicht.
+% Arbeitet und lacht er.
+
+(verb_initial_rule,
+ dtrs:hd:(coord_phrase,
+          synsem:loc:cat:comps:tl:e_list)) *> dtrs:hd:synsem:loc:cat:comps:hd:arg:nonloc:slash:e_list.
+
 
 % * Er schläft schläft.
 (headed_phrase,
@@ -381,7 +428,7 @@ filler_phrase *>
                   nonloc:slash:[Slash])]).
 
 head_filler_phrase *>
-   (v2:plus,
+   (synsem:v2:plus,
     head_dtr:synsem:loc:cat:head:initial:plus).
 
 %%
@@ -391,7 +438,10 @@ head_non_filler_phrase *>
                                                          % If list_with ... is stated first, rule computation does not terminate.
                                                          % This seems to be a bug. (St. Mü. 01.04.2025)
        head_dtr:synsem:nonloc:slash:Slash1,
-       non_head_dtrs:[synsem:nonloc:slash:Slash2]).
+       non_head_dtrs:[synsem:nonloc:slash:Slash2],
+       synsem:v2:minus).
+
+lexical_sign *> synsem:v2:minus.
 
 % In Argumentpositionen dürfen nur phrasale Einheiten
 % stehen. Das wird gebraucht, da ausgeschlossen werden muß,
@@ -557,15 +607,41 @@ head_cluster_phrase *> head_dtr:synsem:trace:minus_or_vm.
  synsem:loc:cat:head:optionally_coherent:plus,
  non_head_dtrs:hd:e_trace) *> non_head_dtrs:hd:synsem:loc:cat:comps:at_least_one_unrealized_element.
 
+% Original implementation (kept for comparison; inactive):
+% This was a correctness problem, not merely a slower implementation.
+% Matching REALIZED minus could instantiate an unknown flag; the cut then
+% discarded the alternative of finding a later unrealized argument.
+% For [REALIZED bool, REALIZED minus], a later first:=plus must remain possible.
+% fun at_least_one_unrealized_element(-).
+% at_least_one_unrealized_element(X) if
+%   when( X=(e_list;ne_list)
+%       , undelayed_at_least_one_unrealized_element(X)
+%       ).
+%
+% undelayed_at_least_one_unrealized_element([realized:minus|_]) if !,true.
+% undelayed_at_least_one_unrealized_element([_|T]) if
+%    at_least_one_unrealized_element(T).
+% End of original implementation.
+
 fun at_least_one_unrealized_element(-).
 at_least_one_unrealized_element(X) if
   when( X=(e_list;ne_list)
       , undelayed_at_least_one_unrealized_element(X)
       ).
 
-undelayed_at_least_one_unrealized_element([realized:minus|_]) if !,true.
-undelayed_at_least_one_unrealized_element([_|T]) if
-   at_least_one_unrealized_element(T).
+% Observe REALIZED before selecting a witness; never choose minus merely
+% because the flag is still bool. The old cut committed to the first cell
+% and prevented a later plus there, even if the next cell was already minus.
+% Minimal native test: [REALIZED bool, REALIZED minus], then first:=plus.
+% Old worker changes bool->minus and fails; this worker waits and succeeds.
+% This matters for an extracted particle VP: its particle is already realized,
+% while a later NP can still be attracted. No alternative is guessed here.
+undelayed_at_least_one_unrealized_element([realized:Realized|Rest]) if
+  when(Realized=(plus;minus),
+       at_least_one_unrealized_element_known(Realized,Rest)).
+at_least_one_unrealized_element_known(minus,_) if true.
+at_least_one_unrealized_element_known(plus,Rest) if
+  at_least_one_unrealized_element(Rest).
                                          
 % Wenn eine VP über das Kopf-Komplement-Schema
 %(head_complement_phrase,
@@ -610,11 +686,18 @@ subj_verb_agreement1([H|T],Per,Num) if
       , undelayed_subj_verb_agreement_([H|T],Per,Num)
       ).
 
-undelayed_subj_verb_agreement_([@np_str(Per,Num)],         Per,  Num) if true.
-undelayed_subj_verb_agreement_([@np_lex],                  third,sg)  if true.
-undelayed_subj_verb_agreement_([arg:loc:cat:head:(@not(noun))],third,sg)  if true.
-undelayed_subj_verb_agreement_(tl:T1,Per,Num) if
-  subj_verb_agreement2(T1,Per,Num).
+% Wait for head and case information; do not choose an argument category.
+undelayed_subj_verb_agreement_([H|T],Per,Num) if
+  when(T=(e_list;ne_list),subject_agreement_tail(T,H,Per,Num)).
+subject_agreement_tail([],(H,arg:loc:cat:head:Head),Per,Num) if
+  (when(Head=noun,subject_agreement_case(H,Per,Num)),
+   when(disjoint(Head,noun),(Per=third,Num=sg))).
+subject_agreement_tail((T,ne_list),_,Per,Num) if subj_verb_agreement2(T,Per,Num).
+subject_agreement_case((H,arg:loc:cat:head:case:case_type:Case),Per,Num) if
+  (when(Case=str,subject_agreement_structural(H,Per,Num)),
+   when(Case=lex,subject_agreement_lexical(H,Per,Num))).
+subject_agreement_structural(@np_str(Per,Num),Per,Num) if true.
+subject_agreement_lexical(@np_lex,third,sg) if true.
 
 subj_verb_agreement2(L,Per,Num) if
   when( L=(e_list;ne_list)
@@ -742,23 +825,70 @@ undelayed_list_of_raised_arguments([raised:plus|T]) if
 
 % In inkohärenten Konstruktionen werden nur die nicht realisierten
 % Argumente angezogen.
+% Original implementation (kept for comparison; inactive):
+% The relation is valid; with known realization flags these clauses select
+% the intended arguments. With unknown flags, however, clause selection can
+% instantiate plus/minus and enumerate realization choices too early, even
+% along an open list. The replacement delays that choice rather than changing
+% which realized arguments belong in the output.
+% The additional reverse implications are needed to propagate information
+% from an empty output, or from a nonempty output with one input left. Merely
+% adding a forward delay would otherwise leave such determinate cases waiting.
+% No separate timing gain is claimed for this change alone.
+% fun attract_unrealized(+,-).
+% attract_unrealized(List1,List2) if
+%        when( List1=(e_list;ne_list)
+%            , undelayed_attract_unrealized(List1,List2)
+%            ).
+%
+% undelayed_attract_unrealized([],[]) if true.
+% undelayed_attract_unrealized([(realized:(minus,
+%                                          Realized),
+%                                arg:Synsem,
+%                                raised:plus)|Rest1],[(realized:Realized,
+%                                                      arg:Synsem)|Rest2]) if attract_unrealized(Rest1,Rest2).
+%
+% % Bereits realisierte Argumente werden nicht angehoben.
+% % Das ist für die inkohärente Konstruktion wichtig.
+% undelayed_attract_unrealized([(realized:plus,
+%                                raised:minus)|Rest1],Rest2) if attract_unrealized(Rest1,Rest2).
+% End of original implementation.
+
 fun attract_unrealized(+,-).
+% Delay the realization decision; a known list cell alone does not say
+% whether its argument was realized inside the selected VP. For example,
+% "ihn anzulachen" contributes a realized object, whereas bare "anzulachen"
+% still contributes an object to be attracted by "versucht".
+% Unknown flags must stay symbolic rather than creating both lexical states.
+% An empty output entails that every input argument was already realized.
+% A nonempty output with a single remaining input entails keeping that input.
+% These reverse implications choose no optional realization state.
 attract_unrealized(List1,List2) if
-       when( List1=(e_list;ne_list)
-           , undelayed_attract_unrealized(List1,List2)
-           ).
+  (when(List1=(e_list;ne_list),
+        undelayed_attract_unrealized(List1,List2)),
+   when(List2=e_list,
+        attract_unrealized_empty_result(List1))).
 
 undelayed_attract_unrealized([],[]) if true.
-undelayed_attract_unrealized([(realized:(minus,
-                                         Realized),
-                               arg:Synsem,
-                               raised:plus)|Rest1],[(realized:Realized,
-                                                     arg:Synsem)|Rest2]) if attract_unrealized(Rest1,Rest2).
+undelayed_attract_unrealized([H|Rest1],List2) if
+  (when(H=realized:(plus;minus),
+        attract_unrealized_known(H,Rest1,List2)),
+   when((Rest1=e_list,List2=ne_list),H=realized:minus)).
 
-% Bereits realisierte Argumente werden nicht angehoben.
-% Das ist für die inkohärente Konstruktion wichtig.
-undelayed_attract_unrealized([(realized:plus,
-                               raised:minus)|Rest1],Rest2) if attract_unrealized(Rest1,Rest2).
+attract_unrealized_known((realized:(minus,Realized),
+                         arg:Synsem,
+                         raised:plus),
+                        Rest1,
+                        [(realized:Realized,arg:Synsem)|Rest2]) if
+  attract_unrealized(Rest1,Rest2).
+attract_unrealized_known((realized:plus,raised:minus),Rest1,Rest2) if
+  attract_unrealized(Rest1,Rest2).
+
+attract_unrealized_empty_result(List) if
+  when(List=(e_list;ne_list),attract_unrealized_empty_result_list(List)).
+attract_unrealized_empty_result_list([]) if true.
+attract_unrealized_empty_result_list([(realized:plus,raised:minus)|Rest]) if
+  attract_unrealized_empty_result(Rest).
 
 
 
@@ -871,8 +1001,8 @@ interrog :=
 % assertion
 decl :=
  (@initial_fin_verb,
-  synsem:loc:cont:ind:mode:assertion,
-  v2:plus).
+  synsem:(loc:cont:ind:mode:assertion,
+          v2:plus)).
 
 % imparative = v1 oder v2 mit Ausrufezeichen
 imp :=

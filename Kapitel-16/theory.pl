@@ -24,6 +24,7 @@ grammar_name('Kapitel 16').
 
 % Load phonology and tree output
 :- [phonology].
+:- [weights].
 
 root_symbol(@root).
 decl_symbol(@decl).
@@ -72,6 +73,7 @@ signature(tdl(['signature.tdl','../Gemeinsames/verbmobil-ontology.tdl'])).
 % load some constraints that are not linguistically necessary,
 % but good for performance/termination
 :- [speed,generator_speed].
+:- [oc_prefix].
 
 
 % load relational constraints for rules
@@ -79,6 +81,8 @@ signature(tdl(['signature.tdl','../Gemeinsames/verbmobil-ontology.tdl'])).
 
 % load a test sequence
 :- [test_items].
+% eigene Sätze aus dem Bewertungs-Gym (Nummern ab 1001)
+:- [test_items_gym].
 
 
 % load a sequence that is executed after the grammar is loaded
@@ -110,3 +114,8 @@ examples(['  dass Aicke lachen muss',
 
 
 :- ['closure'].
+
+:- ['linearization-constraints'].
+
+:- ['soft-constraints'].
+:- ['lexical-soft-constraints'].

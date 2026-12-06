@@ -16,7 +16,7 @@ mrs_lists := bot & [rels list,hcons list].
 
 sign := intro_phon & mrs_lists & [
  synsem synsem,
- v2     bool,
+ weight bot, ; Zeichenzahl in PHON ohne Leerzeichen (weights.pl)
  generator_rels list,
  ec_protected list ].
 
@@ -26,15 +26,19 @@ ne_list := list & [
   hd bot,
   tl list ].
 
+
 none_or_synsem := bot.
-none   := none_or_synsem & none_or_local & mode.
+none   := none_or_synsem & none_or_local & aktionsart_or_none & mode_or_none & relation.
 
 synsem := none_or_synsem & [
- loc  local,
+ loc    local,
  nonloc nonloc,
- trace minus_or_extraction_or_vm,
+ trace  minus_or_extraction_or_vm,
  lex    bool,
  phrase bool,
+ v2     bool,
+ wclass wclass, ; Gewichtsklasse, aus weight berechnet (weights.pl)
+ definiteness definiteness, ; Definitheit nominaler Projektionen, vom Quantor (le_macros.pl)
  max_   bool].
 
 
@@ -45,14 +49,17 @@ local := none_or_local & [
 
 cat := bot & [
   head   head,
+  da     list,  ; needed for verbal elements only, but must be outside of head
   spr    list,
   comps  list,
-  arg_st list ].
+  arg_st list,
+  attracted_comps_ list ].  ; governor's control-verb attraction result
 
 hook := bot & [
-  ltop handle,
-  ind  event_or_index,
-  key  relation ].
+  ltop       handle,
+  ind        event_or_index,
+  key        relation,
+  aktionsart aktionsart_or_none ].
 
 intro_complex_sign := sign &
  [ dtrs list ].
@@ -139,7 +146,11 @@ bse_part_derivation_lr        := bse_or_ppp_part_derivation_lr.                 
 fin_verb_infl_lr := relational_lr & cannonical_complex_word.
 
 reg_fin_verb_infl_lr   := fin_verb_infl_lr & n_v_infl_lr.
-irreg_fin_verb_infl_lr := fin_verb_infl_lr & n_v_infl_lr & irreg_infl_lr.
+; Inspection carrier for the person/number already fixed by an irregular entry.
+; No new agreement condition is imposed; the generator can read delayed values.
+intro_agreement_generator := intro_per & intro_num.
+irreg_fin_verb_infl_lr := fin_verb_infl_lr & n_v_infl_lr & irreg_infl_lr &
+ [ agreement_generator_ intro_agreement_generator ].
 
 irreg_infl_lr := infl_lr.
 
@@ -212,7 +223,12 @@ non_scopal_le := lexical_sign.
 ; if there are no RELS, there should not be any HCONS, or should there?
 non_relational_le := lexical_sign.
 
+; KEY none. This does not hold true for passive auxiliaries.
+non_relational_no_key_le :< non_relational_le.
+
 non_scopal_non_relational_le := non_scopal_le & non_relational_le.
+
+non_scopal_non_relational_no_key_le := non_scopal_non_relational_le.
 
 ; lexical elements which do not contribute anything but share
 ; LTOP and IND with their only element in their ARG-ST.
@@ -298,7 +314,7 @@ proper_noun  := saturated_word & noun_word & empty_rel_word.
 rel_pronoun :< pronoun.
 
 
-nominal_non_rel_pronoun := nominal_pronoun & empty_rel_word & non_scopal_non_relational_le.
+nominal_non_rel_pronoun := nominal_pronoun & empty_rel_word & non_scopal_non_relational_no_key_le.
 
 expl_pronoun :< nominal_non_rel_pronoun.
 pers_pronoun :< nominal_non_rel_pronoun.
@@ -306,7 +322,7 @@ pers_pronoun :< nominal_non_rel_pronoun.
 
 ; all rel_pronouns apart from possessives
 ; womit, worüber, der, die, das
-non_relational_rel_pronoun := rel_pronoun & non_scopal_non_relational_le.
+non_relational_rel_pronoun := rel_pronoun & non_scopal_non_relational_no_key_le.
 
 nominal_rel_pronoun  := nominal_pronoun & non_relational_rel_pronoun.
 
@@ -347,6 +363,8 @@ relational_verb_stem := relational_arg0_le & verb_stem.
 
 aux_verb := coherent_le & verb_stem.
 
+non_aux_verb :< verb_stem.
+
 perfect_aux_verb := ppp_inf_verb_le & aux_verb & subj_raising_verb.  ; subject_raising stimmt für sein_perfect nicht
 haben_perfect    :< perfect_aux_verb.
 sein_perfect     := non_flip_verb_stem & perfect_aux_verb.
@@ -368,13 +386,16 @@ agentive_passive_aux_verb :< simple_ppp_passive_aux_verb.
 ; this mentions the result state.
 stative_passive_aux_verb  := simple_passive_aux_verb & ppp_inf_verb_le & relational_raising_verb.
 
+
+modal_verb_or_modal_zu_inf := verb_stem.
+
 ; aux_verb markiert AUX+ und schließt Verwendung als attributives Partizip aus:
 ; Der Mann hat das Buch zu lesen.
 ; * der das Buch zu lesen gehabte Mann
 ; Das Buch ist zu lesen.
 ; * das zu lesen seiende Buch
 ; ?? das zu lesen gewesene Buch
-modal_zu_inf := zu_inf_verb_le & relational_raising_verb & aux_verb.
+modal_zu_inf := zu_inf_verb_le & relational_raising_verb & aux_verb & modal_verb_or_modal_zu_inf.
 
 modal_sein  := simple_passive_aux_verb  & modal_zu_inf. 
 modal_haben := subj_raising_verb & modal_zu_inf. 
@@ -397,7 +418,8 @@ relational_raising_verb := raising_verb & relational_verb_stem.
 
 dative_passive_aux_verb   := ppp_passive_aux_verb & non_scopal_non_relational_le.
 
-modal_verb := bse_inf_verb_le & subj_raising_verb.
+; todo: nicht raising sondern control_verb
+modal_verb := bse_inf_verb_le & subj_raising_verb & modal_verb_or_modal_zu_inf & non_aux_verb.
 
 ; Verb, das bse-Infinitiv verlangt
 bse_inf_verb_le := relational_raising_verb & coherent_le.
@@ -444,7 +466,7 @@ non_flip_raising_verb := non_flip_verb_stem & raising_verb.
 non_flip_verb_stem := verb_stem.
 
 subjlos_verb := non_flip_verb_stem & non_scopal_verb_stem & incoherent_le.
-expl_np_verb := non_flip_verb_stem & non_scopal_verb_stem & nerg_verb.
+expl_np_verb := non_flip_verb_stem & non_scopal_verb_stem & nerg_verb & incoherent_le.
 
 non_scopal_verb_stem := relational_verb_stem & non_scopal_le.
 
@@ -454,13 +476,13 @@ non_scopal_intrans_verb := intrans_verb & non_scopal_verb_stem.
 
 strict_intrans_verb := non_scopal_intrans_verb.
 
-nerg_verb          :< relational_verb_stem.
+nerg_verb          := relational_verb_stem & non_aux_verb.
 
 ; stimmen, fetzen
 np_or_cp_verb := nerg_verb & non_scopal_le & incoherent_le.
 
 intrans_nerg_verb  := intrans_verb & nerg_verb.
-intrans_unacc_verb :< intrans_verb.
+intrans_unacc_verb := intrans_verb & non_aux_verb.
 
 strict_intrans_nerg_verb  := strict_intrans_verb & intrans_nerg_verb.
 strict_intrans_unacc_verb := strict_intrans_verb & intrans_unacc_verb.
@@ -607,8 +629,7 @@ noun_or_comp := non_spec_head & non_modifier_head & non_dsl_head & non_subj_head
 
 noun := intro_case_head & noun_or_comp.
 
-adj_or_participle_or_verb := non_spec_head &
- [ da list ].
+adj_or_participle_or_verb := non_spec_head.
 
 participle_or_verb := adj_or_participle_or_verb & [
      optionally_coherent bool].
@@ -632,8 +653,7 @@ attr_adj_or_attr_participle := adj_or_participle &
 
 attr_participle := adj_participle & attr_adj_or_attr_participle.
 
-adj := adj_or_participle & [
- da e_list].
+adj := adj_or_participle.
 
 attr_adj := adj & attr_adj_or_attr_participle.
 
@@ -765,6 +785,7 @@ mann_rel         := arg0_relation.
 mädchen_rel      := arg0_relation.
 märchen_rel      := arg0_relation.
 mitarbeiter_rel  := arg0_relation.
+montag_rel       := arg0_relation.
 mörder_rel       := arg0_relation.
 roman_rel        := arg0_relation.
 speisekammer_rel := arg0_relation.
@@ -782,12 +803,18 @@ named_rel := arg0_relation & [
 
 regnen_rel := arg0_relation.
 
-gestern_rel := arg1_relation.
-heute_rel   := arg1_relation.
-immer_rel   := arg1_relation.
-jetzt_rel   := arg1_relation.
-morgen_rel  := arg1_relation.
-oft_rel     := arg1_relation.
+
+temporal_arg1_rel :< arg1_relation.
+
+gestern_rel := temporal_arg1_rel.
+heute_rel   := temporal_arg1_rel.
+jetzt_rel   := temporal_arg1_rel.
+morgen_rel  := temporal_arg1_rel.
+
+frequency_rel :< temporal_arg1_rel.
+
+immer_rel   := frequency_rel.
+oft_rel     := frequency_rel.
 
 genug_rel   := arg1_relation.
 leicht_rel  := arg1_relation.
@@ -834,19 +861,6 @@ arg0123_relation := arg012_relation & arg013_relation.
 arg12_relation := arg1_relation & arg2_relation.
 
 
-lassen_rel := arg013_relation.
-lassen_passive_rel := arg013_relation. ; nur zum Testen
-sehen_rel  := arg013_relation.
-
-versuchen_rel := arg013_relation.
-
-beginnen_rel := arg03_relation.
-
-; Kopula
-support_rel :< arg03_relation.
-
-scheinen_rel := arg03_relation.
-
 groß_rel        := arg01_relation.
 interessant_rel := arg01_relation.
 klein_rel       := arg01_relation.
@@ -857,21 +871,12 @@ schwierig_rel   := arg01_relation.
 treu_rel      :< arg012_relation.
 stolz_auf_rel :< arg012_relation.
 
-angeblich_rel      := arg1_relation.
-mutmaßlich_rel     := arg1_relation.
-nicht_rel          := arg1_relation.
-wahrscheinlich_rel := arg1_relation.
 
+angeblich_rel      := arg3_relation.
+mutmaßlich_rel     := arg3_relation.
+nicht_rel          := arg3_relation.
+wahrscheinlich_rel := arg3_relation.
 
-verbal_relation := arg0_relation & [
-  arg0       event,
-  aktionsart aktionsart ].
-
-verbal_arg01_relation   := verbal_relation & arg01_relation.
-verbal_arg02_relation   := verbal_relation & arg02_relation.
-verbal_arg03_relation   := verbal_relation & arg03_relation.
-verbal_arg012_relation  := verbal_relation & arg012_relation.
-verbal_arg0123_relation := verbal_relation & arg0123_relation.
 
 ; Am-Progressiv / Dynamizität: Er ist am Lachen. ✓ (Aktivität), ?Es ist am Stinken. ✗ (Zustand)
 
@@ -883,7 +888,9 @@ verbal_arg0123_relation := verbal_relation & arg0123_relation.
 ; Verträglichkeit mit „aufhören": Er hörte auf zu lachen ⇒ er hat gelacht (Aktivität, atelisch). Er
 ; hörte auf, das Haus zu bauen ⇒ nicht notwendig ein fertiges Haus (Accomplishment).
 
-aktionsart :< bot.
+aktionsart_or_none := bot.
+
+aktionsart :< aktionsart_or_none.
 
 ; wissen, lieben, stinken, besitzen
 state          :< aktionsart.
@@ -914,122 +921,150 @@ achievement    :< accomplishment_or_achievement.
 ; Semelfaktiv (punktuell, ohne Resultat, iterierbar): klopfen, hüsteln, blinzeln, auflachen.
 semelfactive :< activity_or_semelfactive.
 
+verbal_relation := arg0_relation & [
+  arg0    event,
+  passive bool ].
+
+
+; fetzen erlaubt kein Passiv, weil das Subjekt keine Kontrolle ausübt und das bei einstelligen Verben nötig ist.
+; Daran, dass ein Zustand beschrieben wird, kann es nicht liegen,
+; denn Zustandsverben können durchaus passiviert werden:
+;
+; Bei Jazzkonzerten sitzen die Zuschauer meistens, aber auf Rockkonzerten wird eigentlich immer gestanden. (Kaufmann, 1995)
+;
+; * Im Buchregal wird immer gestanden.
+;
+; * Meist sind Politiker*innen öde, aber vor Wahlen wird manchmal gefetzt.
+;
+; Alle hatten gute Laune, weil gefetzt wurde / von Aicke gefetzt wurde. 
+;
+; Bei zweistelligen Verben muss das Objet ein Protopatiens sein. wissen und kennen sind sehr schlecht zu passivieren.
+; Mit dem Typ passive_possible_rel wird Passiv explizit erlaubt. 
+; Das müsste von den genauen Belebtheitswerten der Argumente abhängig gemacht werden. Dafür braucht man Merkmale wie Aktionsart.
+;
+; Problem mit typbasiertem Ansatz: Er wird angelacht. KEY ist entweder lachen oder gerichtet_auf. Aber anlachen ist eigentlich nur beides zusammen.
+; passive_possible_rel  :< relation.
+; Das wird jetzt über das Merkmal PASSIVE bool für alle verbalen Relationen gemacht.
+; Dadurch kann das dann auch für Koordinationen genutzt werden.
+
+verbal_arg01_relation   := verbal_relation & arg01_relation.
+verbal_arg02_relation   := verbal_relation & arg02_relation.
+verbal_arg03_relation   := verbal_relation & arg03_relation.
+verbal_arg012_relation  := verbal_relation & arg012_relation.
+verbal_arg013_relation  := verbal_relation & arg013_relation.
+verbal_arg0123_relation := verbal_relation & arg0123_relation.
+
+
+lassen_rel := verbal_arg013_relation.
+lassen_passive_rel := verbal_arg013_relation. ; nur zum Testen
+sehen_rel  := verbal_arg013_relation.
+
+versuchen_rel := verbal_arg013_relation.
+
+; Es beginnt zu lachen.
+; Es lacht los.
+beginnen_rel := verbal_arg03_relation.
+
+
+; Kopula
+support_rel :< arg03_relation.
+
+scheinen_rel := verbal_arg03_relation.
+
+
+arbeiten_rel  := verbal_arg01_relation.
+
+bellen_rel    := verbal_arg01_relation.
+
+fetzen_rel    := verbal_arg01_relation & [
+                 passive minus].
+
+lachen_rel    := verbal_arg01_relation.
+
+schlafen_rel  := verbal_arg01_relation.
+
+schmelzen_rel := verbal_arg01_relation.
+
+spielen_rel   := verbal_arg01_relation.
+
+tanzen_rel    := verbal_arg01_relation.
+
+helfen_rel        := verbal_arg012_relation.
+
+jagen_rel         := verbal_arg012_relation.
+
+;       1 	BVZ09/JUL.06042 	die Leute an sich binden, damit punkten, dass man kürzer hinfährt, persönlich 	gekannt wird und eine familiäre Atmosphäre herrscht.
+;	2 	NON09/JUL.07096 	ab, der zeigte, dass auf dem Geldinstitut noch jeder Kunde persönlich 	gekannt wird.
+;	3 	NUZ09/JAN.02028 	Aber wenn auch der einst so populäre Lyriker kaum mehr 	gekannt wird, die Geschichte von Peter Schlemihl, der seinen Schatten an den Teufel
+;	4 	WPD/RRR.04489 	eigenthümlichen Art, welches selbst im Ausland unter dem Namen 'Rhönschaf' 	gekannt wird.
+
+;       1 	HMP10/MAR.00669 	Ullmann: Wenn der eigene Name plötzlich von vielen 	gekannt wird - daran musste ich mich genauso gewöhnen wie daran, dass Jungs mich blöd
+;	2 	U10/FEB.00716 	Es gibt eine Anti-Südafrika-Hysterie, in der immer jemand 	gekannt wird, der jemanden kennt, der einen mal kannte, dem man vor dem Bankautomaten eine
+;	3 	BRZ12/FEB.00383 	Doch wenn man jemanden so gut kennt und so gut 	gekannt wird, dann gewinnen nächtliche Krisensitzungen auf Eingangstreppen, selbstgedrehte
+;	4 	U12/DEZ.02322 	etwas finden, das weder eine Homepage besitzt, noch vom Navigationssystem 	gekannt wird?
+;	5 	NON13/APR.03219 	an der diesjährigen Aktion der Diözese beteiligte, etwas zu verhüllen, das zwar 	gekannt wird, aber im Glaubensleben vor Ort nur mehr eine kleine Rolle spielt. 
+kennen_rel        := verbal_arg012_relation.
+
+lesen_rel         := verbal_arg012_relation.
+
+lieben_rel        := verbal_arg012_relation.
+nehmen_rel        := verbal_arg012_relation.
+
+malen_rel         := verbal_arg012_relation.
+
+reparieren_rel    := verbal_arg012_relation.
+
+schlagen_rel      := verbal_arg012_relation.
+
+singen_rel        := verbal_arg012_relation.
+
+widersprechen_rel := verbal_arg012_relation.
+
+denken_an_rel := verbal_arg012_relation.
 
 
 
+glauben_rel   := verbal_arg012_relation.
 
-arbeiten_rel  := verbal_arg01_relation & [
-  aktionsart activity].
+erlauben_rel    := verbal_arg0123_relation.
 
-;bellen ist iterativ, aber als Dauerverhalten atelisch, daher Activity. Ein einzelnes Bellen wäre semelfaktiv.
-bellen_rel    := verbal_arg01_relation & [
-  aktionsart activity].
+erzählen_rel    := verbal_arg0123_relation.
 
-fetzen_rel    := verbal_arg01_relation  & [
-  aktionsart state].
+geben_rel       :=  verbal_arg0123_relation.
 
-lachen_rel    := verbal_arg01_relation & [
-  aktionsart activity].
+schenken_rel    :=  verbal_arg0123_relation.
 
-; schlafen ist ein Grenzfall zwischen Activity und stage-level State. Ich habe Activity gewählt (Imperativ und Progressiv gehen).
-schlafen_rel  := verbal_arg01_relation  & [
-  aktionsart activity].
+versprechen_rel := verbal_arg0123_relation.
 
-; schmelzen ist graduell und hat einen Endpunkt (in einer Stunde schmelzen), daher Accomplishment. Mit arg02 ist das Subjekt vermutlich das Thema (unakkusativ).
-schmelzen_rel := verbal_arg02_relation  & [
-  aktionsart accomplishment].
-
-spielen_rel   := verbal_arg01_relation  & [
-  aktionsart activity].
-
-tanzen_rel    := verbal_arg01_relation  & [
-  aktionsart activity].
-
-;helfen und jagen sind atelisch und dynamisch, also Activity. Bei jagen ist das Ziel offen, es gibt keinen inhärenten Endpunkt.
-;Sie half ihm stundenlang. ist eine Aktivität, atelisch, ohne Resultat. Das ist die Lesart, die ich für helfen_rel angesetzt hatte.
-;Sie half ihm (und damit war sein Problem gelöst). ist erfolgsimplizierend und hat einen Resultatszustand: Ihm ist geholfen = sein Problem ist behoben, er ist nicht mehr in Not.
-helfen_rel        := verbal_arg012_relation  & [
-  aktionsart accomplishment_or_achievement_or_activity].
-
-jagen_rel         := verbal_arg012_relation  & [
-  aktionsart activity].
-
-kennen_rel        := verbal_arg012_relation  & [
-  aktionsart state].
-
-lesen_rel         := verbal_arg012_relation  & [
-  aktionsart accomplishment_or_activity].
-
-lieben_rel        := verbal_arg012_relation  & [
-  aktionsart state].
-;nehmen und widersprechen habe ich als punktuell (Achievement) eingestuft. Widersprechen könnte man auch als Activity lesen, wenn man es als Sprechhandlung mit Dauer versteht.
-nehmen_rel        := verbal_arg012_relation  & [
-  aktionsart achievement].
-
-malen_rel         := verbal_arg012_relation  & [
-  aktionsart accomplishment_or_activity].
-
-reparieren_rel    := verbal_arg012_relation  & [
-  aktionsart accomplishment].
-
-; schlagen ist semelfaktiv (einzelner Schlag, iterierbar), mit Plural- oder Mehrfachlesart auch Activity.
-; Er schlug ihn. (einmal): semelfaktiv, kein Resultat
-; Er schlug den Gegner. (besiegen): Achievement bzw. Accomplishment, mit Resultat „besiegt"
-schlagen_rel      := verbal_arg012_relation & [
-  aktionsart accomplishment_or_achievement_or_activity_or_semelfactive].
+zwingen_rel     := verbal_arg0123_relation.
 
 
-singen_rel        := verbal_arg012_relation & [
-  aktionsart accomplishment_or_activity].
+grauen_rel  := verbal_arg02_relation.
 
-widersprechen_rel := verbal_arg012_relation  & [
-  aktionsart achievement].
+sterben_rel := verbal_arg01_relation.
 
-denken_an_rel := verbal_arg012_relation & [
-  aktionsart activity].
+poss_rel := verbal_arg012_relation.
 
 
+besitzen_rel  := verbal_arg012_relation.
 
-glauben_rel   := verbal_arg012_relation  & [
-  aktionsart state].
-
-erlauben_rel    := verbal_arg0123_relation  & [
-  aktionsart achievement].
-
-erzählen_rel    := verbal_arg0123_relation  & [
-  aktionsart accomplishment].
-
-geben_rel       :=  verbal_arg0123_relation  & [
-  aktionsart achievement].
-
-schenken_rel    :=  verbal_arg0123_relation  & [
-  aktionsart achievement].
-
-versprechen_rel := verbal_arg0123_relation  & [
-  aktionsart achievement].
-
-zwingen_rel     := verbal_arg0123_relation  & [
-  aktionsart accomplishment].
+gelingen_rel  := verbal_arg012_relation.
 
 
-grauen_rel  := verbal_arg02_relation  & [
-  aktionsart state].
+locative_or_temporal_arg12_rel :< arg12_relation.
 
-sterben_rel := verbal_arg02_relation  & [
-  aktionsart achievement].
+locative_arg12_rel :< locative_or_temporal_arg12_rel.
 
-poss_rel := verbal_arg012_relation  & [
-  aktionsart state].
+temporal_arg12_rel :< locative_or_temporal_arg12_rel.
 
 
-besitzen_rel  := verbal_arg012_relation  & [
-  aktionsart state].
+in_rel       :< locative_arg12_rel.
 
-gelingen_rel  := verbal_arg012_relation  & [
-  aktionsart achievement].
+; an der Wand / an einem Montag 
+an_rel          :< locative_or_temporal_arg12_rel.
+an_temporal_rel := an_rel & temporal_arg12_rel.
+an_locative_rel := an_rel & locative_arg12_rel.
 
-
-in_rel      := arg12_relation.
 
 bild_rel    := arg02_relation.
 tochter_rel := arg02_relation.
@@ -1043,8 +1078,8 @@ conjunction_rel := arg0_relation & [
 conjunction_n_rel := conjunction_rel & [
   arg0 index ].
 
-conjunction_v_rel := conjunction_rel & [
-  arg0 event,
+conjunction_v_rel := conjunction_rel & verbal_relation & [
+  ;arg0 event, kommt von verbal_relation
   lhandle handle,
   rhandle handle].
 
@@ -1057,14 +1092,15 @@ modal_rel := verbal_arg03_relation.
 
 dürfen_können_müssen_sollen_rel :< modal_rel.
 können_müssen_sollen_rel :< dürfen_können_müssen_sollen_rel.
+können_müssen_rel :< können_müssen_sollen_rel.
 müssen_sollen_rel :< können_müssen_sollen_rel.
 
 
 dürfen_rel := dürfen_können_müssen_sollen_rel.
-können_rel := können_müssen_sollen_rel.
-müssen_rel := müssen_sollen_rel.
+können_rel := können_müssen_rel.
+müssen_rel := können_müssen_rel & müssen_sollen_rel.
 sollen_rel := müssen_sollen_rel.
-wollen_rel := modal_rel.
+wollen_rel := modal_rel. ; & verbal_arg013_relation.
 
 futur_rel   := arg03_relation.
 perfect_rel := arg03_relation.
@@ -1077,11 +1113,12 @@ event_or_index := bot & [
       sort anything].
 
 event := event_or_index & [
-  mode mode ].
+  mode mode_or_none ].
 
+mode_or_none := bot.
 
 ; Für Satztypen
-mode := bot.
+mode := mode_or_none.
 
 ; dass-Sätze haben keinen instantiierten MODE-Wert.
 ; steht schon oben, weil none noch von mehreren Typen erbt.
@@ -1309,6 +1346,38 @@ v_stems := bot & [
   conj   string,
   imp_st string ].
 
+
+; Gewichtsklassen (Zeichen in PHON ohne Leerzeichen), gesetzt in weights.pl,
+; sobald weight (auf sign) bekannt ist. Die Blatttypen sind disjunkte Bereiche, die
+; Obertypen fassen Bereiche zusammen. LP-Regeln und Soft Constraints
+; unifizieren mit diesen Typen statt Disjunktionen über weight.
+; Weitere Bereiche: neue Obertypen über den Blatttypen; feinere Blatttypen
+; erfordern eine Anpassung von weights_class_type/2.
+; Definitheit einer NP für LP-Regeln. Sie hängt an SYNSEM, nicht am Index
+; (Koindizierung: ein Affe ... er) und nicht an HEAD (Koordination teilt HEAD:
+; einen Film und den Roman). Gesetzt in le_macros.pl.
+definiteness := bot.
+definite := definiteness.       ; def_q, Personalpronomen, Eigennamen
+indefinite := definiteness.     ; exists_q, udef_q, jemand
+universal := definiteness.      ; every_q
+nonreferential := definiteness. ; expletives es
+mixed_definiteness := definiteness. ; Koordination aus Konjunkten verschiedener Definitheit (coordination.pl)
+
+wclass := bot.
+weight_0 := wclass.          ; leere Elemente
+light := wclass.             ; bis 10 Zeichen
+nonshort := wclass.          ; ab 4 Zeichen
+short := light.              ; 1-3 Zeichen: er, ihm, ihn, mir, es
+light_nonshort := light & nonshort. ; 4-10 Zeichen
+heavy := nonshort.           ; ab 11 Zeichen
+weight_4_6 := light_nonshort.
+weight_7_10 := light_nonshort.
+weight_11_15 := heavy.
+weight_16_plus := heavy.      ; ab 16 Zeichen
+weight_21_plus := weight_16_plus. ; ab 21 Zeichen
+weight_16_20 := weight_16_plus.
+weight_21_30 := weight_21_plus.
+weight_31_plus := weight_21_plus.
 
 bool_or_t := bot.
 bool := bool_or_t.

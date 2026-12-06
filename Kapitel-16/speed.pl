@@ -30,7 +30,7 @@
 % die in der Grammatik nicht gebraucht werden.
 
 head_filler_phrase *>
-   (v2:plus,
+   (%synsem:v2:plus, steht schon in syntax.pl
     non_head_dtrs:[phon:ne_list]).  % keine Spuren (TRACE-) bzw. leere Elemente (Determinator).
                                     % Evtl. bei Vorfeldellipse ändern.
 
@@ -180,13 +180,22 @@ head_adjunct_phrase *>
 
 
 
+/*
+Das wird nicht mehr gebraucht, weil v_trace das ohnehin aus der Signatur bekommt. 01.12.2026
+Für die Core-Grammar ist das anders, denn das Dänische kann Elemente in SPR haben, also auch bei der Verbspur.
 
 % Entweder in rules.pl spr_h nur für nomina und Determinatoren spezifizieren, oder hier sagen, dass
 % Verbspuren keinen Specifier haben. Das kommt sonst erst, wenn das Verb in Initialstellung mit dem
 % Rest kombiniert wird. Das bedeutet, dass beliebig viele Elemente mit der Verbspur als Spezifikator
 % kombiniert werden könnten.
+
 (phon:[],
  synsem:loc:cat:head:verb) *> synsem:loc:cat:spr:list_of_spirits.
+
+% besser
+v_trace *> synsem:loc:cat:spr:list_of_spirits.
+
+*/
 
 
 head_specifier_phrase *>
@@ -305,12 +314,18 @@ head_cluster_phrase *> synsem:loc:cat:comps:list_of_arguments. % Extraktionsspur
 % Die Einschränkung auf gefüllte PHON läßt Verbspuren für die mehrfache Vorfeldbesetzung zu.
 (head_cluster_phrase
 % ,phon:ne_list  % funktioniert nicht. TRALE-Bug??
-, non_head_dtrs:[synsem:loc:cat:head:dsl:none] 
+, non_head_dtrs:[synsem:loc:cat:head:(verb,
+                                      dsl:none)] 
 )         *> non_head_dtrs:hd:synsem:loc:cat:head:vform:non_fin.
 
+/*
+Das stand im alten Kapitel 18 statt dem oben.
 
-
-
+% Das finite Verb darf nur als Spur innerhalb des Verbalkomplexes stehen:
+% [Zum zweiten Mal die Weiltmeisterschaft]_i errang_j Clarc 1965 _i _j.
+(head_cluster_phrase,
+ non_head_dtrs:hd:synsem:loc:cat:head:vform:fin) *> non_head_dtrs:hd:synsem:loc:cat:head:dsl:local.
+*/
 
 
 
@@ -334,6 +349,13 @@ non_fin_verb_infl_lr *>
   dtr:synsem:loc:cat:head:optionally_coherent:OC).
 
 
+/*
+
+Die beiden folgenden Implikationen werden durch Filter im Generator ersetzt.
+Die zweite Implikation hat ohnehin zu viel ausgeschlossen.
+
+erlaubt wurde ihm einen aufsatz zu lesen
+dass dem affen von dem mann den aufsatz zu lesen versprochen wurde
 
 % If the head is optionally coherent and it is combined with the most oblique argument,
 % then the head_dtr should be a phrase.
@@ -344,23 +366,27 @@ non_fin_verb_infl_lr *>
 % St. Mü. 30.07.2009
 %
 Synsem^(head_complement_phrase,
-  head_dtr:synsem:loc:cat:head:optionally_coherent:plus,   
-  head_dtr:synsem:loc:cat:comps:hd:arg:Synsem,
+  head_dtr:synsem:loc:cat:(head:optionally_coherent:plus,   
+                           comps:hd:arg:Synsem),
   non_head_dtrs:hd:synsem:(Synsem,
-                           loc:cat:head:adj_or_participle_or_verb)) *> (head_dtr:phrase,
-                                                                           non_head_dtrs:hd:synsem:trace:minus).
+                           loc:cat:head:adj_or_participle_or_verb)) *> head_dtr:phrase.
+                                                                       %    non_head_dtrs:hd:synsem:trace:minus).
 
 % They have to be phrases and even head_non_cluster_phrases, since otherwise we could get:
 %
 % Er bekommt [den Aufsatz zu lesen] [cl_h versprochen _]
 %
-% Muss zu gelassen werden:
+% Muss zugelassen werden:
 %
 % Dass [den Kran zu reparieren] versucht wurde.
 %
 % Das geht nur adjazent als inkohärente Konstruktion. Kohärent wäre es "der Kran".
 %
 % dass der Kran [[zu reparieren versucht] wurde]
+%
+%
+% Ausschließen:
+% [_ von ihm zu lesen] [gezwungen werdendem] mit PP und NP[str] in ARG-ST
 %
 % Geht alles nicht, denn auch "Er bekommt den Aufsatz zu lesen versprochen" ist ja Passiv.
 %
@@ -369,10 +395,27 @@ Synsem^(head_complement_phrase,
 %
 % Versagt bei dass ihm der Kran/den Kran zu reparieren erlaubt wurde, weil erlauben noch Dativ hat.
 %
+% Von ihm wurde zu lachen versucht.
+%
+% Benchmark: je eine Lesart
+% Von ihm wurde zu lachen versucht       
+% Versucht wird von ihm ihn anzulachen.  
+% dem von ihm den Aufsatz zu lesen gezwungen werdenden Mann 
+% dass der Kran zu reparieren versucht wurde
+% dass den Kran zu reparieren versucht wurde
+% hat jemand den kran zu reparieren versucht
+% jemand hat den kran zu reparieren versucht
+% den kran hat jemand zu reparieren versucht
+% den kran wurde zu reparieren versucht
+%
 Synsem^(head_complement_phrase,
-  head_dtr:non_head_dtrs:hd:synsem:loc:cat:head:optionally_coherent:plus,   % versprochen
-  head_dtr:synsem:loc:cat:comps:tl:(hd:arg:Synsem,                          % versucht bekommt Synsem ist "zu lesen" 
-                                    tl:tl:ne_list),                         % Der Verbalkomplex der kohärenten Konstruktion hat einen Nominativ.
+  head_dtr:(non_head_dtrs:hd:synsem:loc:cat:head:optionally_coherent:plus,   % versprochen
+            synsem:loc:cat:comps:tl:(hd:arg:Synsem, % versucht bekommt Synsem ist "zu lesen" 
+                                    (              %tl:[(arg:loc:cat:head:prep,
+                                          %raised:minus, hilft nicht. „Versucht wird von ihm ihn anzulachen.“ Wird hier ausgeschlossen.
+                                          % genauso dass von dem Mann den Aufsatz zu lesen versucht wurde
+                                     %     realized:minus)];                 % Von ihm wurde zu lachen versucht.
+                                     tl:tl:ne_list))),                       % Der Verbalkomplex der kohärenten Konstruktion hat einen Nominativ.
                                                                             % Damit wäre ein aus einer VP angezogenes Objekt an zweiter Stelle und
                                                                             % müsste auch in der kohärenten Konstruktion Akkusativ werden.
                                                                             % Also kann die inkohärente Konstruktion ausgeschlossen werden.
@@ -380,6 +423,18 @@ Synsem^(head_complement_phrase,
   non_head_dtrs:hd:synsem:(Synsem,
                            loc:cat:head:adj_or_participle_or_verb)) *> (head_dtr:head_non_cluster_phrase,
                                                                            non_head_dtrs:hd:synsem:trace:minus).
+*/
+
+% pränominale Adjektive sind Extraktionsinseln
+% Das wird eigentlich über ein Constraint auf der ARG-ST-Liste der Adjektive geregelt, aber bei
+%
+% [_ von ihm zu lesen] [gezwungen werdendem] mit PP und NP[str] in ARG-ST
+%
+% ist die Liste offen.
+(head_complement_phrase,
+ synsem:loc:cat:head:attr_adj_or_attr_participle) *> non_head_dtrs:hd:synsem:nonloc:slash:e_list.
+ 
+
 
 % If we are combining an optionally coherent verb with an argument via the head-complement-phrase,
 % we want to be sure that it is a proper argument. Since the append of the ARG-ST is delayed till
@@ -487,4 +542,33 @@ v_trace *>
                        optionally_coherent:OC).
 
 
+
+
+
+% Wenn Verben mit Verbform bse oder ppp eine Phrase bilden, dann kann diese nur im Vorfeld stehen,
+% denn diese Verben müssen ansonsten einen Verbalkomplex bilden. Wenn die Phrase aber im Vorfeld
+% steht, kann aus ihr nichts extrahiert werden.
+%
+% Wirkung beim Generieren (25.11.2026, TRALE 98d9fc2, 10 Worker):
+% Mit Soft-Constraints, ganze Suite gegen den Lauf ohne dieses Constraint
+% (TRALE fc26c3c): identische Sätze und Strafen; Wanduhr 13:20 -> 11:03 min,
+% Summe Generierungs-CPU 108:31 -> 98:00 min (-10 %). Einzelne Items:
+% 230 11:44 -> 10:02, 283 3:29 -> 2:47, 158 3:40 -> 2:44, 157 3:11 -> 2:33 min.
+% Ohne Soft-Constraints: identische Sätze bei 71 (176) und 72 (520);
+% 71 4:15 -> 3:52, 72 11:53 -> 11:01 min CPU, 9042 -> 7872 bzw.
+% 16615 -> 14529 Kanten. Ganze Suite ohne Soft-Constraints jetzt 24:42 min
+% Wanduhr ohne 71/72 (diese einzeln nachgerechnet), keine Timeouts
+% (TSDB-Lauf vom 25.11.).
+% Hintergrund: Bei Item 66 lagen 742 vollständige Kanten "Partizip-VP mit
+% Extraktionsspur" im Chart, von denen keine in ein Ergebnis einging.
+
+(head_complement_phrase,
+ synsem:loc:cat:head:vform:bse_or_ppp) *> synsem:nonloc:slash:e_list.
+
+% Wenn "zu werden" in komplexere Strukturen eingebaut wird, dann muss das Partizip extrahiert sein,
+% denn zum Beispiel ein übergeordnetes Verb darf niemals das verbale Komplement von "zu werden"
+% anziehen.
+% Das bringt keine Verbesserung. 25.11.2026
+%
+% non_head_dtrs:hd:phon:[(a_ zu),(a_ werden)] *> synsem:nonloc:slash:ne_list.
 

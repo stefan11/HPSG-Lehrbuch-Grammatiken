@@ -257,3 +257,49 @@ block_da((DA,
                                                           % later that the DA of the embedded ppp_verb differs from the ppp_verb
          Argst,RedArgst) if
   append(RedArgst,DA,Argst).
+
+
+% Remove only the PP inserted for this verb's DA. Inherited passive PPs stay.
+% This is the inverse of the current add_optional_passive_pp_after_verb layout.
+fun without_own_passive_pp(+,+,-).
+without_own_passive_pp(DA,Comps,Rest) if
+  when(DA=(e_list;ne_list),
+       without_own_passive_pp_da(DA,Comps,Rest)).
+
+without_own_passive_pp_da([],Comps,Comps) if true.
+without_own_passive_pp_da([arg:loc:cont:ind:Ind],Comps,Rest) if
+  when(Comps=(e_list;ne_list),
+       without_own_passive_pp_first(Ind,Comps,Rest)).
+
+% Coordination can have removed the optional PP already. Keep a closed empty
+% COMPS list, or an ordinary argument prefix, instead of leaving the result open.
+without_own_passive_pp_first(_,[],[]) if true.
+without_own_passive_pp_first(Ind,[H|T],Rest) if
+  when(H=arg:loc:cat:head:(verb;prep;noun_or_comp;adj_or_participle;det;coord;relativizer;adv),
+       without_own_passive_pp_head(Ind,H,T,Rest)).
+
+without_own_passive_pp_head(Ind,
+  (raised:minus,
+   realized:plus,
+   @optional_passive_pp(Ind),
+   arg:loc:cat:(spr:[],comps:[])),Rest,Rest) if true.
+
+without_own_passive_pp_head(Ind,
+  (H,arg:loc:cat:head:verb),
+  [(raised:minus,
+    realized:plus,
+    @optional_passive_pp(Ind),
+    arg:loc:cat:(spr:[],comps:[]))|Rest],
+  [H|Rest]) if true.
+
+without_own_passive_pp_head(_,H,T,[H|T]) if
+  H=arg:loc:cat:head:(@not(verb),@not(prep)).
+
+% Preserve the lexical governor's fixed argument suffix for LP observation.
+% This has exactly the ordinary append result. The runtime certificate only
+% records the separate matrix and attracted lists on the selected SYNSEM.
+% It adds no grammar feature and unifies no independent governor contexts.
+fun append_matrix_arguments(+,+,+,-).
+append_matrix_arguments(Embedded,Attracted,Own,Result) if
+ (append(Attracted,Own,Result),
+  prolog(lp_argument_origins:record(Embedded,Own,Attracted))).

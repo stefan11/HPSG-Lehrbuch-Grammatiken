@@ -100,14 +100,14 @@ v_trace *>
   %spr_saturated_le
   synsem:(loc:(cat:(head:(verb,
                           initial:minus,
-                          da:DA,
                           subj:Subj,
-                          dsl:(cat:(head:(da:DA,
-                                          subj:Subj),
+                          dsl:(cat:(head:subj:Subj,
+                                    da:DA,
                                     spr:Spr,
                                     comps:Comps,
                                     arg_st:ArgSt),
                                cont:Cont)),
+                    da:DA,
                     spr:Spr,
                     comps:Comps,
                     arg_st:ArgSt),
@@ -166,6 +166,15 @@ determiner(Case,Numerus,Genus,DType) :=
  @determiner(Numerus,DType),
  synsem:loc:cat:head:(case:morph_case:Case,
                       gen:Genus)).
+
+% Definitheit (SYNSEM:DEFINITENESS) für LP-Regeln, nach dem Quantor des
+% Determinators. Das Nomen übernimmt den Wert seines Determinators
+% (det_noun_word), Kopfphrasen mit nominalem Kopf den Wert der Kopftochter
+% (rules.pl). Possessiva haben def_q.
+(determiner_word, rels:hd:def_q)    *> synsem:definiteness:definite.
+(determiner_word, rels:hd:exists_q) *> synsem:definiteness:indefinite.
+(determiner_word, rels:hd:udef_q)   *> synsem:definiteness:indefinite.
+(determiner_word, rels:hd:every_q)  *> synsem:definiteness:universal.
 
 % Genau ein Element in der RELS- und HCONS-Liste.
 % Ließe sich mit rels:tl:e_liste effizienter aufschreiben. Aber weniger lesbar.
@@ -396,9 +405,14 @@ optional_passive_pp(Ind) :=
 non_scopal_le *>
   hcons:[].
 
-% expletives and markers
+% expletives and markers and passive auxiliaries
 non_relational_le *>
   rels:[].
+
+% passive auxiliaries share the CONT value with the embedded V,
+% so they have a relational KEY.
+non_scopal_non_relational_no_key_le *>
+  synsem:loc:cont:key:none.
 
 % complement prepositions and some complementizers.
 transparent_head_le *>
@@ -420,6 +434,7 @@ ltop_lbl_le *>
   (synsem:loc:cont:key:Key,
    rels:hd:Key).
 
+
 % alle Nomina
 noun_word *>
  (%word
@@ -431,20 +446,22 @@ det_noun_word *>
 (%noun_word,
   %non_scopal_le
   %relational_arg0_word,  % enthält auch lbl:LTop
-  synsem:loc:(cat:(head:case:Case,
+  synsem:(definiteness:Def, % vom Determinator, siehe unten
+          loc:(cat:(head:case:Case,
                    spr:[_],
                                 % Das letzte Element der ARG-ST-Liste ist der Determinator.
                    arg_st:last((@argument,
-                                arg:loc:cat:(head:(det,
+                                arg:(definiteness:Def,
+                                     loc:cat:(head:(det,
                                                   case:Case,
                                                   num:Numerus,
                                                   gen:Genus),
                                             spr:[],
-                                            comps:[])))),
+                                            comps:[]))))),
               cont:ind:(        % Der Typ index folgt aus der Anwesneheit der Merkmale per, num, gen
                                 per:third,
                                 num:Numerus,
-                                gen:Genus) )).
+                                gen:Genus) ))).
  
 
 % alle einfachen Nomina (ohne Argument)
@@ -499,12 +516,13 @@ relational_noun *>
   synsem:loc:cat:arg_st:hd:arg:nonloc:rel:[]).
 
 
-relational_noun(Case,Genus,Numerus,Relation) :=
+relational_noun(Case,Genus,Numerus,Relation,Sort) :=
  (relational_noun,
   synsem:loc:(cat:head:case:morph_case:Case,
               cont:ind:(num:Numerus,
                         gen:Genus)),
-  rels:[Relation]).
+  rels:[(Relation,
+         arg0:sort:Sort)]).
 
 pronoun(Case,Person,Numerus,Genus) :=
   (synsem:loc:(cat:head:case:morph_case:Case,
@@ -532,6 +550,11 @@ pers_pronoun *>
   loc:cont:ind:ref).
 */
 
+pers_pronoun *> synsem:definiteness:definite.
+expl_pronoun *> synsem:definiteness:nonreferential.
+nominal_rel_pronoun *> synsem:definiteness:definite.
+proper_noun *> synsem:definiteness:definite.
+
 pers_pronoun(Case,Person,Numerus,Genus) :=
  (pers_pronoun,
   @pronoun(Case,Person,Numerus,Genus)).
@@ -539,6 +562,19 @@ pers_pronoun(Case,Person,Numerus,Genus) :=
 % ich, du haben kein spezifiziertes Genus
 pers_pronoun(Case,Person,Numerus) :=
   (@pers_pronoun(Case,Person,Numerus,genus)).
+
+(pers_pronoun,
+ synsem:loc:cont:ind:(per:first,
+                      num:sg))  *> synsem:loc:cont:ind:sort:human.
+
+% wir oder ihr können Katzen einschließen.
+(pers_pronoun,
+ synsem:loc:cont:ind:(per:first,
+                      num:pl))  *> synsem:loc:cont:ind:sort:agentive.
+
+(pers_pronoun,
+ synsem:loc:cont:ind:per:second) *> synsem:loc:cont:ind:sort:agentive.
+
 
 expl_pronoun *>
  (%overt_saturated_non_rel_pronoun
@@ -570,12 +606,14 @@ possessive_rel_pronoun(Genus,Numerus) :=
 proper_noun *>
  (%noun_word,
   %saturated_word
-  synsem:loc:cont:ind:(Ind,
-                       per:third,
-                       num:sg),
+  synsem:loc:cont:(ind:(Ind,
+                        per:third,
+                        num:sg),
+                   key:Key),
   rels:[(proper_q,
          arg0:Ind,
-         rstr:Restr),(named_rel,
+         rstr:Restr),(Key,
+                      named_rel,
                       lbl:NamedRel,
                       arg0:Ind)],
   hcons:[(qeq,
@@ -583,10 +621,11 @@ proper_noun *>
           larg:NamedRel)]).
 
 
-proper_noun(Genus,Name) :=
+proper_noun(Genus,Name,Sort) :=
  (proper_noun,
-  synsem:loc:cont:ind:gen:Genus,
-  rels:tl:hd:name:(a_ Name)).
+  synsem:loc:cont:ind:(gen:Genus,
+                       sort:Sort),
+  rels:tl:hd:name:Name).
 
 /*
 % für die nicht-zyklische Verbspur
@@ -611,15 +650,15 @@ non_flip_verb_stem *>
   synsem:loc:cat:head:flip:minus.
 
 intrans_unacc_verb *>
-  synsem:loc:cat:head:da:[].
+  synsem:loc:cat:da:[].
 
 
 % Das designierte Argument Nicht-Unakkusativischer Verben ist das letzte
 % Element in der ARG-ST-Liste. Das kann eintweder eine NP mit strukturellem
 % Kasus oder ein Satzargument sein.
 nerg_verb *>
-  (synsem:loc:cat:(head:(auxf:haben,
-                         da:[last_of(ArgSt)]),
+  (synsem:loc:cat:(head:auxf:haben,
+                   da:[last_of(ArgSt)],
                    arg_st:ArgSt)).
 
 intrans_nerg_verb *>
@@ -634,12 +673,14 @@ strict_intrans_verb *>
   synsem:loc:cat:arg_st:[_]).
 
 
-intrans_verb(Relation) :=
+intrans_verb(Relation,Aktionsart) :=
  (strict_intrans_nerg_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:Relation).
 
-intrans_verb(Relation,Sort) :=
+intrans_verb(Relation,Aktionsart,Sort) :=
  (strict_intrans_nerg_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:(Relation,
            arg1:sort:Sort)).
 
@@ -648,17 +689,19 @@ intrans_unacc_verb *>
  (%non_flip_verb_le,
   synsem:loc:cat:(head:auxf:sein,
                   arg_st:ArgSt),
-  rels:[arg2:Ind])
+  rels:[arg1:Ind])
  goal last(ArgSt,@np_str(Ind)).
 
-intrans_unacc_verb(Relation) :=
+intrans_unacc_verb(Relation,Aktionsart) :=
  (strict_intrans_unacc_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:Relation).
 
-intrans_unacc_verb(Relation,Sort) :=
+intrans_unacc_verb(Relation,Aktionsart,Sort) :=
  (strict_intrans_unacc_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:(Relation,
-           arg2:sort:Sort)).
+           arg1:sort:Sort)).
 
 
 np_pp_verb *> 
@@ -666,13 +709,15 @@ np_pp_verb *>
   %bi_or_more_val_verb, 
   synsem:loc:cat:arg_st:[ @pp, _ ]).
 
-np_pp_verb(PForm,Case,Relation) :=
+np_pp_verb(PForm,Case,Relation,Aktionsart) :=
  (np_pp_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   synsem:loc:cat:arg_st:hd: @pp(PForm,Case),
   rels:hd:Relation).
 
-np_pp_verb(PForm,Case,Relation,Sort1,Sort2) :=
+np_pp_verb(PForm,Case,Relation,Aktionsart,Sort1,Sort2) :=
  (np_pp_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   synsem:loc:cat:arg_st:hd: @pp(PForm,Case),
   rels:hd:(Relation,
            arg1:sort:Sort1,
@@ -684,19 +729,20 @@ expl_np_verb *>
 
 expl_np_verb(Relation) :=
  (expl_np_verb,
-  rels:hd:Relation).
+  rels:[Relation]).
 
 
 % grauen
 subjlos_verb *>
  (%non_scopal_verb_word,
-  synsem:loc:cat:(head:(da:[],
-                        auxf:haben),
+  synsem:loc:cat:(head:auxf:haben,
+                  da:[],
                   arg_st:[ @np(Ind) ]),
   rels:[arg2:Ind]).
 
-subjlos_verb(Case,Relation,Sort) :=
+subjlos_verb(Case,Relation,Aktionsart,Sort) :=
  (subjlos_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   synsem:loc:cat:arg_st:[ @np(Case,_Ind) ],
   rels:hd:(Relation,
            arg2:sort:Sort)).
@@ -713,12 +759,14 @@ strict_trans_verb *>
  (%trans_verb = bi_or_more_val_verb
   synsem:loc:cat:arg_st:[ @np_str, _ ]).
 
-trans_verb(Relation) :=
+trans_verb(Relation,Aktionsart) :=
  (strict_trans_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:Relation).
 
-trans_verb(Relation,Sort1,Sort2) :=
+trans_verb(Relation,Aktionsart,Sort1,Sort2) :=
  (strict_trans_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:(Relation,
            arg1:sort:Sort1,
            arg2:sort:Sort2)).
@@ -729,12 +777,14 @@ np_np_dat_nerg_verb *>
  (%bi_or_more_val_verb
   synsem:loc:cat:arg_st:[ @np(dat,_), _ ]).
 
-np_np_dat_verb(Relation) :=
+np_np_dat_verb(Relation,Aktionsart) :=
  (np_np_dat_nerg_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:Relation).
 
-np_np_dat_verb(Relation,Sort1,Sort2) :=
+np_np_dat_verb(Relation,Aktionsart,Sort1,Sort2) :=
  (np_np_dat_nerg_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:(Relation,
            arg1:sort:Sort1,
            arg2:sort:Sort2)).
@@ -745,13 +795,15 @@ np_np_unacc_verb *>
   rels:[(arg1:Ind1,
          arg2:Ind2)]).
 
-np_np_unacc_verb(Case,Relation) :=
+np_np_unacc_verb(Case,Relation,Aktionsart) :=
  (np_np_unacc_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   synsem:loc:cat:arg_st:hd: @np(Case,_Ind2),
   rels:hd:Relation).
 
-np_np_unacc_verb(Case,Relation,Sort1,Sort2) :=
+np_np_unacc_verb(Case,Relation,Aktionsart,Sort1,Sort2) :=
  (np_np_unacc_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   synsem:loc:cat:arg_st:hd: @np(Case,_Ind2),
   rels:hd:(Relation,
            arg1:sort:Sort1,
@@ -762,12 +814,14 @@ ditrans_verb *>
   synsem:loc:cat:arg_st:[ @np_str(Ind3), @np(dat,_), _  ],
   rels:[arg3:Ind3]).
 
-ditrans_verb(Relation) :=
+ditrans_verb(Relation,Aktionsart) :=
  (ditrans_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:Relation).
 
-ditrans_verb(Relation,Sort1,Sort2,Sort3) :=
+ditrans_verb(Relation,Aktionsart,Sort1,Sort2,Sort3) :=
  (ditrans_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:(Relation,
            arg1:sort:Sort1,
            arg2:sort:Sort2,
@@ -794,8 +848,9 @@ np_or_cp_verb *>
 
 
 % Die Sorte kann man per Macro nur zuweisen, wenn man eine Disjunktion hat.
-np_or_cp_verb(Relation,_Sort) :=
+np_or_cp_verb(Relation,Aktionsart,_Sort) :=
  (np_or_cp_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:Relation).
 
 glauben_denken_verb *>
@@ -812,12 +867,14 @@ glauben_denken_verb *>
           larg:Larg)]).
 
 
-glauben_denken_verb(Relation) :=
+glauben_denken_verb(Relation,Aktionsart) :=
  (glauben_denken_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:Relation).
 
-glauben_denken_verb(Relation,Sort) :=
+glauben_denken_verb(Relation,Aktionsart,Sort) :=
  (glauben_denken_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:(Relation,
            arg1:sort:Sort)).
 
@@ -845,13 +902,19 @@ undelayed_list_of_non_complex_forming_arguments([]) if true.
 
 % Mit Spirits muß man die folgenden beiden Fälle unterscheiden:
 % Das Element ist noch nicht realisiert, muß also non_complex_formin sein.
-undelayed_list_of_non_complex_forming_arguments([(@argument,
-                                                  arg: @non_complex_forming_synsem)|T]) if
-   list_of_non_complex_forming_arguments(T).
+% Delay the choice until the construction supplies REALIZED. An unknown
+% flag is not evidence that either alternative should be instantiated now.
+% In an optional-coherence frame (for example zwingen), materializing a
+% still open attracted prefix otherwise produces one choice per new cell.
+% Keep traversing the known spine while the individual conditions wait.
+% Its independent timing effect is not isolated from the other changes.
+undelayed_list_of_non_complex_forming_arguments([H|T]) if
+  (when(H=realized:(plus;minus),non_complex_argument_known(H)),
+   list_of_non_complex_forming_arguments(T)).
 
-% Des Element ist bereits realisiert -> Es ist uns egal, wie es aussieht.
-undelayed_list_of_non_complex_forming_arguments([realized:plus|T]) if
-   list_of_non_complex_forming_arguments(T).
+non_complex_argument_known((@argument,
+                            arg: @non_complex_forming_synsem)) if true.
+non_complex_argument_known(realized:plus) if true.
 
 
 % optional kohärente Verben ziehen alle Elemente auf ARG-ST an.
@@ -881,9 +944,11 @@ relational_raising_verb *>
 
 
 
-%% DA-Wert schließt Passivierung von Hilfsverben aus.
+% DA-Wert schließt Passivierung von Hilfsverben aus.
+% Zu streng für Phasenverben:
+% dass der Roman / den Roman zu lesen begonnen wurde
 raising_verb *>
- synsem:loc:cat:head:da:[].
+ synsem:loc:cat:da:[].
 
 
 % scheinen, not AcI, phase_verb
@@ -891,8 +956,9 @@ subj_raising_verb *>
  (%raising_verb,
   synsem:loc:cat:arg_st:[arg:loc:cat:(head:subj:(Subj,
                                                  list_of_raised_arguments), % löschen?
+                                      da:DA,
                                       comps:Comps)
-                        |raise(append_known_prefix(Comps,Subj))]).
+                        |raise(append_known_prefix(without_own_passive_pp(DA,Comps),Subj))]).
 
 
 coherent_le *>
@@ -943,10 +1009,38 @@ modal_verb *>
  (%argument_raising_verb
   synsem:loc:cat:(head:(vform:not_ppp,
                         auxf:haben),
-                  arg_st:hd:arg:loc:cat:head:(vform:bse,
-                                              flip:minus))). % [ dürfen _Extraction ]     % nur für Geschwindigkeit
+                  arg_st:(%ArgSt,
+                          hd:arg:loc:cat:head:(vform:bse,
+                                               flip:minus)))). % [ dürfen _Extraction ]     % nur für Geschwindigkeit
+%  rels:hd:arg1:Ind)  goal last(ArgSt,@np_str(Ind)).
 
-
+% Das funktioniert sowohl für modales sein, als auch für modales haben.
+% Das Buch ist zu lesen.
+% Aicke hat das Buch zu lesen.
+% Aicke will das Buch lesen.
+%
+% Schließt aber aus:
+% Von ihm hat gelacht zu werden.
+% Dem Mann hat geholfen zu werden.
+%
+% Wir brauchen es unbedingt für wollen:
+%
+% Aicke wird haben schlafen wollen. -> Von Aicke geschlafen wird haben werden wollen. / Geschlafen werden wollen wird von Aicke haben.
+% Das geht, wenn "wollen" als Anhebungsverb analysiert wird wie in "Das will erst mal bewiesen werden."
+           % * Von Aicke geschlafen wird haben werden wollen. / Geschlafen werden wollen wird von Aicke haben.
+           % Das ginge mit "wollen" als reinem Anhebungsverb: "Das will erst mal bewiesen werden."
+           % * Bewiesen werden wird das wollen.
+           % * Das wird haben bewiesen werden wollen.
+           % Das ist aber wohl idiomatisch.
+%
+(modal_verb_or_modal_zu_inf,
+ rels:hd:wollen_rel) *>
+ synsem:loc:cat:arg_st:hd:arg:loc:cat:head:subj:ne_list.
+/*
+ (synsem:loc:cat:arg_st:hd:arg:loc:cat:head:subj:hd:arg:loc:cont:ind:Ind,
+  rels:hd:arg1:Ind). % goal last(ArgSt,@np_str(Ind)).
+*/ 
+ 
 modal_verb(Relation) :=
  (modal_verb,
   rels:hd:Relation).
@@ -967,6 +1061,9 @@ modal_flip_verb(Relation) :=
 % * der das Buch gelesen gehabte Mann
 aux_verb *>
   synsem:loc:cat:head:aux:plus.
+
+non_aux_verb *>
+  synsem:loc:cat:head:aux:minus.
 
 futur_aux_verb *>
   rels:hd:futur_rel.
@@ -990,6 +1087,9 @@ irregular_verb(VForm) :=
 
 irregular_verb(Per,Num,TeMo) :=
  (irreg_fin_verb_infl_lr,
+  % Expose the same person/number specifications used by delayed agreement.
+  % This is an inspection carrier, not another agreement computation.
+  agreement_generator_:(per:Per,num:Num),
   synsem:loc:cat:arg_st:subj_verb_agreement(Per,Num),
   rels:hd:TeMo).
 
@@ -998,7 +1098,21 @@ irregular_verb(Per,Num,TeMo) :=
 % Passiv
 passive_aux_verb *>
  (%coherent_non_flip_raising_verb
-  synsem:loc:cat:arg_st:hd:arg:loc:cat:head:da:[@blocked_np_ref]).
+  synsem:loc:cat:arg_st:hd:arg:loc:cat:da:[@blocked_np_ref]).
+
+% Das unpersönliche Passiv ist möglich, wenn das Subjekt Kontrolle ausübt:
+%
+%   weil noch gearbeitet wurde
+% * weil heute gefetzt wurde
+%
+% Bei zweistelligen Verben muss das Objekt Patiens sein, damit is promoviert werden kann. Kontrolle ist nicht nötig.
+%
+%   Aicke wurde von allen geliebt.
+% * Die Lösung wurde von allen gewusst.
+% * Das Problem wird von allen gekannt.
+%
+passive_aux_verb *>
+  synsem:loc:cat:arg_st:hd:arg:loc:cont:key:passive:plus.
 
 % alle Passivhilfsverben außer lassen und bekommen
 simple_passive_aux_verb *>
@@ -1042,7 +1156,10 @@ werden(VForm) :=
 %  rels:hd:stative_passive_rel).
 
 stative_passive_aux_verb *>
-  synsem:loc:cat:comps:hd:arg:loc:cont:key:aktionsart:accomplishment_or_achievement,
+% funktioniert noch nicht, weil "genug" die Aktionsart von "gearbeitet" auf accomplishment ändern muss.
+  synsem:loc:(cat:(head:auxf:sein,
+                   comps:hd:arg:loc:cont:aktionsart:accomplishment_or_achievement),
+              cont:aktionsart:state),
   rels:[stative_passive_rel].
 
 % sein Zustandspassiv
@@ -1100,10 +1217,16 @@ ppp_inf_verb_le *>
 % Dativpassiv
 
 fun promote_dat(+,-).
+% Dative promotion changes syntactic case, preserving the argument's origin.
+% The runtime alias does not identify the old dative SYNSEM with the new
+% structural-case SYNSEM. It is used only by independent-argument LP checks.
 promote_dat(List,Promoted) if
-  del((@np(dat,Ind),
-       @pro_np_ref),List,Rest),
-  append(raise(Rest),[@np_str(Ind)],Promoted).
+ (del((@np(dat,Ind),
+       @pro_np_ref,
+       arg:OldSynsem),List,Rest),
+  append(raise(Rest),[(@np_str(Ind),
+                       arg:NewSynsem)],Promoted),
+  prolog(lp_argument_origins:relate(OldSynsem,NewSynsem))).
 
 dative_passive_aux_verb *>
   (%non_flip_verb_stem
@@ -1114,6 +1237,20 @@ dative_passive_aux_verb *>
                            |promote_dat(Comps)]),
                cont:Cont)).
 
+% Eroms, 1978: Zur Konversion der Dativphrasen, S. 385
+%
+% Weiter sind die Restriktionen bei geben zu prüfen. Gebe
+% t nicht einfach lexikalische Konverse von bekommen, sondern
+% ilexem im Paradigma dreisteiliger Verben, die im Aktiv
+% Aktanten im Dativ aufweisen. Es wurde weiter oben (11.)
+% igt, daß aus Gründen der System-Redundanz sich kein be-
+% -Passiv bilden läßt.
+
+% (51) Ich gebe dir das Buch.
+% (52) Du bekommst das Buch von mir.
+
+dative_passive_aux_verb *>
+     synsem:loc:cont:key: @not(geben_rel).
 
 % Modale Infinitive
 
@@ -1123,6 +1260,25 @@ modal_zu_inf *>
  (synsem:loc:cat:head:aux:plus,      % den zu lesenden Aufsatz, aber * den zu lesen seienden Aufsatz
                                      % * den zu lesen habenden Aufsatz
   rels:[modal_rel]).
+
+% * dass der Aufsatz gelesen zu werden haben wird = zu lesen sein wird
+% * dass der aufsatz geschenkt zu bekommen sein wird
+%
+% Wenn das modale sein/haben finit ist, scheint es gerade so zu gehen:
+%
+% dass er den Aufsatz geschenkt zu bekommen hat = dass ihm der Aufsatz zu schenken ist
+% Der Aufsatz hat gelesen zu werden.
+% Dem Mann hat geholfen zu werden.
+%
+% dass der Aufsatz geschenkt zu bekommen ist ist ausgeschlossen, wenn "bekommen" kein DA hat.
+%
+% * der angelacht zu werden habende Affe
+% 
+% The constraint has to refer to the dtr since "sein" is an irregular verb and the VFORM of irregular verbs is not identified with the VFORM of the DTR.
+% This is necessary since auxiliary flip verbs are VFORM bse in the daughter and VFORM ppp in the mother.
+(dtr:modal_zu_inf,
+ synsem:loc:cat:head:vform:non_fin) *>
+  synsem:loc:cat:arg_st:hd:arg:loc:cat:head:aux:minus.
 
 % Gelhaus 1977: Der modale Infinitiv
 % Variante I: müssen
@@ -1175,6 +1331,17 @@ modal_zu_inf *>
 modal_haben *>
   rels:[müssen_sollen_rel]. % [können_müssen_sollen_rel].
 
+% Er hat dem Mann zu helfen = Er muss dem Mann helfen.
+(modal_haben,
+ synsem:loc:cat:arg_st:hd:arg:loc:cont:key:helfen_rel) *>
+ rels:hd:müssen_rel.
+
+% Er hat das Buch zu lesen = Er muss/soll? das Buch lesen.
+(modal_haben,
+ synsem:loc:cat:arg_st:hd:arg:loc:cont:key:lesen_rel) *>
+ rels:hd:müssen_sollen_rel.
+
+  
 % sein + zu
 % Variante I können
 % der noch heute in der Kirche zu sehen ist = gesehen werden kann
@@ -1215,6 +1382,27 @@ modal_sein *>
                        auxf:sein),
   rels:[dürfen_können_müssen_sollen_rel].
 
+% Dem Mann ist zu helfen = Dem Mann muss/kann geholfen werden.
+(modal_sein,
+ synsem:loc:cat:arg_st:hd:arg:loc:cont:key:helfen_rel) *>
+ rels:hd:können_müssen_rel.
+
+% weil zu lachen ist -> weil gelacht werden muss
+(modal_sein,
+ synsem:loc:cat:arg_st:hd:arg:loc:cont:key:lachen_rel) *>
+ rels:hd:müssen_rel.
+
+% weil das Buch zu lesen ist -> weil das Buch gelesen werden muss/soll
+% weil das Buch gut zu lesen ist -> kann
+(modal_sein,
+ synsem:loc:cat:arg_st:hd:arg:loc:cont:key:lesen_rel) *>
+ rels:hd:können_müssen_sollen_rel.
+
+% der zu lesende Aufsatz -> der Aufsatz, der zu lesen ist
+(inf_part_derivation_lr,
+ dtr:synsem:loc:cont:key:lesen_rel) *>
+  rels:tl:hd:können_müssen_sollen_rel.
+
 sein_modal(Per-per,Num-num,TeMo-temo) :=
  (@irregular_verb(Per,Num,TeMo),
   dtr:modal_sein).
@@ -1238,86 +1426,113 @@ sein(VForm) :=
 % Kontrollverben betten den Infinitiv semantisch ein
 % und haben ein Subjekt.
 control_verb *>
-  (synsem:loc:cat:arg_st:(ArgSt,
+  (synsem:loc:cat:arg_st:(%ArgSt,
                           hd:arg:loc:(cat:head:subj:hd: @pro_np,
                                       cont:ltop:VLTop)),
-   rels:[(arg1:SubjInd,
-          arg3:VLTop)])
-  goal last(ArgSt,@np_str(SubjInd)).
+   rels:[(%arg1:SubjInd,
+          arg3:VLTop)]).
+%  goal last(ArgSt,@np_str(SubjInd)). Aus Effizienzgründen wird das in den Macros unten gemacht.
 
 
-
+% Das Subjekt des eingebetteten Verbs ist identisch mit dem ersten Argument der Relation (= Subjekt)
 subj_control_verb *>
-  (synsem:loc:cat:arg_st:(ArgSt,
-                          hd:arg:loc:cat:head:subj:hd:arg:loc:cont:ind:SubjInd))
-  goal last(ArgSt,arg:loc:cont:ind:SubjInd).
+  (synsem:loc:cat:arg_st:hd:arg:loc:cat:head:subj:hd:arg:loc:cont:ind:SubjInd,
+   rels:hd:arg1:SubjInd).
 
-
+% Das Objekt des eingebetteten Verbs ist identisch mit dem zweiten Argument der Relation (= Objekt)
 obj_control_verb *>
-  (synsem:loc:cat:arg_st:(hd:arg:loc:cat:head:subj:hd:arg:loc:cont:ind:ObjInd,
-                          append(_,[arg:loc:cont:ind:ObjInd,_Subj])),
-   rels:[arg2:ObjInd]).
+  (synsem:loc:cat:arg_st:hd:arg:loc:cat:head:subj:hd:arg:loc:cont:ind:ObjInd,
+   rels:hd:arg2:ObjInd).
 
   
 % versuchen, versprechen
 % sowohl für kohärente als auch für inkohärente Konstruktion
+% Keep a name for the attraction result on the selected VP's CAT. Once an
+% ordinary complement phrase is built, oc_prefix.pl can close this result
+% before the selected VP's full COMPS list is known. This is the prefix of
+% raised arguments; the governor's own fixed NP arguments remain separate.
+% Removing the selected verb's own passive PP precedes argument attraction,
+% exactly as in the original formulas. An empty result still permits spirits
+% on the selected VP's COMPS list.
 np_v_subj_zu_inf_control_verb *>
   (%zu_inf_subj_control_verb,
-   synsem:loc:cat:arg_st:[arg:loc:cat:comps:Comps|append(attract_unrealized(Comps),[@np_str])]).
+   synsem:loc:cat:arg_st:
+     [(arg:(Embedded,
+            loc:cat:(da:DA,
+                     comps:Comps,
+                     attracted_comps_:AC)))
+      |append_matrix_arguments(Embedded,
+                               (AC,attract_unrealized(without_own_passive_pp(DA,Comps))),
+              [@np_str(SubjInd)])],
+   rels:hd:arg1:SubjInd).
 
-
-np_v_subj_control_verb(Relation) :=
+np_v_subj_control_verb(Relation,Aktionsart,Sort) :=
   (np_v_subj_zu_inf_control_verb,
-   rels:hd:Relation).
-
-np_v_subj_control_verb(Relation,Sort) :=
-  (np_v_subj_zu_inf_control_verb,
+   synsem:loc:cont:aktionsart:Aktionsart,
    rels:hd:(Relation,
             arg1:sort:Sort)).
 
+/*
+% Das wäre die Generalisierung, aber da wir ohnehin noch etwas über den Kasus sagen müssen, erfolgt das nur in den jeweiligen Verben
 np_np_v_subj_zu_inf_control_verb *>
   (%zu_inf_control_verb,
-   synsem:loc:cat:arg_st:[arg:loc:cat:comps:Comps|append(attract_unrealized(Comps),[@np(ObjInd),@np_str])],
+   synsem:loc:cat:arg_st:[arg:loc:cat:(da:DA,comps:Comps)|append(attract_unrealized(without_own_passive_pp(DA,Comps)),[@np(ObjInd),@np_str])],
    rels:hd:arg2:ObjInd).
+*/
 
 % ihm versprechen
-np_np_v_subj_control_verb(Case,Relation) :=
+np_np_v_subj_control_verb(Case,Relation,Aktionsart,Sort1,Sort2) :=
   (np_np_v_subj_zu_inf_control_verb,
-   synsem:loc:cat:arg_st:[arg:loc:cat:comps:Comps|append(attract_unrealized(Comps),[@np(Case,_ObjInd),_])],
-   rels:hd:Relation).
-
-np_np_v_subj_control_verb(Case,Relation,Sort1,Sort2) :=
-  (np_np_v_subj_zu_inf_control_verb,
-   synsem:loc:cat:arg_st:[arg:loc:cat:comps:Comps|append(attract_unrealized(Comps),[@np(Case,_ObjInd),_])],
+   synsem:loc:cont:aktionsart:Aktionsart,
+   synsem:loc:cat:arg_st:
+     [(arg:(Embedded,
+            loc:cat:(da:DA,
+                     comps:Comps,
+                     attracted_comps_:AC)))
+      |append_matrix_arguments(Embedded,
+                               (AC,attract_unrealized(without_own_passive_pp(DA,Comps))),
+              [@np(Case,ObjInd),@np_str(SubjInd)])],
    rels:hd:(Relation,
-            arg1:sort:Sort1,
-            arg2:sort:Sort2)).
+            arg1:(SubjInd,
+                  sort:Sort1),
+            arg2:(ObjInd,
+                  sort:Sort2))).
 
 % zwingen
-np_np_v_obj_control_verb(Relation) :=
+np_np_v_obj_control_verb(Relation,Aktionsart,Sort1,Sort2) :=
   (np_np_v_obj_zu_inf_control_verb,
-   synsem:loc:cat:arg_st:[arg:loc:cat:comps:Comps|append(attract_unrealized(Comps),[@np_str,_])],
-   rels:hd:Relation).
-
-np_np_v_obj_control_verb(Relation,Sort1,Sort2) :=
-  (np_np_v_obj_zu_inf_control_verb,
-   synsem:loc:cat:arg_st:[arg:loc:cat:comps:Comps|append(attract_unrealized(Comps),[@np_str,_])],
+  synsem:loc:cont:aktionsart:Aktionsart,
+   synsem:loc:cat:arg_st:
+     [(arg:(Embedded,
+            loc:cat:(da:DA,
+                     comps:Comps,
+                     attracted_comps_:AC)))
+      |append_matrix_arguments(Embedded,
+                               (AC,attract_unrealized(without_own_passive_pp(DA,Comps))),
+              [@np_str(ObjInd),@np_str(SubjInd)])],
    rels:hd:(Relation,
-            arg1:sort:Sort1,
-            arg2:sort:Sort2)).
+            arg1:(SubjInd,
+                  sort:Sort1),
+            arg2:(ObjInd,
+                  sort:Sort2))).
 
 % erlauben
-np_np_v_obj_control_verb(Case,Relation) :=
+np_np_v_obj_control_verb(Case,Relation,Aktionsart,Sort1,Sort2) :=
   (np_np_v_obj_zu_inf_control_verb,
-   synsem:loc:cat:arg_st:[arg:loc:cat:comps:Comps|append(attract_unrealized(Comps),[@np(Case,_ObjInd),_])],
-   rels:hd:Relation).
-
-np_np_v_obj_control_verb(Case,Relation,Sort1,Sort2) :=
-  (np_np_v_obj_zu_inf_control_verb,
-   synsem:loc:cat:arg_st:[arg:loc:cat:comps:Comps|append(attract_unrealized(Comps),[@np(Case,_ObjInd),_])],
+  synsem:loc:cont:aktionsart:Aktionsart,
+   synsem:loc:cat:arg_st:
+     [(arg:(Embedded,
+            loc:cat:(da:DA,
+                     comps:Comps,
+                     attracted_comps_:AC)))
+      |append_matrix_arguments(Embedded,
+                               (AC,attract_unrealized(without_own_passive_pp(DA,Comps))),
+              [@np(Case,ObjInd),@np_str(SubjInd)])],
    rels:hd:(Relation,
-            arg1:sort:Sort1,
-            arg2:sort:Sort2)).
+            arg1:(SubjInd,
+                  sort:Sort1),
+            arg2:(ObjInd,
+                  sort:Sort2))).
 
 
 
@@ -1326,16 +1541,47 @@ coherent_subject_raising_verb(Relation) :=
  (non_flip_coherent_zu_inf_subj_raising_verb,
   rels:hd:Relation).
 
+
 % beginnen
 phase_verb(Relation) :=
  (phase_verb,
   rels:hd:Relation).
 
 % lassen, sehen, hören
+%   Den Sänger jodeln lässt der König.
+%   Der König lässt den Mann den Wagen reparieren.
+%   Der König lässt den Wagen repariert werden.
+%   Den Wagen repariert lässt der König werden. (schräg)
+% * Der Wagen repariert lässt der König werden.
+% Delay the COMPS+SUBJ split until the embedded COMPS prefix is known.
+% A known result length alone must not enumerate arbitrary prefix lengths
+% while an extracted embedded head is still waiting for its filler.
+% The list relation is unchanged; append_known_prefix already implements
+% this evaluation order for raising verbs above. The old inner call was:
+% raise(append(without_own_passive_pp(DA,Comps),Subj)).
+% Example: "dass er ihn den Aufsatz lesen sah", current full vocabulary:
+% isolated original: 120 s diagnostic timeout, no output, 95+196 edges;
+% inner known-prefix: 72.848 s total CPU, including memory management,
+% one weighted output. Raw generation completes in 153.589 s with all
+% 12 historical outputs and no residues; all results independently rebuilt.
+% Current weights explain the other 11 exclusions; this is not pruning them.
+% 40 parse/MRS/residue controls and three AcI generation controls (12/18/48
+% raw results, including future/perfect and extraction) remain unchanged.
 aci_verb *>
- (synsem:loc:cat:arg_st:[(arg:loc:cat:(head:subj:Subj,
-                                       comps:Comps))|append(attract_unrealized(append(Comps,Subj)),[@np_str(Ind)])],
+ (synsem:loc:cat:arg_st:[(arg:(Embedded,
+                              loc:cat:(head:subj:Subj,
+                                       da:DA,
+                                       comps:Comps)))
+                         |append_matrix_arguments(Embedded,
+                                                  raise(append_known_prefix(without_own_passive_pp(DA,Comps),Subj)),
+                                                  [@np_str(Ind)])],
   rels:hd:arg1:Ind).
+
+%aci_verb *>
+% (synsem:loc:cat:arg_st:[(arg:loc:cat:(head:subj:Subj,
+%                                       comps:Comps))|append(attract_unrealized(append(Comps,Subj)),[@np_str(Ind)])],
+%  rels:hd:arg1:Ind).
+
 
 aci_verb(Relation) :=
  (aci_verb,
@@ -1352,8 +1598,12 @@ aci_verb(Relation,Sort) :=
 %   Dieses Buch läßt hoffen. -> sowohl belebte als auch unbelebte Subjekte möglich
 % * Das Buch läßt die Theorie revidieren.
 lassen_passive *>
-  (synsem:loc:cat:arg_st:[arg:loc:cat:(head:da:[@pro_np_ref],
-                                       comps:Comps)|append(raise(Comps), [@np_str(Ind)])],
+  (synsem:loc:cat:arg_st:[(arg:(Embedded,
+                              loc:cat:(da:[@pro_np_ref],
+                                       comps:Comps)))
+                         |append_matrix_arguments(Embedded,
+                                                  raise(Comps),
+                                                  [@np_str(Ind)])],
    rels:[(lassen_passive_rel,
           arg1:Ind)]).
 
@@ -1453,7 +1703,7 @@ scopal_modifier_le *>
   (%ltop_lbl_le
    synsem:loc:cat:head:(mod:loc:cont:ltop:VLTop,
                         scopal:plus),
-   rels:[arg1:Arg1],
+   rels:[arg3:Arg1],
    hcons:[(qeq,
            harg:Arg1,
            larg:VLTop)]).
@@ -1488,13 +1738,28 @@ v_modifier *>
 adv_word *>
  synsem:loc:cat:head:adv.
 
+% check
+scopal_adv_word *>
+  synsem:loc:(cat:head:mod:loc:cont:aktionsart:Aktionsart,
+              cont:aktionsart:Aktionsart).
+
+
 % wahrscheinlich
 scopal_adv(Relation) :=
  (scopal_adv_word,
   rels:[Relation]).   
 
+% Keine Aktionsart angegeben -> Aktionsart wird vom Kopf übernommen.
 isect_adv(Relation) :=
  (isect_adv_word,
+  synsem:loc:(cat:head:mod:loc:cont:aktionsart:Aktionsart,
+              cont:aktionsart:Aktionsart),
+  rels:[Relation]).
+
+% Es ist genug gearbeitet. -> aus der activity wird ein accomplishment
+isect_adv(Relation,Aktionsart) :=
+ (isect_adv_word,
+  synsem:loc:cont:aktionsart:Aktionsart,
   rels:[Relation]).
 
 temp_adv(Relation) :=
@@ -1541,7 +1806,7 @@ location_verb_mod_prep(Relation) :=
 passive_preposition *>
   (%verb_mod_preposition
    % scopal:minus
-   synsem:loc:cat:(head:mod:loc:cat:head:da:[ @blocked_np_ref(Ind) ],
+   synsem:loc:cat:(head:mod:loc:cat:da:[ @blocked_np_ref(Ind) ],
                    arg_st:[ @np(dat,Ind) ])).
 
 complementizer_like_sign *>
@@ -1559,8 +1824,17 @@ complementizer_like_sign *>
 complementizer_word *>
  (%complementizer_like_sign
   synsem:loc:(cat:(head:comp,
-                   arg_st:[arg:loc:cat:head:dsl:none]),
-              cont:ind:mode:none)).
+                   arg_st:hd:arg:loc:cat:head:dsl:none),
+              cont:(ind:mode:assertion,
+                    key:none))).
+
+
+/*
+% blockiert Extraktion aus dass-Sätzen:
+complementizer_word *>
+  synsem:loc:cat:arg_st:hd:arg:nonloc:slash:e_list.
+
+*/
 
 complementizer(CForm) :=
  (complementizer_word,

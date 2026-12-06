@@ -137,18 +137,19 @@ fin_verb_infl_lr *>
   synsem:(loc:(cat:(head:(verb,
                           initial:minus,
                           dsl:DSL,
-                          da:[], % schließt Kombination von von-Phrase mit finiten Verben aus.
                           subj:[],
                           vform:fin),
+                    da:[],      % schließt Kombination von von-Phrase mit finiten Verben aus.
                     spr:Spr,
                     comps:Comps,
                     arg_st:ArgSt),
                cont:(ltop:TenseLTop,
-                     ind:Event)),
+                     ind:Event,
+                     aktionsart:Aktionsart)),
           nonloc:Nonloc,
           trace:Trace,
-          lex:Lex),
-  v2:V2,
+          lex:Lex,
+          v2:V2),
   rels:[(%temo,
          lbl:TenseLTop,
          arg0:Event,
@@ -163,13 +164,27 @@ fin_verb_infl_lr *>
                             comps:Comps,
                             arg_st:ArgSt),
                        cont:(ltop:LTop,
-                             ind:Event)),
+                             ind:Event,
+                             aktionsart:Aktionsart)),
                   nonloc:Nonloc,
                   trace:Trace,
-                  lex:Lex),
-          v2:V2,
+                  lex:Lex,
+                  v2:V2),
           rels:Rels,
           hcons:HCons)).
+
+% Private Chapter-17 trial. The verb-initial rule already requires a
+% non-raised COMPS list on its finite input. Supply that information at finite
+% inflection, before a trace borrows the frame. Local case can then be assigned
+% while the frame is being built. Extraction still uses the TRACE/SLASH values.
+% Full lexicon, generation restricted to the input word forms, same filters:
+% "Er zwingt ihn, den Aufsatz zu lesen." keeps all 8 outputs, with zero residues;
+% chart size 717 -> 240, one CPU timing pair 17.82 -> 4.95 seconds.
+% Deeper embedding, long-passive and adjectival-participle probes retain their
+% output lists. The regular-vocabulary zwingen run still reaches its 120-second
+% test limit, so this trial does not establish completion of that larger search.
+fin_verb_infl_lr *>
+  synsem:loc:cat:comps:list_of_non_raised_arguments.
 
 reg_fin_verb_infl_lr *>
 ( %fin_verb_infl_lr,
@@ -180,6 +195,11 @@ reg_fin_verb_infl_lr *>
          per:Per,
          num:Num,
          temo:TeMo)).
+
+
+(reg_fin_verb_infl_lr,
+ affix:temo:ind_conj) *> synsem:loc:cont:ind:mode:assertion_or_interrogative. % not imperative
+
 
 % Untertypen sind die irreg_fin_verb_infl_lr und irreg_bse_or_inf_verb_infl_lr
 irreg_infl_lr *>
@@ -219,7 +239,6 @@ non_relational_lr *>
 non_fin_verb_infl_lr *> 
  (%non_relational_lr
   synsem:(loc:cat:(head:(verb,
-                         da:DA,
                          initial:(Initial,
                                   minus),
      %                    vform:VForm,
@@ -228,19 +247,20 @@ non_fin_verb_infl_lr *>
                          mod:Mod,
                          dsl:none, % für die zyklische Verbspur
                          flip:Flip),
+                   da:DA,
                    spr:Spr),
           nonloc:Nonloc,
           lex:Lex,
           trace:Trace),
   dtr:(stem,
        synsem:(loc:cat:(head:(verb,
-                              da:DA,
                               initial:Initial,
 %                              vform:VForm,
                               aux:Aux,
                               auxf:AuxF,
                               mod:Mod,
                               flip:Flip),
+                        da:DA,
                         spr:Spr),
                nonloc:Nonloc,
                lex:Lex,
@@ -266,7 +286,7 @@ bse_or_inf_verb_infl_lr *>
                   comps:block_subject(NewArgSt,Subj),
                   arg_st:(NewArgSt,
                           add_optional_passive_pp_after_verb(DA,ArgSt))),
-  dtr:synsem:loc:cat:(head:da:DA,
+  dtr:synsem:loc:cat:(da:DA,
                       arg_st:ArgSt)).
 
 
@@ -325,11 +345,15 @@ morphs
   X becomes (X,AffixPhon).
 
 
+% Zustandspassiv mit von-PP:
+% Seine dunkelbraunen Haare waren vom Wind zerzaust (Müller, 2002: 130)
+% Der Energieverschwendung war durch dicke Isolierung vorgebeugt.
+
 ppp_verb_infl_lr *>
 ( % non_fin_verb_infl_lr & noncannonical_complex_word
   % ARP wird nicht angewendet. SUBJ ist nicht auf der ARG-ST-Liste.
-  synsem:loc:cat:(head:(subj:DA,
-                        da:DA),
+  synsem:loc:cat:(head:subj:participle_raising_slot(DA),
+                  da:DA,
                   comps:Comps,
                   arg_st:(Comps,
                           add_optional_passive_pp_after_verb(DA,block_da(DA,ArgSt)))),
@@ -345,8 +369,33 @@ add_optional_passive_pp_after_verb(DA,List,Result) if
   when(List=(e_list;ne_list),
        passive_pp_list(DA,List,Result)).
 
+%passive_pp_list(DA,[],Result) if
+%   add_optional_passive_pp(DA,Result).
+
+% After DA blocking, an empty argument list identifies a simple one-place
+% verb. Require an agentive referent only when its optional passive PP is
+% available for overt realization at the original lexical slot (minus).
+% Example: "Von den Schneeflocken wurde getanzt" is excluded. An omitted PP
+% remains compatible with "Die Schneeflocken haben getanzt". Raising preserves
+% the PP's ARG, so the requirement also applies to a raised overt PP.
+% This check covers the empty-list case; particle arguments require a separate
+% extension.
+% Bei einstelligen verben ist die von-PP nur mit belebten NPen möglich (Kaufmann, 1995):
+%
+%   dass von allen Gästen getanzt wurde
+% * dass von den Schneeflocken getanzt wurde
+%
+%   Auf der Party tanzten viele Gäste
+%   Auf der Party wurde (von vielen Gästen) getanzt
+%   Vor dem Fenster tanzten Schneeflocken
+% * Vor dem Fenster wurde (von Schneeflocken) getanzt
+%
+%
 passive_pp_list(DA,[],Result) if
-  add_optional_passive_pp(DA,Result).
+  (add_optional_passive_pp(DA,Result),
+   when(Result=(ne_list,hd:realized:minus),
+        Result=hd:arg:loc:cont:ind:sort:agentive)).
+
 
 passive_pp_list(DA,[H|T],Result) if
   when(H=arg:loc:cat:head:(verb;adj;adv;noun_or_comp;prep),
@@ -375,7 +424,15 @@ add_optional_passive_pp(DA,List) if
          undelayed_add_optional_passive_pp(DA,List) ).
 
 undelayed_add_optional_passive_pp([],[]) if true.
-undelayed_add_optional_passive_pp([arg:loc:cont:ind:Ind],[@optional_passive_pp(Ind)]) if true.
+% Close the valence of a PP omitted at its original lexical slot.
+% An overt PP uses a minus slot and retains its own valence.
+undelayed_add_optional_passive_pp([arg:loc:cont:ind:Ind],
+                                 [(PP,
+                                   @optional_passive_pp(Ind))]) if
+  when(PP=realized:plus,
+       PP=arg:(wclass:weight_0,
+               loc:cat:(spr:[],
+                        comps:[]))).
 
 
 ppp_verb_infl_lr lex_rule
@@ -441,9 +498,9 @@ bse_or_ppp_part_derivation_lr *>
 % der von allen gelesene Aufsatz
 inf_or_ppp_part_derivation_lr *>
  (%part_derivation_lr
-  synsem:loc:cat:head:da:(raise(DA),
-                          list_of_blocked_arguments),
-  dtr:synsem:loc:cat:head:da:DA). 
+  synsem:loc:cat:da:(raise(DA),
+                     list_of_blocked_arguments),
+  dtr:synsem:loc:cat:da:DA). 
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 %%
@@ -479,7 +536,9 @@ ppp_part_derivation_lr lex_rule
   dtr:Dtr
   )
 morphs
-  X becomes X when X \= [g,e,h,a,b,t].
+  X becomes X when
+  (X \= [g,e,h,a,b,t],
+   X \= [w,o,r,d,e,n]). % das gelesen wordene Buch
 
 
 
@@ -508,8 +567,10 @@ inf_part_derivation_lr *>
         (dürfen_können_müssen_sollen_rel,
          lbl:ModalLTop,
          arg0:Ind,
+         %arg1:SubjInd,
          arg3:VLTop)|Rels],
-  dtr:(synsem:loc:cont:ltop:VLTop,
+  dtr:(synsem:loc:(%cat:head:subj:hd:arg:loc:cont:ind:SubjInd,
+                   cont:ltop:VLTop),
        rels:Rels)).
 
        
@@ -524,7 +585,7 @@ inf_part_derivation_lr *>
 % der den Aufsatz lesende Affe
 bse_part_derivation_lr *>
   (%part_derivation_lr & non_relational_lr
-   synsem:loc:cat:(head:da:[],
+   synsem:loc:cat:(da:[],
                    arg_st:raise(ArgSt)), % Die Elemente auf COMPS gehören ja zu einem (zu)
                                                 % Infinitiv. Wenn wir die einfach übernehmen
                                                 % würden, wären sie teil einer größeren ARG-ST und würden dort anderen Kasus bekommen.
@@ -535,7 +596,7 @@ bse_part_derivation_lr *>
    % unsinnig für die aktiven Partizipiel eine von-PP auf der liste zu haben. Das betrifft wirklich
    % nur das Partizip mit -d ohne zu. ge-Partizip und zu-Form können mit von-PP vorkommen. St. Mü. 17.10.2026
    dtr:dtr:synsem:loc:cat:arg_st:ArgSt,
-   dtr:synsem:loc:cat:(head:da:DA,
+   dtr:synsem:loc:cat:(da:DA,
                        arg_st:InfArgSt))
   goal own_passive_pp_not_raised(DA,InfArgSt).
 
@@ -548,9 +609,12 @@ own_passive_pp_not_raised_da([_|_],[H|T]) if
   when(H=arg:loc:cat:head:(verb;adj;adv;comp;noun;prep),
        own_passive_pp_not_raised_head(H,T)).
 % Bei verbalem ersten Argument ist die eigene PP das zweite Argument.
-own_passive_pp_not_raised_head(arg:loc:cat:head:verb,[raised:minus|_]) if true.
+% REALIZED+ -> Das schließt auch die COMPS- und SPR-Liste.
+own_passive_pp_not_raised_head(arg:loc:cat:head:verb,[(raised:minus,
+                                                         realized:plus)|_]) if true.
 % Sonst steht die eigene PP am Anfang der Liste.
 own_passive_pp_not_raised_head((raised:minus,
+                                realized:plus, 
                                 arg:loc:cat:head:(adj;adv;comp;noun;prep)),_) if true.
 
 % der das Buch lesende Mann = der Mann, der das Buch liest
@@ -584,10 +648,10 @@ morphs
   %sein becomes seiend, 
   X becomes (X,d) when
   % das gelesen seiende Buch
-  X \= [s,e,i,n],
-  % Futur ist ausgeschlossen, weil es nur finites "werden" gibt.
-  % das ein Lied singen werdende Kind
-  X \= [w,e,r,d,e,n].
+  X \= [s,e,i,n].
+   % Futur ist ausgeschlossen, weil es nur finites "werden" gibt.
+   % das ein Lied singen werdende Kind
+   % X \= [w,e,r,d,e,n]
 
 
 % for islands 
@@ -769,3 +833,28 @@ morphology_stem(Affix,Stems,Selected) :-
   % An unspecified alternative stem permits the regular stem (none).
   % This callback is evaluated on a private copy by morphology.pl.
   get_type(Selected,a_ Value),(var(Value) -> Value=none ; true).
+
+
+% Experimental raising slot for a participle's blocked subject.
+% DA remains linked to the original argument and its semantic role. Only the
+% realization/raising flags are shared with SUBJ before an argument is raised.
+% Thus coordinated passive participles can share their HEAD.SUBJ slot without
+% identifying the role-bearing DA arguments. Perfect haben raises the common
+% slot, which then identifies its SYNSEM with each conjunct's DA SYNSEM.
+% Empty DA stays empty, preserving unaccusative participles and perfect sein.
+fun participle_raising_slot(+,-).
+participle_raising_slot(DA,Subj) if
+  when(DA=(e_list;ne_list),participle_raising_slot_known(DA,Subj)).
+participle_raising_slot_known([],[]) if true.
+participle_raising_slot_known(
+  [(arg:Original,raised:Raised,realized:Realized)],
+  [(arg:Slot,raised:Raised,realized:Realized)]) if
+  when(Raised=(plus;minus),participle_raising_slot_link(Raised,Original,Slot)).
+participle_raising_slot_link(plus,Synsem,Synsem) if true.
+participle_raising_slot_link(minus,Original,Slot) if
+  (inactive_participle_subject(Original),inactive_participle_subject(Slot)).
+
+% A blocked subject and its unused proxy are saturated placeholders. They
+% are nominal and cannot supply further syntactic arguments. Close their valence when the
+% raising decision is known, preserving the role-bearing semantic index.
+inactive_participle_subject(loc:cat:(head:noun,da:[],spr:[],comps:[])) if true.
