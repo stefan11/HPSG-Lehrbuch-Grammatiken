@@ -793,7 +793,7 @@ obj_control_verb *>
 % sowohl für kohärente als auch für inkohärente Konstruktion
 np_v_subj_zu_inf_control_verb *>
   (%zu_inf_subj_control_verb,
-   synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append(Comps,[@np_str])]).
+   synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append_known_prefix(Comps,[@np_str])]).
 
 np_v_subj_control_verb(Relation) :=
   (np_v_subj_zu_inf_control_verb,
@@ -801,20 +801,20 @@ np_v_subj_control_verb(Relation) :=
 
 np_np_v_subj_zu_inf_control_verb *>
   (%zu_inf_control_verb,
-   synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append(Comps,[@np(ObjInd),@np_str])],
+   synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append_known_prefix(Comps,[@np(ObjInd),@np_str])],
    rels:hd:arg2:ObjInd).
 
 
 % ihm versprechen
 np_np_v_subj_control_verb(Case,Relation) :=
   (np_np_v_subj_zu_inf_control_verb,
-   synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append(Comps,[@np(Case,_ObjInd),_])],
+   synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append_known_prefix(Comps,[@np(Case,_ObjInd),_])],
    rels:hd:Relation).
 
 % zwingen
 np_np_v_obj_control_verb(Relation) :=
   (np_np_v_obj_zu_inf_control_verb,
-   synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append(Comps,[@np_str,_])],
+   synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append_known_prefix(Comps,[@np_str,_])],
    rels:hd:Relation).
 
 % scheinen
@@ -828,9 +828,13 @@ phase_verb(Relation) :=
   rels:hd:Relation).
 
 % lassen, sehen, hören
+% append_known_prefix statt append (auch oben bei den Kontrollverben, wie in
+% Kapitel 16/17): Es wartet, bis das erste Argument bekannt ist. append
+% wacht auch bei bekanntem Ergebnis auf und zählt dann beim Generieren alle
+% Zerlegungen der Liste auf ("dass er ihn den Aufsatz lesen sah").
 aci_verb *>
  (synsem:loc:cat:arg_st:[(loc:cat:(head:subj:Subj,
-                                   comps:Comps))|append(append(Comps,Subj),[@np_str(Ind)])],
+                                   comps:Comps))|append_known_prefix(append_known_prefix(Comps,Subj),[@np_str(Ind)])],
   rels:hd:arg1:Ind).
 
 aci_verb(Relation) :=

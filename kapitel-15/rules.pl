@@ -105,7 +105,12 @@ inf_zu rule
 
  (complex_word,
   phon:[(a_ zu)|Phon],
-  synsem:Synsem,
+  synsem:(loc:Local,       % ohne WCLASS: "zu lesen" ist schwerer als "lesen"
+          nonloc:Nonlocal,
+          trace:Trace,
+          lex:Lex,
+          phrase:Phrase,
+          max_:Max),
   rels:Rels,
   hcons:HCons,
   inf_marking:minus)
@@ -117,7 +122,12 @@ cat> (word,
             synsem:loc:cat:head:comp_prep),
 cat> (word,
       phon:Phon,
-      synsem:Synsem,
+      synsem:(loc:Local,
+              nonloc:Nonlocal,
+              trace:Trace,
+              lex:Lex,
+              phrase:Phrase,
+              max_:Max),
       rels:Rels,
       hcons:HCons,
       inf_marking:plus).

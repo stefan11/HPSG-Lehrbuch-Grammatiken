@@ -102,7 +102,39 @@ generator_empty_anchor([synsem,loc],[synsem,loc],
                        (synsem:(loc:cat:head:(verb,dsl:none),
                                 nonloc:slash:[],trace:minus))).
 
+% Gewöhnliche gesättigte Modifikatoren liefern den LOC-Wert der Spur
+% (wie Kapitel 17, dort mit list_of_spirits statt []).
+generator_empty_anchor([synsem,loc],[synsem,loc],
+  synsem:(loc:cat:(head:modifier_head,
+                   spr:[],comps:[]),
+          nonloc:(slash:[],rel:[]),trace:minus)).
+
+% Modifikator- und Verbspuren brauchen einen passenden sichtbaren Füller,
+% bevor der Generator sie projiziert (Kapitel 17). Sonst werden unbestimmte
+% leere Adjunkte beliebig kombiniert. Ohne die Angaben für Modifikatoren
+% bricht "dass er ihn den Aufsatz lesen sah" nach 800 s ab, mit ihnen 39 s.
+% Bei vielen Adverbialen kostet das etwas ("Oft gibt er nicht dem Affen den
+% Stock.": 137 -> 165 s, gleiche Ausgaben).
+generator_empty_anchor_required(
+  synsem:(trace:extraction,loc:cat:head:modifier_head)).
+generator_empty_anchor_required(
+  synsem:(trace:extraction,loc:cat:head:verb)).
+
 generator_valence_path([synsem,loc,cat,comps]).
+% Verbale Valenz muss verankert sein, bevor der Generator eine leere
+% Kategorie projiziert (Kapitel 17).
+generator_valence_anchor_required(synsem:loc:cat:head:verb).
+
+% Eine fertige zu-Infinitiv-Phrase, die nicht die ganze Eingabe abdeckt, muss
+% später von einem Kopf mit zu-Infinitiv in ARG-ST selegiert werden
+% (Kapitel 17; hier ohne ARG, die ARG-ST-Elemente sind SYNSEM-Objekte).
+% Zusammen mit den beiden Angaben davor (Verbspur, verbale Valenz) z. B.
+% "dass den Aufsatz zu lesen der Mann beginnt" 16 -> 7 s, "dass der Mann den
+% Aufsatz zu lesen morgen beginnt" 37 -> 22 s, gleiche Ausgaben.
+generator_phrase_selector_required(zu_infinitive,
+    [type([synsem,loc,cat,head],verb),type([synsem,loc,cat,head,vform],inf)],
+    [synsem,loc,cat,arg_st],
+    [type([loc,cat,head],verb),type([loc,cat,head,vform],inf)]).
 
 outscoped_feat(larg).
 sc_arg_feat(harg).
@@ -124,3 +156,19 @@ parser_head_movement_filter(
   [synsem,loc],                         % Wert des lexikalischen Lizenzgebers
   [synsem,loc,cat,head,dsl], % zu lizenzierender Wert
   local, before, bypass(synsem:loc:cat:head:coord)).
+
+% Personalpronomen haben keine eigene Relation. Ohne zusätzliche Abdeckung
+% kann der Generator dasselbe Pronomen beliebig oft verwenden
+% ([ihn,ihn,lesen], [er,er,lesen] bei "dass er ihn den Aufsatz lesen sah").
+% Wie Kapitel 16/17: Jedes Personalpronomen deckt eine Generatorrelation mit
+% seinem Index ab; RELS und MRS bleiben unverändert.
+generator_rels_path([generator_rels]).
+generator_extra_rels(FS,Extra) :-
+   get_type(FS,Type),
+   (Type \== 0,
+    sub_type(pers_pronoun,Type)
+    -> add_to(generator_pers_pronoun_rel,EP),ind_path(Path),gen_pathval(Path,FS,bot,Index,bot),
+       gen_pathval([generator_index],EP,bot,Argument,bot),Argument=Index,Extra=[EP]
+    ; Extra=[]).
+
+

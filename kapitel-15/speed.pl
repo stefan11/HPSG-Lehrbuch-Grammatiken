@@ -276,3 +276,19 @@ head_cluster_phrase *> (synsem:loc:cat:comps:(list_of_argument_synsems,
 % ,phon:ne_list  % funktioniert nicht. TRALE-Bug??
 , non_head_dtrs:[synsem:loc:cat:head:dsl:none] 
 )         *> non_head_dtrs:[synsem:loc:cat:head:vform:non_fin].
+% Optional kohärente Verben und Anhebungsverben: Die VP steht vorn auf COMPS,
+% danach die von ihr angezogenen Argumente, deren Liste offen ist, bis die VP
+% bekannt ist. Wird ein solches Verb über eine Kopf-Komplement-Struktur mit
+% irgendetwas kombiniert, solange die VP noch auf COMPS steht, kann die VP
+% nicht mehr in einen Verbalkomplex (head_cluster_phrase verlangt head_dtr:word).
+% Sie wird dann inkohärent realisiert und zieht nichts an: ihre COMPS-Liste
+% ist leer, ihre SUBJ-Liste hat höchstens ein Element. Ohne diese
+% Beschränkung rät append/3 im Valenzprinzip beliebig lange Präfixe,
+% besonders beim Generieren (z. B. "dass der Mann den Aufsatz zu lesen morgen
+% beginnt": TSDB 850 s, 14224 Kanten; mit der Beschränkung 44 s, gleiche
+% Ausgaben). Nicht bei Koordination (Kopf coord).
+(head_complement_phrase,
+ head_dtr:synsem:loc:cat:(head:verb,
+                          comps:hd:loc:cat:head:verb)) *>
+  head_dtr:synsem:loc:cat:comps:hd:loc:cat:(comps:[],
+                                            head:subj:(e_list;[_])).

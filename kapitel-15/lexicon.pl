@@ -493,6 +493,17 @@ lieb  ---> @trans_verb(lieben_rel),
            @vflex_em(minus),
            @vflex_bet1(plus).
 
+mal   ---> @trans_verb(malen_rel),
+           @vflex_fk(v_weak),
+            
+           @vflex_ep(minus),
+           @vflex_sm(minus),
+           @vflex_pl_n(minus),
+           @vflex_spe(minus),
+           @vflex_tm(minus),
+           @vflex_em(minus),
+           @vflex_bet1(plus).
+
 nehm  ---> @trans_verb(nehmen_rel),
            @pres2_stem(a_ nimm),
 

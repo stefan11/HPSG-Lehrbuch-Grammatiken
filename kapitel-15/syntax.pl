@@ -287,9 +287,11 @@ word *> synsem:phrase:minus.
 head_complement_phrase *> (head_dtr:HD,
                             non_head_dtrs:[NHD],
                             ( head_dtr:synsem:loc:cat:head:initial:plus,
-                              dtrs:[HD,NHD]
+                              dtrs:[HD,NHD],
+                              domain:lp_dom_right(HD,NHD)
                             ; head_dtr:synsem:loc:cat:head:initial:minus,
-                              dtrs:[NHD,HD]
+                              dtrs:[NHD,HD],
+                              domain:lp_dom_left(NHD,HD)
                             )).
 
 
@@ -299,10 +301,12 @@ head_complement_phrase *> (head_dtr:HD,
 head_cluster_phrase *> (head_dtr:HD,
                             non_head_dtrs:[NHD],
                             ( non_head_dtrs:hd:synsem:loc:cat:head:flip:plus, % zur Oberfeldumstellung siehe Müller99a:14.2
-                              dtrs:[HD,NHD]
+                              dtrs:[HD,NHD],
+                              domain:lp_dom_right(HD,NHD)
                             ;
                               non_head_dtrs:hd:synsem:loc:cat:head:flip:minus,  
-                              dtrs:[NHD,HD])
+                              dtrs:[NHD,HD],
+                              domain:lp_dom_left(NHD,HD))
                             ).
 
 
@@ -311,21 +315,25 @@ head_cluster_phrase *> (head_dtr:HD,
 head_adjunct_phrase *> (head_dtr:HD,
                            non_head_dtrs:[NHD],
                            ( non_head_dtrs:[synsem:loc:cat:head:pre_modifier:minus],
-                               dtrs:[HD,NHD]
+                               dtrs:[HD,NHD],
+                               domain:lp_dom_right(HD,NHD)
                            ; non_head_dtrs:[synsem:loc:cat:head:pre_modifier:plus],
-                               dtrs:[NHD,HD]
+                               dtrs:[NHD,HD],
+                               domain:lp_dom_left(NHD,HD)
                            )).
 
 % Der Spezifikator steht vor dem Kopf.
 head_specifier_phrase *>
              (dtrs:[NonHeadDtr,HeadDtr],
               head_dtr:HeadDtr,
-              non_head_dtrs:[NonHeadDtr]).
+              non_head_dtrs:[NonHeadDtr],
+              domain:lp_dom_left(NonHeadDtr,HeadDtr)).
 
 % Der Filler steht vor dem Kopf.
 head_filler_phrase *> (dtrs:[NonHeadDtr,HeadDtr],
                        head_dtr:HeadDtr,
-                       non_head_dtrs:[NonHeadDtr]).
+                       non_head_dtrs:[NonHeadDtr],
+                       domain:lp_dom_left(NonHeadDtr,HeadDtr)).
 
 % Relativsätze (unheaded) und V2-Sätze mit Kopf.
 filler_phrase *>
