@@ -394,7 +394,7 @@ lp_rule('pronoun < nicht',
         (loc:cat:head:noun,
          wclass:short),
         loc:cont:key:nicht_rel,
-        [domain(adjunct_argument),apply(generation),penalty(101)]).
+        [apply(generation),penalty(101)]).
 
 % Claude, 03.12.: Satznegation steht hinter definiten und gegebenen Argumenten.
 % Eine definite NP nach "nicht" ergibt Konstituentennegation (Kontrastakzent,
@@ -409,7 +409,7 @@ lp_rule('definite NP < nicht',
          definiteness:definite,
          wclass:nonshort),
         loc:cont:key:nicht_rel,
-        [domain(adjunct_argument),apply(generation),penalty(101)]).
+        [apply(generation),penalty(101)]).
 
 % Claude, 03.12.: Die Agens-von-PP verhält sich wie ein Subjekt.
 %   ?* den Stock gegeben bekommt der Affe nicht von ihm oft
@@ -417,7 +417,7 @@ lp_rule('definite NP < nicht',
 lp_rule('von-PP < nicht',
         loc:cat:head:(prep,pform:von_pform),
         loc:cont:key:nicht_rel,
-        [domain(adjunct_argument),apply(generation),penalty(35)]).
+        [apply(generation),penalty(35)]).
 
 % Claude, 03.12.: Schwache Pronomen stehen vor Frequenzadverbien (Wackernagel).
 %   ?* den Stock gibt dem Affen nicht oft er
@@ -425,7 +425,7 @@ lp_rule('pronoun < oft',
         (loc:cat:head:noun,
          wclass:short),
         loc:cont:key:frequency_rel,
-        [domain(adjunct_argument),apply(generation),penalty(44)]).
+        [apply(generation),penalty(44)]).
 
 % Noch nicht umgesetzt: definit < indefinit. Die bewerteten Paare im
 % Bewertungsgym stützen das bisher nicht (meist "jemand" als Subjekt, dann
@@ -445,10 +445,15 @@ lp_rule('PP < VP[inf]',
 
 
 
-(head_complement_phrase,
- head_dtr:synsem:loc:cat:head:adj_or_participle_or_verb) *>
- (head_dtr:synsem:loc:cat:comps:Arguments,
-  non_head_dtrs:[synsem:New]) goal spirit_lp_domain_check(Arguments,New).
+% Die LP-Regeln werden über die Linearisierungsdomäne DOMAIN geprüft
+% (../Gemeinsames/lp-domain.pl, lp-domain-local.pl): Argumente und Adjunkte
+% stehen in einer Domäne, alle Regeln gelten für alle Paare. COMPS des Kopfes
+% ist der Kontext für die Regeln mit roles(...). Die frühere Prüfung über die
+% COMPS-Liste (unten, spirit_lp_*) wird nicht mehr aufgerufen:
+%(head_complement_phrase,
+% head_dtr:synsem:loc:cat:head:adj_or_participle_or_verb) *>
+% (head_dtr:synsem:loc:cat:comps:Arguments,
+%  non_head_dtrs:[synsem:New]) goal spirit_lp_domain_check(Arguments,New).
 
 % The following code may be ignored. It walks trough the COMPS list and checks whether the elements
 % are just attracted although they are realized already with another head. This may happen in frontings like:
@@ -553,12 +558,12 @@ spirit_lp_member(S,[H|T]) if
  (S =@ H -> true ; spirit_lp_member(S,T)).
 
 
-% LP rules for local verbal modifiers. The domain selects a set of rules;
-% the descriptions in each rule decide which constituents match.
+% LP rules for local verbal modifiers. They are checked in the same domain
+% as all other rules; the descriptions decide which constituents match.
 lp_rule('NP[nom] < adjunct PP',
         loc:cat:head:noun,
         loc:cat:head:mod_prep,%cont:key:in_rel,
-        [domain(adjunct_argument),apply(generation),penalty(17)]).
+        [apply(generation),penalty(17)]).
 
 % temporal – kausal – modal – lokal
 % Example of an adjunct-only preference, left disabled for calibration:
@@ -567,51 +572,4 @@ lp_rule('NP[nom] < adjunct PP',
 %               cont:key:temporal_rel),
 %          loc:(cat:head:mod:loc:cat:head:adj_or_participle_or_verb,
 %               cont:key:locative_rel),
-%          [domain(adjunct_adjunct),apply(generation),penalty(20)]).
-
-% German verb-final heads take their complements on the left, and speed.pl
-% requires PRE_MODIFIER plus for adjuncts of verbs. The new non-head
-% daughter therefore precedes the entire head projection in both cases.
-% In V2, the verb-final projection headed by the verb trace contains the
-% relevant pairs. The initial verb takes that projection as its complement.
-% Follow HEAD_DTR only through local complement and adjunct phrases.
-head_complement_phrase *>
- (head_dtr:H, non_head_dtrs:[D]) goal adjunct_lp_argument(H,D).
-
-head_adjunct_phrase *>
- (head_dtr:H, non_head_dtrs:[D]) goal adjunct_lp_modifier(H,D).
-
-adjunct_lp_argument(H,D) if
- when((H=synsem:loc:cat:head:(verb,initial:minus),D=phon:ne_list),
-      adjunct_lp_start(H,D,(a_ argument))).
-
-adjunct_lp_modifier(H,D) if
- when((H=synsem:loc:cat:head:(verb,initial:minus),D=phon:ne_list),
-      adjunct_lp_start(H,D,(a_ adjunct))).
-
-adjunct_lp_start(H,synsem:New,Kind) if adjunct_lp_walk(H,New,Kind).
-
-adjunct_lp_walk(H,New,Kind) if
- (when(H=head_complement_phrase,adjunct_lp_step(H,New,Kind,(a_ argument))),
-  when(H=head_adjunct_phrase,adjunct_lp_step(H,New,Kind,(a_ adjunct)))).
-
-adjunct_lp_step((head_dtr:H,non_head_dtrs:[D]),New,Kind,OtherKind) if
- (adjunct_lp_compare(Kind,OtherKind,D,New),
-  adjunct_lp_walk(H,New,Kind)).
-
-% Complement pairs already belong to the existing COMPS-based domain.
-adjunct_lp_compare((a_ argument),(a_ argument),_,_) if true.
-adjunct_lp_compare((a_ argument),(a_ adjunct),D,New) if
- adjunct_lp_overt(D,New,(a_ adjunct_argument)).
-adjunct_lp_compare((a_ adjunct),(a_ argument),D,New) if
- adjunct_lp_overt(D,New,(a_ adjunct_argument)).
-adjunct_lp_compare((a_ adjunct),(a_ adjunct),D,New) if
- adjunct_lp_overt(D,New,(a_ adjunct_adjunct)).
-
-adjunct_lp_overt(D,New,Domain) if
- when(D=phon:ne_list,adjunct_lp_pair(D,New,Domain)).
-
-adjunct_lp_pair(synsem:Old,New,(a_ adjunct_argument)) if
- lp_rules(New,Old,fail,domain(adjunct_argument,[])).
-adjunct_lp_pair(synsem:Old,New,(a_ adjunct_adjunct)) if
- lp_rules(New,Old,fail,domain(adjunct_adjunct,[])).
+%          [apply(generation),penalty(20)]).

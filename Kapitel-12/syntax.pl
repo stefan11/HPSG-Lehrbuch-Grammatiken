@@ -208,9 +208,11 @@ word *> synsem:phrase:minus.
 head_complement_phrase *> (head_dtr:HD,
                             non_head_dtrs:[NHD],
                             ( head_dtr:synsem:loc:cat:head:initial:plus,
-                              dtrs:[HD,NHD]
+                              dtrs:[HD,NHD],
+                              domain:lp_dom_right(HD,NHD)
                             ; head_dtr:synsem:loc:cat:head:initial:minus,
-                              dtrs:[NHD,HD]
+                              dtrs:[NHD,HD],
+                              domain:lp_dom_left(NHD,HD)
                             )).
 
 % Wenn der Pre-Modifier-Wert plus ist, steht die Adjunkt-Tochter vor der
@@ -218,21 +220,25 @@ head_complement_phrase *> (head_dtr:HD,
 head_adjunct_phrase *> (head_dtr:HD,
                            non_head_dtrs:[NHD],
                            ( non_head_dtrs:[synsem:loc:cat:head:pre_modifier:minus],
-                               dtrs:[HD,NHD]
+                               dtrs:[HD,NHD],
+                               domain:lp_dom_right(HD,NHD)
                            ; non_head_dtrs:[synsem:loc:cat:head:pre_modifier:plus],
-                               dtrs:[NHD,HD]
+                               dtrs:[NHD,HD],
+                               domain:lp_dom_left(NHD,HD)
                            )).
 
 % Der Spezifikator steht vor dem Kopf.
 head_specifier_phrase *>
              (dtrs:[NonHeadDtr,HeadDtr],
               head_dtr:HeadDtr,
-              non_head_dtrs:[NonHeadDtr]).
+              non_head_dtrs:[NonHeadDtr],
+              domain:lp_dom_left(NonHeadDtr,HeadDtr)).
 
 % Der Filler steht vor dem Kopf.
 head_filler_phrase *> (dtrs:[NonHeadDtr,HeadDtr],
                        head_dtr:HeadDtr,
-                       non_head_dtrs:[NonHeadDtr]).
+                       non_head_dtrs:[NonHeadDtr],
+                       domain:lp_dom_left(NonHeadDtr,HeadDtr)).
 
 % Relativsätze (unheaded) und V2-Sätze mit Kopf.
 filler_phrase *>
@@ -247,7 +253,7 @@ filler_phrase *>
                   nonloc:slash:[Slash])]).
 
 head_filler_phrase *>
-   (v2:plus,
+   (synsem:v2:plus,
     head_dtr:synsem:loc:cat:head:initial:plus).
 
 %%
@@ -257,7 +263,10 @@ head_non_filler_phrase *>
                                                          % If list_with ... is stated first, rule computation does not terminate.
                                                          % This seems to be a bug. (St. Mü. 01.04.2025)
        head_dtr:synsem:nonloc:slash:Slash1,
-       non_head_dtrs:[synsem:nonloc:slash:Slash2]).
+       non_head_dtrs:[synsem:nonloc:slash:Slash2],
+       synsem:v2:minus).
+
+lexical_sign *> synsem:v2:minus.
 
 %% Der Kopf kann nicht extrahiert werden.
 %% Ein Problem stellt hierbei das Verb in PVP-Konstellationen
@@ -366,8 +375,8 @@ interrog :=
 % assertion
 decl :=
  (@initial_fin_verb,
-  synsem:loc:cont:ind:mode:assertion,
-  v2:plus).
+  synsem:(loc:cont:ind:mode:assertion,
+          v2:plus)).
 
 % imparative = v1 oder v2 mit Ausrufezeichen
 imp :=

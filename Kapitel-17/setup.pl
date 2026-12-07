@@ -2,6 +2,12 @@
 
 :- ['../Gemeinsames/setup'].
 
+:- ale_flag(quickcheck,_,on).   % statischer Regel-Quickcheck, siehe quickcheck.pl
+quickcheck_paths([[synsem,loc,cat,head],[synsem,loc,cat,head,dsl],[synsem,trace],
+                  [synsem,loc,cat,comps],[synsem,loc,cat,head,initial],[synsem,max_],
+                  [synsem,nonloc,slash],[synsem,loc,cat,comps,hd,realized],
+                  [synsem,loc,cat,head,vform],[synsem,loc,cat,head,flip]]).
+
 :- multifile generator_candidate_inventory/3, generator_candidate_filter/3.
 :- multifile generator_lexical_parent_required/2.
 :- discontiguous generator_candidate_filter/3,generator_lexical_parent_required/2.
@@ -183,6 +189,8 @@ arg0   <<< lindex.
 lindex <<< rindex.
 rindex <<< lhandle.
 lhandle <<< rhandle.
+
+<<< domain.
 
 %:- fs. print AVM after parsing
 %:- nofs. % do not print feature structures after parsing
@@ -1263,6 +1271,7 @@ generator_mother_ignore(non_head_dtrs).
 generator_mother_ignore(dtrs).
 generator_mother_ignore(attracted_comps_).
 generator_mother_ignore(arg_st).
+generator_mother_ignore(domain).   % LP-Beobachtung wie die Töchter (linearization-constraints.pl)
 generator_mother_realized([realized],plus,arg,[arg,trace],minus).
 generator_mother_lp(loose).
 generator_mother_full([synsem,nonloc]).
@@ -1289,3 +1298,4 @@ generator_variant_packing(on).
 generator_variant_ignore(rels).
 generator_variant_ignore(hcons).
 generator_variant_ignore(weight).
+generator_variant_ignore(domain).  % nur Adjunkt-LP-Strafen, im Rohlauf ohne Wirkung

@@ -110,24 +110,26 @@ inf_zu rule
           trace:Trace,
           lex:Lex,
           phrase:Phrase,
-          max_:Max),
+          max_:Max,
+          v2:V2),
   rels:Rels,
   hcons:HCons,
-  inf_marking:minus)
+  inf_marking:minus,
+  dtr:Dtr)
   ===>
-  % Als erste Tochter nehmen wir irgendein `zu', das in der Grammatik vorhanden ist.
-  % Es muß eindeutig sein!
-cat> (word,
-            phon:[(a_ zu)],
-            synsem:loc:cat:head:comp_prep),
-cat> (word,
+  % Festes Terminal ohne Lexikoneintrag und ohne eigene Chart-Kante
+  % (wie in Kapitel 16).
+  token> zu,
+sem_head> (word,
+      Dtr,
       phon:Phon,
       synsem:(loc:Local,
               nonloc:Nonlocal,
               trace:Trace,
               lex:Lex,
               phrase:Phrase,
-              max_:Max),
+              max_:Max,
+              v2:V2),
       rels:Rels,
       hcons:HCons,
       inf_marking:plus).

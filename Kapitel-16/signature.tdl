@@ -18,7 +18,8 @@ sign := intro_phon & mrs_lists & [
  synsem synsem,
  weight bot, ; Zeichenzahl in PHON ohne Leerzeichen (weights.pl)
  generator_rels list,
- ec_protected list ].
+ ec_protected list,
+ domain list ]. ; Linearisierungsdomäne (lp-domain-local.pl)
 
 list := bot.
 e_list := list.

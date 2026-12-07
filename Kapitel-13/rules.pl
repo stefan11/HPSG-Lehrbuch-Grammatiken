@@ -78,10 +78,12 @@ v1 rule (verb_initial_rule,
 cat>     Dtr.
 
 
+/*
 cp_to_np rule (cp_to_np,
          dtrs:[Dtr])
   ===>
 cat>     Dtr.
+*/
 
 
 rc rule (rc,

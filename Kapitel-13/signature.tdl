@@ -12,9 +12,9 @@ sign := bot & [
  phon list,
  weight bot, ; Zeichenzahl in PHON ohne Leerzeichen (weights.pl)
  synsem synsem,
- v2     bool,
  rels  list,
  hcons list,
+ domain list, ; Linearisierungsdomäne (lp-domain-local.pl)
  generator_rels list ]. ; nur für die Abdeckung beim Generieren (setup.pl)
 
 list := bot.
@@ -32,6 +32,7 @@ synsem := none_or_synsem & [
  trace minus_or_extraction_or_vm,
  lex    bool,
  phrase bool,
+ v2     bool,
  max_   bool,
  wclass wclass]. ; Gewichtsklasse, aus weight berechnet (weights.pl)
 

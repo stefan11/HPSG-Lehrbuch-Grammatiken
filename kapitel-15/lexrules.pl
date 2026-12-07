@@ -128,8 +128,8 @@ fin_verb_infl_lr *>
                      ind:Event)),
           nonloc:Nonloc,
           trace:Trace,
-          lex:Lex),
-  v2:V2,
+          lex:Lex,
+          v2:V2),
   rels:[(%temo,
          lbl:TenseLTop,
          arg0:Event,
@@ -142,8 +142,8 @@ fin_verb_infl_lr *>
                              ind:Event)),
                   nonloc:Nonloc,
                   trace:Trace,
-                  lex:Lex),
-          v2:V2,
+                  lex:Lex,
+                  v2:V2),
           rels:Rels,
           hcons:HCons)).
 

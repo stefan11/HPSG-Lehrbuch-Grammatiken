@@ -104,6 +104,10 @@ head_adjunct_phrase *>
  head_dtr:loc:cat:head:verb) *> non_head_dtrs:[loc:cat:head:pre_modifier:plus].
 
 
+% Phrasen sind natürlich nie Spuren.
+phrase *> trace:minus.
+
+
 % Entweder in rules.pl spr_h nur für nomina und Determinatoren spezifizieren, oder hier sagen, dass
 % Verbspuren keinen Specifier haben. Das kommt sonst erst, wenn das Verb in Initialstellung mit dem
 % Rest kombiniert wird. Das bedeutet, dass beliebig viele Elemente mit der Verbspur als Spezifikator

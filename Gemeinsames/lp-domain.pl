@@ -77,26 +77,29 @@ lp_dom_add((N,phon:ne_list),(H,domain:HD),Side,D) if
 lp_dom_join((a_ left),New,HD,[New|HD]) if true.
 lp_dom_join((a_ right),New,HD,D) if append(HD,[New],D).
 
-% Nomina und Präpositionen (INITIAL plus) prüfen nicht.
+% Nomina und Präpositionen (INITIAL plus) prüfen nicht. COMPS des Kopfes ist
+% der Kontext für LP-Regeln mit roles(...) (Kapitel 16/17).
 lp_domain_check_initial(loc:cat:head:initial:plus,_,_,_) if true.
-lp_domain_check_initial(loc:cat:head:initial:minus,Side,New,HD) if
-  lp_domain_pairs(Side,New,HD).
+lp_domain_check_initial(loc:cat:(head:initial:minus,
+                                 comps:Comps),Side,New,HD) if
+  lp_domain_pairs(Side,New,HD,Comps).
 
 % Das neue Objekt mit jedem alten Objekt vergleichen. Das when wartet, bis die
 % Domäne der Kopftochter (bzw. ihr Rest) als leer oder nichtleer bekannt ist.
-lp_domain_pairs(Side,New,HD) if
+lp_domain_pairs(Side,New,HD,Comps) if
   when(HD=(e_list;ne_list),
-       lp_domain_pairs_list(Side,New,HD)).
-lp_domain_pairs_list(_,_,[]) if true.
-lp_domain_pairs_list((a_ left),New,[Old|Rest]) if
-  (lp_pair(New,Old),
-   lp_domain_pairs((a_ left),New,Rest)).
-lp_domain_pairs_list((a_ right),New,[Old|Rest]) if
-  (lp_pair(Old,New),
-   lp_domain_pairs((a_ right),New,Rest)).
+       lp_domain_pairs_list(Side,New,HD,Comps)).
+lp_domain_pairs_list(_,_,[],_) if true.
+lp_domain_pairs_list((a_ left),New,[Old|Rest],Comps) if
+  (lp_pair(New,Old,Comps),
+   lp_domain_pairs((a_ left),New,Rest,Comps)).
+lp_domain_pairs_list((a_ right),New,[Old|Rest],Comps) if
+  (lp_pair(Old,New,Comps),
+   lp_domain_pairs((a_ right),New,Rest,Comps)).
 
-% lp_pair(Links,Rechts): Links steht vor Rechts. Alle Paare werden mit
+% lp_pair(Links,Rechts,Comps): Links steht vor Rechts. Alle Paare werden mit
 % derselben Regelmenge verglichen; Regeln, die nur Argumente oder nur
-% Adverbiale betreffen, sagen das selbst über HEAD:MOD.
-lp_pair(L,R) if
-  lp_rules(L,R).
+% Adverbiale betreffen, sagen das selbst über HEAD:MOD. Comps (COMPS des
+% Kopfes) brauchen nur Regeln mit roles(...).
+lp_pair(L,R,Comps) if
+  lp_rules(L,R,fail,Comps).

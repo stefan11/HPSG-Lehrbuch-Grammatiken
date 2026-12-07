@@ -342,6 +342,10 @@ relational_noun(Case,Genus,Numerus,Relation) :=
                         gen:Genus)),
   rels:[Relation]).
 
+relational_noun(Case,Genus,Numerus,Relation,Sort) :=
+ (@relational_noun(Case,Genus,Numerus,Relation),
+  synsem:loc:cont:ind:sort:Sort).
+
 pronoun(Case,Person,Numerus,Genus) :=
   (synsem:loc:(cat:head:case:morph_case:Case,
                cont:ind:(per:Person,
@@ -375,6 +379,18 @@ pers_pronoun(Case,Person,Numerus,Genus) :=
 % ich, du haben kein spezifiziertes Genus
 pers_pronoun(Case,Person,Numerus) :=
   (@pers_pronoun(Case,Person,Numerus,genus)).
+
+(pers_pronoun,
+ synsem:loc:cont:ind:(per:first,
+                      num:sg))  *> synsem:loc:cont:ind:sort:human.
+
+% wir oder ihr können Katzen einschließen.
+(pers_pronoun,
+ synsem:loc:cont:ind:(per:first,
+                      num:pl))  *> synsem:loc:cont:ind:sort:agentive.
+
+(pers_pronoun,
+ synsem:loc:cont:ind:per:second) *> synsem:loc:cont:ind:sort:agentive.
 
 
 % der, die, das
@@ -419,6 +435,10 @@ proper_noun(Genus,Name) :=
   synsem:loc:cont:ind:gen:Genus,
   rels:tl:hd:name:(a_ Name)).
 
+proper_noun(Genus,Name,Sort) :=
+ (@proper_noun(Genus,Name),
+  synsem:loc:cont:ind:sort:Sort).
+
 verb_word *>
  (%word,
   %arg0_ltop_lbl_le
@@ -448,6 +468,10 @@ np_verb(Per,Num,Relation) :=
   @verb(Per,Num),
   rels:hd:Relation).
 
+np_verb(Per,Num,Relation,Sort) :=
+ (@np_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort)).
+
 cp_verb(Per,Num,Relation) :=
  (cp_verb,
   @verb(Per,Num),
@@ -467,6 +491,11 @@ np_pp_verb(Per,Num,PForm,Case,Relation) :=
   synsem:loc:cat:arg_st:tl:hd: @pp(PForm,Case),
   rels:hd:Relation).
 
+np_pp_verb(Per,Num,PForm,Case,Relation,Sort1,Sort2) :=
+ (@np_pp_verb(Per,Num,PForm,Case,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
 
 %subjlos_np_verb *>
   %arg2_verb & non_scopal_le,
@@ -476,6 +505,10 @@ subjlos_np_verb(Case,Relation) :=
  (subjlos_np_verb,
   synsem:loc:cat:arg_st:[ @np(Case,_Ind) ],
   rels:hd:Relation).
+
+subjlos_np_verb(Case,Relation,Sort) :=
+ (@subjlos_np_verb(Case,Relation),
+  rels:hd:(arg1:sort:Sort)).
 
 % schlafen, sterben, dass ... freut mich
 arg1_verb *>
@@ -512,11 +545,15 @@ cp_np_verb *>
   synsem:loc:cat:arg_st:[ @cp, _ ]).
 
 
-
 np_np_verb(Per,Num,Relation) :=
  (np_np_verb,
   @verb(Per,Num),
   rels:hd:Relation).
+
+np_np_verb(Per,Num,Relation,Sort1,Sort2) :=
+ (@np_np_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
 
 cp_np_verb(Relation) :=
  (cp_np_verb,
@@ -531,6 +568,11 @@ np_np_dat_verb(Per,Num,Relation) :=
   @verb(Per,Num),
   rels:hd:Relation).
 
+np_np_dat_verb(Per,Num,Relation,Sort1,Sort2) :=
+ (@np_np_dat_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
 % geben
 np_np_np_verb *>
  (%arg123_verb
@@ -541,6 +583,11 @@ np_np_np_verb(Per,Num,Relation) :=
   @verb(Per,Num),
   rels:hd:Relation).
 
+np_np_np_verb(Per,Num,Relation,Sort1,Sort2,Sort3) :=
+ (@np_np_np_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2,
+          arg3:sort:Sort3)).
 
 
 % NP- oder dass-Satz-Argument: IND bei Nomina, LTOP bei Sätzen.
@@ -595,6 +642,10 @@ glauben_denken_verb(Per,Num,Relation) :=
  (glauben_denken_verb,
   @verb(Per,Num),
   rels:hd:Relation).
+
+glauben_denken_verb(Per,Num,Relation,Sort) :=
+ (@glauben_denken_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort)).
 
 preposition_word *>
 (%word,
@@ -780,63 +831,3 @@ complementizer_word *>
 complementizer(CForm) :=
  (complementizer_word,
   synsem:loc:cat:head:cform:CForm).
-
-
-% Sorten an nominalen Indizes (wie Kapitel 16)
-relational_noun(Case,Genus,Numerus,Relation,Sort) :=
- (@relational_noun(Case,Genus,Numerus,Relation),
-  synsem:loc:cont:ind:sort:Sort).
-
-proper_noun(Genus,Name,Sort) :=
- (@proper_noun(Genus,Name),
-  synsem:loc:cont:ind:sort:Sort).
-
-(pers_pronoun,
- synsem:loc:cont:ind:(per:first,
-                      num:sg))  *> synsem:loc:cont:ind:sort:human.
-
-% wir oder ihr können Katzen einschließen.
-(pers_pronoun,
- synsem:loc:cont:ind:(per:first,
-                      num:pl))  *> synsem:loc:cont:ind:sort:agentive.
-
-(pers_pronoun,
- synsem:loc:cont:ind:per:second) *> synsem:loc:cont:ind:sort:agentive.
-
-
-% Sorten (Selektionsrestriktionen) wie in Kapitel 16, z. B. für die
-% LP-Regel belebt < unbelebt. Die Sorten stehen am Index (event_or_index:sort),
-% die Typen stammen aus ../Gemeinsames/verbmobil-ontology.tdl.
-
-glauben_denken_verb(Per,Num,Relation,Sort) :=
- (@glauben_denken_verb(Per,Num,Relation),
-  rels:hd:(arg1:sort:Sort)).
-
-np_np_dat_verb(Per,Num,Relation,Sort1,Sort2) :=
- (@np_np_dat_verb(Per,Num,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_np_np_verb(Per,Num,Relation,Sort1,Sort2,Sort3) :=
- (@np_np_np_verb(Per,Num,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2,
-          arg3:sort:Sort3)).
-
-np_np_verb(Per,Num,Relation,Sort1,Sort2) :=
- (@np_np_verb(Per,Num,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_pp_verb(Per,Num,PForm,Case,Relation,Sort1,Sort2) :=
- (@np_pp_verb(Per,Num,PForm,Case,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_verb(Per,Num,Relation,Sort) :=
- (@np_verb(Per,Num,Relation),
-  rels:hd:(arg1:sort:Sort)).
-
-subjlos_np_verb(Case,Relation,Sort) :=
- (@subjlos_np_verb(Case,Relation),
-  rels:hd:(arg1:sort:Sort)).

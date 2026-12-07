@@ -433,7 +433,9 @@ glaubt  ---> @glauben_denken_verb(second,        pl,glauben_rel,agentive).
 % Dass Kim morgen kommt, freut mich.
 % aber nicht:
 % Ich freue mich.
-freut   ---> @np_np_verb(third, sg, freuen_rel).
+%freut   ---> @np_np_verb(third, sg, freuen_rel).
+freut   ---> (@cp_np_verb(freuen_rel),
+             synsem:loc:cat:head:vform:fin).
 
 
 an  ---> @comp_prep(an_pform,acc).

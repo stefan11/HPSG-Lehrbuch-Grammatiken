@@ -30,7 +30,7 @@
 % die in der Grammatik nicht gebraucht werden.
 
 head_filler_phrase *>
-   (v2:plus,
+   (%synsem:v2:plus, steht schon in syntax.pl
     non_head_dtrs:[phon:ne_list]).  % keine Spuren (TRACE-) bzw. leere Elemente (Determinator).
                                     % Evtl. bei Vorfeldellipse ändern.
 
@@ -277,3 +277,13 @@ head_cluster_phrase *> (synsem:loc:cat:comps:(list_of_argument_synsems,
 % ,phon:ne_list  % funktioniert nicht. TRALE-Bug??
 , non_head_dtrs:[synsem:loc:cat:head:dsl:none] 
 )         *> non_head_dtrs:[synsem:loc:cat:head:vform:non_fin].
+
+
+% Wenn Verben mit Verbform bse oder ppp eine Phrase bilden, dann kann diese nur im Vorfeld stehen,
+% denn diese Verben müssen ansonsten einen Verbalkomplex bilden. Wenn die Phrase aber im Vorfeld
+% steht, kann aus ihr nichts extrahiert werden.
+%
+% Übernommen aus Kapitel 16, Messungen siehe dort.
+
+(head_complement_phrase,
+ synsem:loc:cat:head:vform:bse_or_ppp) *> synsem:nonloc:slash:e_list.

@@ -6,10 +6,10 @@
 
 % -*-  coding:utf-8; mode:trale-prolog   -*-
 
-ts(1,"Der Affe schläft.",@decl,1,[1],_Generated,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
+ts(1,"Schläft der Affe?",@interrog,1,[1],_Generated,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
 ts(2,"der Affe das Kind kennt",@root,1,[],_Generated,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
 ts(3,"der Affe an das Kind denkt",@root,1,[],_Generated,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
-ts(4,"Ihm graut.",@decl,1,[1],_Generated,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen').
+ts(4,"Graut ihm?",@interrog,1,[1],_Generated,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen').
 ts(5,"Der Affe graut",@root,0,[],_Generated,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen').
 ts(6,"Affe schläft",@root,0,[],_Generated,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen').
 ts(7,"der Affe kennt",@root,0,[],_Generated,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').

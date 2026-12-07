@@ -58,10 +58,23 @@ argument_sign :=
 %% Type negation - delay until type T and then die.
 not(Type) macro not_type(a_ Type).
 fun not_type(+,-).
-( not_type((a_ Type),FS) if
-      when(FS=Type,
-           prolog(fail)) ) :-
-        type(Type).
+% Ein einziger Arbeiter statt einer Klausel pro Signaturtyp (wie in Kapitel 17,
+% Messungen siehe dort in speed.pl). @not(noun) wartet, solange das Argument
+% noch ein Nomen werden kann, scheitert, sobald es eines ist, und entfällt,
+% sobald der bekannte Typ Nomen ausschließt.
+%
+% Bisherige Fassung:
+% ( not_type((a_ Type),FS) if
+%       when(FS=Type,prolog(fail)) ) :- type(Type).
+not_type((a_ Type),FS) if
+  prolog(delayed_type_negation(Type,FS)).
+
+delayed_type_negation(Type,FS) :-
+  type(Type),
+  ( Type == bot ->
+      fail
+  ; when_type(Type,FS,fail)
+  ).
 
 
 
@@ -89,6 +102,10 @@ head_adjunct_phrase *>
 
 (head_adjunct_phrase,
  head_dtr:loc:cat:head:verb) *> non_head_dtrs:[loc:cat:head:pre_modifier:plus].
+
+
+% Phrasen sind natürlich nie Spuren.
+phrase *> trace:minus.
 
 
 % Entweder in rules.pl spr_h nur für nomina und Determinatoren spezifizieren, oder hier sagen, dass

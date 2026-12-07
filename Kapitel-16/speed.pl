@@ -278,29 +278,6 @@ head_cluster_phrase *> synsem:loc:cat:comps:list_of_arguments. % Extraktionsspur
  synsem:loc:cat:head:dsl:local,
  non_head_dtrs:[synsem:loc:cat:head:flip:plus]) *> non_head_dtrs:hd:phon:hd: (a_ haben).
 
-% Wenn die Nicht-Kopftochter eine Extraktionsspur ist und von der Kategorie Verb, dann muss sie
-% FLIP- sein und also vor dem regierenden Verb stehen.
-% Das schließt zweite Lesart bei folgendem Satz aus:
-%
-% Das Buch lesen müssen glaube ich dass er wird.
-%
-% 233 -> 177 Kanten
-%
-% Leider geht das nur, wenn FLIP zwei Möglichkeiten hat, also Oberfeldumstellung optional ist. Denn
-% ansonsten wird der folgende Satz ausgeschlossen, denn da ist Oberfeldumstellung obligatorisch.
-%
-% dass er wird haben schlafen wollen
-% [Schlafen wollen]_i wird_j er [_j haben _i] 
-/*
-(head_cluster_phrase,
- non_head_dtrs:[synsem:(nonloc:slash:hd:loc:cat:head:verb;
-                        trace:extraction)]) *> non_head_dtrs:hd:synsem:loc:cat:head:flip:minus.
-*/
-(head_cluster_phrase,
- dtrs:tl:hd:synsem:(nonloc:slash:hd:loc:cat:head:verb;
-                    trace:extraction)) *> dtrs:hd:phon:hd: (a_ haben).
-
-
 
 % Terminierung: Der Regelberechnung.
 % Die Nicht-Kopftochter in Kopf-Cluster-Strukturen kann nur einen

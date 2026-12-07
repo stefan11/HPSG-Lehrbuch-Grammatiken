@@ -2,6 +2,10 @@
 
 :- ['../Gemeinsames/setup'].
 
+:- ale_flag(quickcheck,_,on).   % statischer Regel-Quickcheck, siehe quickcheck.pl
+quickcheck_paths([[loc,cat,head,dsl],[loc,cat,head],[trace],[loc,cat,comps],[nonloc,rel],
+                  [loc,cat,head,initial],[loc,cat,spr]]).
+
 % TDL signature input; TRALE supplies missing least upper bounds.
 :- ale_flag(subintro,_,file).
 
@@ -41,6 +45,8 @@ arg0   <<< lindex.
 lindex <<< rindex.
 rindex <<< lhandle.
 lhandle <<< rhandle.
+
+<<< domain.
 
 %:- nofs. % do not print feature structures after parsing
 
@@ -120,3 +126,69 @@ generator_extra_rels(FS,Extra) :-
     -> add_to(generator_pers_pronoun_rel,EP),ind_path(Path),gen_pathval(Path,FS,bot,Index,bot),
        gen_pathval([generator_index],EP,bot,Argument,bot),Argument=Index,Extra=[EP]
     ; Extra=[]).
+
+
+% Aus Kapitel 16 übernommen (Generatorkonfiguration).
+% Ein Ergebnis mit denselben Wörtern wie ein früheres Ergebnis bei höchstens
+% gleichen Strafpunkten wird nicht noch einmal ausgegeben (generator4.pl,
+% gen_result_surface_redundant/2).
+% Nicht übernommen: Mutter-Packen (generator_mother_*) und damit auch das
+% Variantenpacken. Es bringt in den Kapiteln 8-15 keine Zeit und verliert in
+% Kapitel 12 "Ich fetze." (Item 143): Zwei Kopf-Komplement-Kanten über "fetze"
+% (V1-Phrase mit VP//V) haben dieselbe Mutter, die gespeicherte führt aber zu
+% keinem Ergebnis (geprüft 07.12.2026).
+generator_unique_surface_results.
+
+
+% Aus Kapitel 16 übernommen (Generatorkonfiguration, Gruppe 2).
+:- multifile generator_candidate_inventory/3, generator_candidate_filter/3.
+:- multifile generator_lexical_parent_required/2.
+:- discontiguous generator_candidate_filter/3,generator_lexical_parent_required/2.
+
+% SORT-Werte in semantischen Indizes dürfen beim Generieren nicht
+% spezifischer werden als in der Eingabe.
+generator_no_semantic_specialization(anything).
+
+% Tote Konjunkte (TRALE gen_conjunct_dead/1): Eine Kante innerhalb eines
+% Konjunkts, die ein von beiden Konjunktköpfen selegiertes Argument schon
+% realisiert, wird verworfen. Realisierer sind EPs mit dem Index unter ARG0
+% oder, für Pronomen (generator_extra_rels/2), unter GENERATOR_INDEX.
+generator_conjunct_index_path([generator_index]).
+
+% Keine Verbbewegung (V1-Regel) in intersektiven nominalen Modifikatorkontexten
+% (Relativsätze sind verbfinal): Ein Kandidat, dessen LTOP mit dem LBL von
+% mindestens zwei Eingabe-EPs mit nominalem ARG0 identisch ist, wird verworfen,
+% ebenso die entsprechende Verbspur.
+generator_label_context_exclusion(
+    verb_initial_rule,
+    [loc,cont,ltop],
+    ep([arg0],index,[lbl])).
+generator_anchor_context_exclusion(
+    [loc,cat,head,dsl],
+    [loc,cont,ltop],
+    ep([arg0],index,[lbl])).
+
+% Verbletzte finite Matrixprojektion kann keine V1/V2-Wurzel werden.
+generator_candidate_filter(matrix_verb_final_phrase,early,
+    [root_type([loc,cat,head,vform],fin),
+     root_type([loc,cat,head,initial],plus),
+     type([loc,cat,head,initial],minus),
+     type([phrase],plus),
+     type([loc,cat,head,vform],fin),
+     type([loc,cat,head,dsl],none),
+     same_as_input_root([loc,cont,ind]),
+     type([loc,cat,head],verb)]).
+
+% dass-CP als Wurzel: Die Matrix (Eingabeindex) wird nicht verbbewegt.
+generator_candidate_filter(cp_matrix_movement,early,
+    [root_type([loc,cat,head],comp),
+     root_type([loc,cat,head,cform],dass),
+     type([],verb_initial_rule),
+     same_as_input_root([loc,cont,ind])]).
+generator_candidate_filter(cp_matrix_verb_trace,early,
+    [root_type([loc,cat,head],comp),
+     root_type([loc,cat,head,cform],dass),
+     type([loc,cat,head,dsl],local),
+     type([loc,cat,head,vform],fin),
+     type([loc,cat,head],verb),
+     same_as_input_root([loc,cont,ind])]).

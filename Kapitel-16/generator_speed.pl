@@ -79,9 +79,9 @@ coord_phrase *>
 % Der Generator baut Kanten für "ihn ihm lesen zu sehen".  Das liegt daran, dass lesen und sehen
 % zwar NPen mit strukturllem Kasus verlangen, aber noch nicht festgelegt ist, ob die NPen angehoben sind. Deshalb wird kein Kasus zugewiesen. Und es entsteht eine NP mit strukturellem Dativ.
 
-% Weiß nicht, ob das in die richtige Grammatik gehört. Es ergibt sich ja aud dem Kasusprinzip.
-% Hier sorgt es für delayed constraints. Da es auch für Beschreibungen in MOD gilt
-% case_type:str *> morph_case:nom_or_gen_or_acc.
+% Weiß nicht, ob das in die richtige Grammatik gehört. Es ergibt sich ja aud dem Kasusprinzip.  Hier
+% sorgt es für delayed constraints, wenn es als Implikation geschrieben wird. Da es auch für
+% Beschreibungen in MOD gilt case_type:str *> morph_case:nom_or_gen_or_acc.
 
 np_str_speed :=
   arg:loc:cat:head:case:morph_case:nom_or_gen_or_acc.

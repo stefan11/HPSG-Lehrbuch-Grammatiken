@@ -61,7 +61,7 @@ signature(tdl(['signature.tdl','../Gemeinsames/verbmobil-ontology.tdl'])).
 
 % load some constraints that are not linguistically necessary,
 % but good for performance/termination
-:- [speed].
+:- [speed,generator_speed].
 
 
 % load relational constraints for rules
@@ -69,6 +69,11 @@ signature(tdl(['signature.tdl','../Gemeinsames/verbmobil-ontology.tdl'])).
 
 % Gewicht (Zeichenzahl) und Gewichtsklasse WCLASS
 :- [weights].
+
+% Linearisierungsdomäne und LP-Regeln
+:- ['linearization-constraints'].
+:- ['soft-constraints'].
+:- ['lp-domain-local'].
 
 % load a test sequence
 :- [test_items].

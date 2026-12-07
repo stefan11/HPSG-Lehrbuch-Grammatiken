@@ -18,6 +18,7 @@ sign := none_or_sign & [
  loc  local,
  trace minus_or_vm,
  phrase bool,
+ domain list, ; Linearisierungsdomäne (lp-domain-local.pl)
  wclass wclass ; Gewichtsklasse, aus weight berechnet (weights.pl)
  ].
 

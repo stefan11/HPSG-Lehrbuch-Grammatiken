@@ -31,7 +31,8 @@ conj_word *>
                            spec:(loc:(cat:Cat,
                                       cont:(ltop:LHandle,
                                             ind:LInd)),
-                                 nonloc:Nonloc)),
+                                 nonloc:Nonloc,
+                                 v2:V2)),
                      spr:[],
                      arg_st:[(loc:(cat:(Cat,
                                         head:dsl:none), % auskommentieren bei zyklischer Verbspur.
@@ -39,6 +40,7 @@ conj_word *>
                                        % =\=LHandle\), % ohne das loopt Ein Affe nimmt einen Stock und ein Affe lacht.
                                          ind:RInd)),
                               nonloc:Nonloc,
+                              v2:V2,
                               trace:minus)]),
                 cont:Cont),
      rels:coord_sem(LInd,RInd,LHandle,RHandle,Cont,HCons),
@@ -155,10 +157,12 @@ coord_phrase *>
 coord_phrase *>
   (synsem:(loc:(cat:Cat,
                 cont:Cont),
-           nonloc:Nonloc),
+           nonloc:Nonloc,
+           v2:V2),
    dtrs:[synsem:(Spec,
                   loc:cat:Cat,
-                  nonloc:Nonloc),
+                  nonloc:Nonloc,
+                  v2:V2),
          synsem:loc:(cat:(head:(coord,
                                 spec:Spec),
                           comps:[]),

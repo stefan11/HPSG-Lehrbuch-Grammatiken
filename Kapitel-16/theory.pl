@@ -119,3 +119,4 @@ examples(['  dass Aicke lachen muss',
 
 :- ['soft-constraints'].
 :- ['lexical-soft-constraints'].
+:- ['lp-domain-local'].

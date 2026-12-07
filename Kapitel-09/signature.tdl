@@ -24,6 +24,7 @@ sign := none_or_sign & [
  lex    bool,
  phrase bool,
  max_   bool,
+ domain list, ; Linearisierungsdomäne (lp-domain-local.pl)
  wclass wclass, ; Gewichtsklasse, aus weight berechnet (weights.pl)
  generator_rels list ]. ; nur für die Abdeckung beim Generieren (setup.pl)
 

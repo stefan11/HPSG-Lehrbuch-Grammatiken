@@ -44,7 +44,7 @@ ts(31,"Eine Tochter eines Mitarbeiters kennt einen Affen.",@decl,1,[1],_Generate
 
 % Unterspezifikation des Linkings für Satzargument und NP-Argument.
 % Zusätzliche nominale Analyse durch die vorhandene cp_to_np-Regel.
-ts(32,"Dass der Affe lacht, fetzt.",@decl,2,[1,1],_Generated,'Kapitel 5: Semantik, Skopus').
+ts(32,"Dass der Affe lacht, fetzt.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
 ts(33,"Der Affe fetzt.",@decl,1,[1],_Generated,'Kapitel 5: Semantik, Skopus').
 
 ts(34,"das Eis der Speisekammer in",@root,0,[],_Generated,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').

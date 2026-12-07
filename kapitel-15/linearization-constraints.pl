@@ -2,7 +2,7 @@
 % LP-Regeln für Kapitel 15. Die Domäne kommt aus DOMAIN (syntax.pl, lp-domain-local.pl).
 % Übernommen sind die Regeln aus Kapitel 17, die nur Merkmale benutzen, die es
 % in Kapitel 15 gibt (WCLASS aus weights.pl), mit den Werten aus Kapitel 17.
-% Regeln mit DEFINITENESS, CONT:KEY, Belebtheit oder roles(...) fehlen.
+% Regeln mit DEFINITENESS, CONT:KEY oder roles(...) fehlen.
 % Die Budgets stehen in soft-constraints.pl.
 
 :- dynamic lp_rule/2.
@@ -34,6 +34,15 @@ lp_rule('PP < dass-CP',
                       cform:dass),
         [apply(generation),penalty(hard)]).
 
+% Belebtes vor Unbelebtem (Sorten am Index, siehe signature.tdl).
+% Die Belohnung kann eine andere LP-Strafe für dasselbe Paar ausgleichen.
+lp_rule('belebt < unbelebt',
+        loc:(cat:head:(noun;prep),
+             cont:ind:sort:agentive),
+        loc:(cat:head:(noun;prep),
+             cont:ind:sort:non_agentive),
+        [apply(both),penalty(15),reward(22)]).
+
 % Wörter mit zwei oder drei Buchstaben stehen vor verbalen Phrasen.
 lp_rule('short < VP',
         (loc:cat:head:noun,
@@ -53,7 +62,18 @@ lp_rule('pronoun < PP',
 lp_rule('NP < PP',
         loc:cat:head:noun,
         loc:cat:head:comp_prep, % nur Argument-PPs
-        [apply(generation),penalty(26)]).
+        [apply(generation),penalty(33)]).
+
+% Bei zwei Akkusativen steht der belebte vor dem unbelebten.
+% er sieht den Aufsatz ihn lesen müssen
+lp_rule('NP[acc,animate] < NP[acc,inanimate]',
+        loc:(cat:head:(noun,
+                       case:morph_case:acc),
+             cont:ind:sort:agentive),
+        loc:(cat:head:(noun,
+                       case:morph_case:acc),
+             cont:ind:sort:non_agentive),
+        [apply(both),penalty(hard)]).
 
 % ?* Den Aufsatz verspricht ihm zu lesen jemand.
 lp_rule('NP < VP/XP (freezing)',
@@ -68,13 +88,13 @@ lp_rule('PP < VP[inf]',
         loc:cat:head:comp_prep, % nur Argument-PPs
         loc:cat:head:(verb,
                       vform:inf),
-        [apply(generation),penalty(111)]).
+        [apply(generation),penalty(25)]).
 
 % Adverbiale PP (MOD synsem: mod_prep)
 lp_rule('NP[nom] < adjunct PP',
         loc:cat:head:noun,
         loc:cat:head:mod_prep,
-        [apply(generation),penalty(20)]).
+        [apply(generation),penalty(17)]).
 
 % * Den Aufsatz beginnt zu lesen er.
 lp_rule('pronoun < VP[inf]',

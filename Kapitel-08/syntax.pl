@@ -189,9 +189,11 @@ headed_phrase *> phrase:plus.
 head_complement_phrase *> (head_dtr:HD,
                             non_head_dtrs:[NHD],
                             ( head_dtr:loc:cat:head:initial:plus,
-                              dtrs:[HD,NHD]
+                              dtrs:[HD,NHD],
+                              domain:lp_dom_right(HD,NHD)
                             ; head_dtr:loc:cat:head:initial:minus,
-                              dtrs:[NHD,HD]
+                              dtrs:[NHD,HD],
+                              domain:lp_dom_left(NHD,HD)
                             )).
 
 % Wenn der Pre-Modifier-Wert plus ist, steht die Adjunkt-Tochter vor der
@@ -199,16 +201,19 @@ head_complement_phrase *> (head_dtr:HD,
 head_adjunct_phrase *> (head_dtr:HD,
                            non_head_dtrs:[NHD],
                            ( non_head_dtrs:[loc:cat:head:pre_modifier:minus],
-                               dtrs:[HD,NHD]
+                               dtrs:[HD,NHD],
+                               domain:lp_dom_right(HD,NHD)
                            ; non_head_dtrs:[loc:cat:head:pre_modifier:plus],
-                               dtrs:[NHD,HD]
+                               dtrs:[NHD,HD],
+                               domain:lp_dom_left(NHD,HD)
                            )).
 
 % Der Spezifikator steht vor dem Kopf.
 head_specifier_phrase *>
              (dtrs:[NonHeadDtr,HeadDtr],
               head_dtr:HeadDtr,
-              non_head_dtrs:[NonHeadDtr]).
+              non_head_dtrs:[NonHeadDtr],
+              domain:lp_dom_left(NonHeadDtr,HeadDtr)).
 
 
 

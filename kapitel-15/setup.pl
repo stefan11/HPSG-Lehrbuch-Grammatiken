@@ -2,6 +2,10 @@
 
 :- ['../Gemeinsames/setup'].
 
+:- ale_flag(quickcheck,_,on).   % statischer Regel-Quickcheck, siehe quickcheck.pl
+quickcheck_paths([[synsem,loc,cat,head],[synsem,loc,cat,head,dsl],[synsem,loc,cat,comps],
+                  [synsem,trace],[synsem,loc,cat,head,initial],[synsem,nonloc,rel]]).
+
 % TDL signature input; TRALE supplies missing least upper bounds.
 :- ale_flag(subintro,_,file).
 
@@ -48,6 +52,8 @@ arg0   <<< lindex.
 lindex <<< rindex.
 rindex <<< lhandle.
 lhandle <<< rhandle.
+
+<<< domain.
 
 %:- fs. print AVM after parsing
 %:- nofs. % do not print feature structures after parsing
@@ -172,3 +178,169 @@ generator_extra_rels(FS,Extra) :-
     ; Extra=[]).
 
 
+% Aus Kapitel 16 übernommen (Generatorkonfiguration).
+% Ein Ergebnis mit denselben Wörtern wie ein früheres Ergebnis bei höchstens
+% gleichen Strafpunkten wird nicht noch einmal ausgegeben (generator4.pl,
+% gen_result_surface_redundant/2).
+% Nicht übernommen: Mutter-Packen (generator_mother_*) und damit auch das
+% Variantenpacken. Es bringt in den Kapiteln 8-15 keine Zeit und verliert in
+% Kapitel 12 "Ich fetze." (Item 143): Zwei Kopf-Komplement-Kanten über "fetze"
+% (V1-Phrase mit VP//V) haben dieselbe Mutter, die gespeicherte führt aber zu
+% keinem Ergebnis (geprüft 07.12.2026).
+generator_unique_surface_results.
+
+
+% Aus Kapitel 16 übernommen (Generatorkonfiguration, Gruppe 2).
+:- multifile generator_candidate_inventory/3, generator_candidate_filter/3.
+:- multifile generator_lexical_parent_required/2.
+:- discontiguous generator_candidate_filter/3,generator_lexical_parent_required/2.
+
+% SORT-Werte in semantischen Indizes dürfen beim Generieren nicht
+% spezifischer werden als in der Eingabe.
+generator_no_semantic_specialization(anything).
+
+% Modalrelationen dürfen nicht spezifischer werden als die Eingabe.
+generator_no_semantic_specialization(modal_rel).
+
+% Tote Konjunkte (TRALE gen_conjunct_dead/1): Eine Kante innerhalb eines
+% Konjunkts, die ein von beiden Konjunktköpfen selegiertes Argument schon
+% realisiert, wird verworfen. Realisierer sind EPs mit dem Index unter ARG0
+% oder, für Pronomen (generator_extra_rels/2), unter GENERATOR_INDEX.
+generator_conjunct_index_path([generator_index]).
+
+% Frühe Kongruenz für overte Artikel: Der Index unter SPEC ordnet das
+% Bezugsnomen zu; verglichen wird der HEAD des Artikels mit der SPR-Anforderung
+% des Nomens. Ein Kandidat entfällt nur, wenn alle indexgleichen Nomina
+% unverträglich sind.
+:- ale_flag(generator_lexical_agreement,_,on).
+generator_lexical_agreement(
+    overt_determiner,
+    [synsem,loc,cat,head,spec,loc,cont,ind],
+    [synsem,loc,cat,head],
+    synsem:loc:cat:(head:noun,spr:ne_list),
+    [synsem,loc,cont,ind],
+    [synsem,loc,cat,spr,hd,loc,cat,head]).
+
+% Keine Verbbewegung in intersektiven nominalen Modifikatorkontexten
+% (Relativsätze sind verbfinal): Ein Kandidat, dessen LTOP mit dem LBL von
+% mindestens zwei Eingabe-EPs mit nominalem ARG0 identisch ist, wird verworfen,
+% ebenso die entsprechende Verbspur.
+generator_label_context_exclusion(
+    verb_movement_rule,
+    [synsem,loc,cont,ltop],
+    ep([arg0],index,[lbl])).
+generator_anchor_context_exclusion(
+    [synsem,loc,cat,head,dsl],
+    [synsem,loc,cont,ltop],
+    ep([arg0],index,[lbl])).
+
+% Verbletzte finite Matrixprojektion kann keine V1/V2-Wurzel werden.
+generator_candidate_filter(matrix_verb_final_phrase,early,
+    [root_type([synsem,loc,cat,head,vform],fin),
+     root_type([synsem,loc,cat,head,initial],plus),
+     type([synsem,loc,cat,head,initial],minus),
+     type([synsem,phrase],plus),
+     type([synsem,loc,cat,head,vform],fin),
+     type([synsem,loc,cat,head,dsl],none),
+     same_as_input_root([synsem,loc,cont,ind]),
+     type([synsem,loc,cat,head],verb)]).
+
+% dass-CP als Wurzel: Die Matrix (Eingabeindex) wird nicht verbbewegt.
+generator_candidate_filter(cp_matrix_movement,early,
+    [root_type([synsem,loc,cat,head],comp),
+     root_type([synsem,loc,cat,head,cform],dass),
+     type([],verb_movement_rule),
+     same_as_input_root([synsem,loc,cont,ind])]).
+generator_candidate_filter(cp_matrix_verb_trace,early,
+    [root_type([synsem,loc,cat,head],comp),
+     root_type([synsem,loc,cat,head,cform],dass),
+     type([synsem,loc,cat,head,dsl],local),
+     type([synsem,loc,cat,head,vform],fin),
+     type([synsem,loc,cat,head],verb),
+     same_as_input_root([synsem,loc,cont,ind])]).
+
+% Infinite Verben (bse/zu-Infinitiv) brauchen bei finiter Wurzel oder
+% dass-CP einen lexikalischen Selektor.
+cp_root_parent_contract :-
+ gen_cf_rules(early,Rules),memberchk(cp_matrix_movement-_,Rules).
+noninfinitival_root_contract :-
+ (gen_candidate_root_type([synsem,loc,cat,head,vform],fin)
+  ;cp_root_parent_contract),!.
+generator_lexical_parent_required(
+ selector([type([synsem,loc,cat,head],verb),type([synsem,loc,cat,head,vform],bse)]),
+ head([synsem,loc,cat,head],verb)) :- noninfinitival_root_contract.
+generator_lexical_parent_required(
+ selector([type([synsem,loc,cat,head],verb),type([synsem,loc,cat,head,vform],inf)]),
+ head([synsem,loc,cat,head],verb)) :- noninfinitival_root_contract.
+generator_lexical_parent_required(
+ selector([type([synsem,loc,cat,head],verb),type([synsem,loc,cat,head,vform],bse_or_inf)]),
+ head([synsem,loc,cat,head],verb)) :- noninfinitival_root_contract.
+
+% Distributive Tempus-/Modussemantik bei verbaler Koordination.
+generator_distributive_relation(temo,conjunction_rel).
+generator_distributive_operator(temo,[lbl],[arg0],[arg3]).
+generator_distributive_conjunction(conjunction_rel,[lbl],[arg0],[[lhandle],[rhandle]],[[lindex],[rindex]]).
+
+% Semantisch leeres Präpositions-zu braucht eine passende PFORM-Selektion.
+:- ale_flag(generator_lexical_selection,_,on).
+generator_lexical_selection(
+    (comp_preposition,synsem:loc:cat:head:pform:zu_pform),
+    bot,[synsem,loc,cat,arg_st],
+    [[synsem,loc,cat,head,pform]-[loc,cat,head,pform]]).
+
+% Kongruenz finiter Verben: Eine Form für 1./2. Person bzw. Plural braucht
+% einen passenden nominalen Lieferanten (oder nominale Koordination).
+generator_candidate_inventory(nominal_person_number,
+    [type([synsem,loc,cat,head],noun)],
+    [[synsem,loc,cont,ind,per],[synsem,loc,cont,ind,num]]).
+generator_candidate_filter(first_singular_support,initial,
+    [type([synsem,loc,cat,head,vform],fin),
+     type([affix,per],first),type([affix,num],sg),
+     unsupported(nominal_person_number,[[affix,per],[affix,num]])]).
+generator_candidate_filter(second_singular_indicative_support,initial,
+    [type([synsem,loc,cat,head,vform],fin),
+     type([affix,num],sg),
+     type([affix,per],second),
+     type([affix,temo],ind_conj),
+     unsupported(nominal_person_number,[[affix,per],[affix,num]])]).
+generator_candidate_filter(plural_indicative_support_without_nominal_coordination,initial,
+    [type([synsem,loc,cat,head,vform],fin),
+     type([affix,num],pl),
+     type([affix,temo],ind_conj),
+     no_input_type(conjunction_n_rel),
+     unsupported(nominal_person_number,[[affix,per],[affix,num]])]).
+
+% Aktive finite Formen von sehen/glauben: ARG1 ist das Subjekt; Person und
+% Numerus müssen zur Eingabe passen.
+generator_candidate_filter(active_seeing_person_agreement,initial,
+    [type([synsem,loc,cat,head,vform],fin),
+     type([dtr],aci_verb),
+     type([dtr,rels,hd],sehen_rel),
+     unsupported_covered_value(sehen_rel,[arg1,per],[affix,per])]).
+generator_candidate_filter(active_seeing_number_agreement,initial,
+    [type([synsem,loc,cat,head,vform],fin),
+     type([dtr],aci_verb),
+     type([dtr,rels,hd],sehen_rel),
+     unsupported_covered_value(sehen_rel,[arg1,num],[affix,num])]).
+generator_candidate_filter(active_believing_person_agreement,initial,
+    [type([synsem,loc,cat,head,vform],fin),
+     type([dtr],glauben_denken_verb),
+     type([dtr,rels,hd],glauben_rel),
+     unsupported_covered_value(glauben_rel,[arg1,per],[affix,per])]).
+generator_candidate_filter(active_believing_number_agreement,initial,
+    [type([synsem,loc,cat,head,vform],fin),
+     type([dtr],glauben_denken_verb),
+     type([dtr,rels,hd],glauben_rel),
+     unsupported_covered_value(glauben_rel,[arg1,num],[affix,num])]).
+
+% Infinite Wörter brauchen bei finiter Wurzel einen lexikalischen Elternteil.
+generator_lexical_parent_required(bse_verb_infl_lr,
+    head([synsem,loc,cat,head],verb)) :-
+    gen_candidate_root_type([synsem,loc,cat,head,vform],fin).
+generator_lexical_parent_required(inf_verb_infl_lr,
+    head([synsem,loc,cat,head],verb)) :-
+    gen_candidate_root_type([synsem,loc,cat,head,vform],fin).
+generator_lexical_parent_required(bse_verb_infl_lr,
+ head([synsem,loc,cat,head],verb)) :- cp_root_parent_contract.
+generator_lexical_parent_required(inf_verb_infl_lr,
+ head([synsem,loc,cat,head],verb)) :- cp_root_parent_contract.

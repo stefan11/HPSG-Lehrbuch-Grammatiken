@@ -45,7 +45,6 @@ empty_slash_sign *>
   synsem:nonloc:slash:[]).
 
 
-
 rel_pronoun *>
  (%overt_word,
   synsem:(loc:cont:ind:Ind,
@@ -351,6 +350,10 @@ relational_noun(Case,Genus,Numerus,Relation) :=
                         gen:Genus)),
   rels:[Relation]).
 
+relational_noun(Case,Genus,Numerus,Relation,Sort) :=
+ (@relational_noun(Case,Genus,Numerus,Relation),
+  synsem:loc:cont:ind:sort:Sort).
+
 pronoun(Case,Person,Numerus,Genus) :=
   (synsem:loc:(cat:head:case:morph_case:Case,
                cont:ind:(per:Person,
@@ -384,6 +387,18 @@ pers_pronoun(Case,Person,Numerus,Genus) :=
 % ich, du haben kein spezifiziertes Genus
 pers_pronoun(Case,Person,Numerus) :=
   (@pers_pronoun(Case,Person,Numerus,genus)).
+
+(pers_pronoun,
+ synsem:loc:cont:ind:(per:first,
+                      num:sg))  *> synsem:loc:cont:ind:sort:human.
+
+% wir oder ihr können Katzen einschließen.
+(pers_pronoun,
+ synsem:loc:cont:ind:(per:first,
+                      num:pl))  *> synsem:loc:cont:ind:sort:agentive.
+
+(pers_pronoun,
+ synsem:loc:cont:ind:per:second) *> synsem:loc:cont:ind:sort:agentive.
 
 
 % der, die, das
@@ -427,6 +442,10 @@ proper_noun(Genus,Name) :=
  (proper_noun,
   synsem:loc:cont:ind:gen:Genus,
   rels:tl:hd:name:(a_ Name)).
+
+proper_noun(Genus,Name,Sort) :=
+ (@proper_noun(Genus,Name),
+  synsem:loc:cont:ind:sort:Sort).
 
 verb_word *>
  (%word,
@@ -499,10 +518,20 @@ np_pp_verb(Per,Num,PForm,Case,Relation) :=
   @fin_verb(Per,Num,Relation),
   synsem:loc:cat:arg_st:hd: @pp(PForm,Case)).
 
+np_pp_verb(Per,Num,PForm,Case,Relation,Sort1,Sort2) :=
+ (@np_pp_verb(Per,Num,PForm,Case,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
 np_pp_verb(VForm,PForm,Case,Relation) :=
  (np_pp_verb,
   @verb(VForm,Relation),
   synsem:loc:cat:arg_st:hd: @pp(PForm,Case)).
+
+np_pp_verb(VForm,PForm,Case,Relation,Sort1,Sort2) :=
+ (@np_pp_verb(VForm,PForm,Case,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
 
 
 %subjlos_np_verb *>
@@ -514,6 +543,10 @@ subjlos_np_verb(VForm,Case,Relation) :=
   synsem:loc:cat:(head:vform:VForm,
                   arg_st:[ @np(Case,_Ind) ]),
   rels:hd:Relation).
+
+subjlos_np_verb(VForm,Case,Relation,Sort) :=
+ (@subjlos_np_verb(VForm,Case,Relation),
+  rels:hd:(arg1:sort:Sort)).
 
 % schlafen, sterben, dass ... freut mich
 arg1_verb *>
@@ -554,9 +587,19 @@ np_np_verb(Per,Num,Relation) :=
  (np_np_verb,
   @fin_verb(Per,Num,Relation)).
 
+np_np_verb(Per,Num,Relation,Sort1,Sort2) :=
+ (@np_np_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
 np_np_verb(VForm,Relation) :=
  (np_np_verb,
   @verb(VForm,Relation)).
+
+np_np_verb(VForm,Relation,Sort1,Sort2) :=
+ (@np_np_verb(VForm,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
 
 cp_np_verb(VForm,Relation) :=
  (cp_np_verb,
@@ -570,9 +613,19 @@ np_np_dat_verb(Per,Num,Relation) :=
  (np_np_dat_verb,
   @fin_verb(Per,Num,Relation)).
 
+np_np_dat_verb(Per,Num,Relation,Sort1,Sort2) :=
+ (@np_np_dat_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
 np_np_dat_verb(VForm,Relation) :=
  (np_np_dat_verb,
   @verb(VForm,Relation)).
+
+np_np_dat_verb(VForm,Relation,Sort1,Sort2) :=
+ (@np_np_dat_verb(VForm,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
 
 % geben
 np_np_np_verb *>
@@ -583,9 +636,21 @@ np_np_np_verb(Per,Num,Relation) :=
  (np_np_np_verb,
   @fin_verb(Per,Num,Relation)).
 
+np_np_np_verb(Per,Num,Relation,Sort1,Sort2,Sort3) :=
+ (@np_np_np_verb(Per,Num,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2,
+          arg3:sort:Sort3)).
+
 np_np_np_verb(VForm,Relation) :=
  (np_np_np_verb,
   @verb(VForm,Relation)).
+
+np_np_np_verb(VForm,Relation,Sort1,Sort2,Sort3) :=
+ (@np_np_np_verb(VForm,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2,
+          arg3:sort:Sort3)).
 
 % NP- oder dass-Satz-Argument: IND bei Nomina, LTOP bei Sätzen.
 np_or_cp_verb *>
@@ -663,7 +728,6 @@ optionally_coherent_word *>
                                                  Comps)]).
 
 
-
 % normale Wörter selegieren nie DSL:local-Elemente.
 % Nur über LR abgeleitete Wörter tun dies.
 % Beschränkung wird gebraucht, um die Einbettung einer
@@ -738,7 +802,6 @@ prefect_aux_verb(Per,Num) :=
 perfect_aux_verb(VForm) :=
  (@verb(VForm),
   @general_prefect_aux_verb).
-
 
 
 preposition_word *>
@@ -920,80 +983,3 @@ complementizer_word *>
 complementizer(CForm) :=
  (complementizer_word,
   synsem:loc:cat:head:cform:CForm).
-
-
-% Sorten an nominalen Indizes (wie Kapitel 16)
-relational_noun(Case,Genus,Numerus,Relation,Sort) :=
- (@relational_noun(Case,Genus,Numerus,Relation),
-  synsem:loc:cont:ind:sort:Sort).
-
-proper_noun(Genus,Name,Sort) :=
- (@proper_noun(Genus,Name),
-  synsem:loc:cont:ind:sort:Sort).
-
-(pers_pronoun,
- synsem:loc:cont:ind:(per:first,
-                      num:sg))  *> synsem:loc:cont:ind:sort:human.
-
-% wir oder ihr können Katzen einschließen.
-(pers_pronoun,
- synsem:loc:cont:ind:(per:first,
-                      num:pl))  *> synsem:loc:cont:ind:sort:agentive.
-
-(pers_pronoun,
- synsem:loc:cont:ind:per:second) *> synsem:loc:cont:ind:sort:agentive.
-
-
-% Sorten (Selektionsrestriktionen) wie in Kapitel 16, z. B. für die
-% LP-Regel belebt < unbelebt. Die Sorten stehen am Index (event_or_index:sort),
-% die Typen stammen aus ../Gemeinsames/verbmobil-ontology.tdl.
-
-
-
-np_np_dat_verb(VForm,Relation,Sort1,Sort2) :=
- (@np_np_dat_verb(VForm,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_np_dat_verb(Per,Num,Relation,Sort1,Sort2) :=
- (@np_np_dat_verb(Per,Num,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_np_np_verb(VForm,Relation,Sort1,Sort2,Sort3) :=
- (@np_np_np_verb(VForm,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2,
-          arg3:sort:Sort3)).
-
-np_np_np_verb(Per,Num,Relation,Sort1,Sort2,Sort3) :=
- (@np_np_np_verb(Per,Num,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2,
-          arg3:sort:Sort3)).
-
-np_np_verb(VForm,Relation,Sort1,Sort2) :=
- (@np_np_verb(VForm,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_np_verb(Per,Num,Relation,Sort1,Sort2) :=
- (@np_np_verb(Per,Num,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_pp_verb(VForm,PForm,Case,Relation,Sort1,Sort2) :=
- (@np_pp_verb(VForm,PForm,Case,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_pp_verb(Per,Num,PForm,Case,Relation,Sort1,Sort2) :=
- (@np_pp_verb(Per,Num,PForm,Case,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-
-
-subjlos_np_verb(VForm,Case,Relation,Sort) :=
- (@subjlos_np_verb(VForm,Case,Relation),
-  rels:hd:(arg1:sort:Sort)).

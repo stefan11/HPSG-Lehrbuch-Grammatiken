@@ -195,6 +195,10 @@ noun(Case,Genus,Numerus,Relation) :=
                   gen:Genus),
              rels:[Relation]))).
 
+noun(Case,Genus,Numerus,Relation,Sort) :=
+ (@noun(Case,Genus,Numerus,Relation),
+  loc:cont:ind:sort:Sort).
+
 
 relational_noun *>
  (%det_noun_word
@@ -213,6 +217,10 @@ relational_noun(Case,Genus,Numerus,Relation) :=
                   gen:Genus),
              rels:[Relation]))).
 
+relational_noun(Case,Genus,Numerus,Relation,Sort) :=
+ (@relational_noun(Case,Genus,Numerus,Relation),
+  loc:cont:ind:sort:Sort).
+
 
 /*
 pers_pronoun *>
@@ -227,6 +235,18 @@ pers_pronoun(Case,Person,Numerus,Genus) :=
        cont:ind:(per:Person,
                  num:Numerus,
                  gen:Genus))).
+
+(pers_pronoun,
+ loc:cont:ind:(per:first,
+               num:sg))  *> loc:cont:ind:sort:human.
+
+% wir oder ihr können Katzen einschließen.
+(pers_pronoun,
+ loc:cont:ind:(per:first,
+               num:pl))  *> loc:cont:ind:sort:agentive.
+
+(pers_pronoun,
+ loc:cont:ind:per:second) *> loc:cont:ind:sort:agentive.
 
 proper_noun *>
  (%noun_word,
@@ -248,6 +268,10 @@ proper_noun(Genus,Name) :=
  (proper_noun,
   loc:cont:(ind:gen:Genus,
             rels:tl:hd:name:(a_ Name))).
+
+proper_noun(Genus,Name,Sort) :=
+ (@proper_noun(Genus,Name),
+  loc:cont:ind:sort:Sort).
 
 verb_word *>
  (%word,
@@ -272,6 +296,10 @@ np_verb(Relation) :=
  (np_verb,
   loc:cont:rels:hd:Relation).
 
+np_verb(Relation,Sort) :=
+ (@np_verb(Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort)).
+
 np_pp_verb *> 
  (%two_place_verb & subj_np_verb & non_scopal_le
   loc:cat:arg_st:tl:[ @pp ]).
@@ -280,6 +308,11 @@ np_pp_verb(PForm,Case,Relation) :=
  (np_pp_verb,
   loc:(cat:arg_st:tl:hd: @pp(PForm,Case),
        cont:rels:hd:Relation)).
+
+np_pp_verb(PForm,Case,Relation,Sort1,Sort2) :=
+ (@np_pp_verb(PForm,Case,Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort1,
+                   arg2:sort:Sort2)).
 
 
 %subjlos_np_verb *>
@@ -290,6 +323,10 @@ subjlos_np_verb(Case,Relation) :=
  (subjlos_np_verb,
   loc:(cat:arg_st:[ @np(Case,_Ind) ],
        cont:rels:hd:Relation)).
+
+subjlos_np_verb(Case,Relation,Sort) :=
+ (@subjlos_np_verb(Case,Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort)).
 
 % schlafen, Satzkomplemente gibt es erst ab Kapitel 13
 arg1_verb *>
@@ -324,6 +361,11 @@ np_np_verb(Relation) :=
  (np_np_verb,
   loc:cont:rels:hd:Relation).
 
+np_np_verb(Relation,Sort1,Sort2) :=
+ (@np_np_verb(Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort1,
+                   arg2:sort:Sort2)).
+
 % geben
 np_np_np_verb *>
  (%arg123_verb
@@ -332,6 +374,12 @@ np_np_np_verb *>
 np_np_np_verb(Relation) :=
  (np_np_np_verb,
   loc:cont:rels:hd:Relation).
+
+np_np_np_verb(Relation,Sort1,Sort2,Sort3) :=
+ (@np_np_np_verb(Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort1,
+                   arg2:sort:Sort2,
+                   arg3:sort:Sort3)).
 
 % NP- oder dass-Satz-Argument: IND bei Nomina, LTOP bei Sätzen.
 np_or_cp_verb *>
@@ -372,6 +420,10 @@ scopal_arg2_verb *>
 glauben_denken_verb(Relation) :=
  (glauben_denken_verb,
   loc:cont:rels:hd:Relation).
+
+glauben_denken_verb(Relation,Sort) :=
+ (@glauben_denken_verb(Relation),
+  loc:cont:rels:hd:(arg1:sort:Sort)).
 
 preposition_word *>
 (%word,
@@ -514,62 +566,3 @@ complementizer_word *>
 complementizer(CForm) :=
  (complementizer_word,
   loc:cat:head:cform:CForm).
-
-
-% Sorten an nominalen Indizes (wie Kapitel 16)
-noun(Case,Genus,Numerus,Relation,Sort) :=
- (@noun(Case,Genus,Numerus,Relation),
-  loc:cont:ind:sort:Sort).
-
-relational_noun(Case,Genus,Numerus,Relation,Sort) :=
- (@relational_noun(Case,Genus,Numerus,Relation),
-  loc:cont:ind:sort:Sort).
-
-proper_noun(Genus,Name,Sort) :=
- (@proper_noun(Genus,Name),
-  loc:cont:ind:sort:Sort).
-
-(pers_pronoun,
- loc:cont:ind:(per:first,
-               num:sg))  *> loc:cont:ind:sort:human.
-
-% wir oder ihr können Katzen einschließen.
-(pers_pronoun,
- loc:cont:ind:(per:first,
-               num:pl))  *> loc:cont:ind:sort:agentive.
-
-(pers_pronoun,
- loc:cont:ind:per:second) *> loc:cont:ind:sort:agentive.
-
-
-% Sorten (Selektionsrestriktionen) wie in Kapitel 16, z. B. für die
-% LP-Regel belebt < unbelebt. Die Sorten stehen am Index (event_or_index:sort),
-% die Typen stammen aus ../Gemeinsames/verbmobil-ontology.tdl.
-
-glauben_denken_verb(Relation,Sort) :=
- (@glauben_denken_verb(Relation),
-  loc:cont:rels:hd:(arg1:sort:Sort)).
-
-np_np_np_verb(Relation,Sort1,Sort2,Sort3) :=
- (@np_np_np_verb(Relation),
-  loc:cont:rels:hd:(arg1:sort:Sort1,
-                   arg2:sort:Sort2,
-                   arg3:sort:Sort3)).
-
-np_np_verb(Relation,Sort1,Sort2) :=
- (@np_np_verb(Relation),
-  loc:cont:rels:hd:(arg1:sort:Sort1,
-                   arg2:sort:Sort2)).
-
-np_pp_verb(PForm,Case,Relation,Sort1,Sort2) :=
- (@np_pp_verb(PForm,Case,Relation),
-  loc:cont:rels:hd:(arg1:sort:Sort1,
-                   arg2:sort:Sort2)).
-
-np_verb(Relation,Sort) :=
- (@np_verb(Relation),
-  loc:cont:rels:hd:(arg1:sort:Sort)).
-
-subjlos_np_verb(Case,Relation,Sort) :=
- (@subjlos_np_verb(Case,Relation),
-  loc:cont:rels:hd:(arg1:sort:Sort)).

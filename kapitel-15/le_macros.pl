@@ -114,7 +114,6 @@ empty_slash_le *>
   synsem:nonloc:slash:[]).
 
 
-
 rel_pronoun *>
  (%overt_word,
   synsem:(loc:cont:ind:Ind,
@@ -397,6 +396,10 @@ relational_noun(Case,Genus,Numerus,Relation) :=
                         gen:Genus)),
   rels:[Relation]).
 
+relational_noun(Case,Genus,Numerus,Relation,Sort) :=
+ (@relational_noun(Case,Genus,Numerus,Relation),
+  synsem:loc:cont:ind:sort:Sort).
+
 pronoun(Case,Person,Numerus,Genus) :=
   (synsem:loc:(cat:head:case:morph_case:Case,
                cont:ind:(per:Person,
@@ -430,6 +433,18 @@ pers_pronoun(Case,Person,Numerus,Genus) :=
 % ich, du haben kein spezifiziertes Genus
 pers_pronoun(Case,Person,Numerus) :=
   (@pers_pronoun(Case,Person,Numerus,genus)).
+
+(pers_pronoun,
+ synsem:loc:cont:ind:(per:first,
+                      num:sg))  *> synsem:loc:cont:ind:sort:human.
+
+% wir oder ihr können Katzen einschließen.
+(pers_pronoun,
+ synsem:loc:cont:ind:(per:first,
+                      num:pl))  *> synsem:loc:cont:ind:sort:agentive.
+
+(pers_pronoun,
+ synsem:loc:cont:ind:per:second) *> synsem:loc:cont:ind:sort:agentive.
 
 
 % der, die, das
@@ -474,6 +489,10 @@ proper_noun(Genus,Name) :=
   synsem:loc:cont:ind:gen:Genus,
   rels:tl:hd:name:(a_ Name)).
 
+proper_noun(Genus,Name,Sort) :=
+ (@proper_noun(Genus,Name),
+  synsem:loc:cont:ind:sort:Sort).
+
 verb_stem *>
  (%word,
   %arg0_ltop_lbl_le
@@ -482,7 +501,6 @@ verb_stem *>
                          dsl:none),
                    spr:[]),
               cont:ind:event)).
-
 
 
 % alle Verben außer Modalverben und `haben'
@@ -513,6 +531,10 @@ intrans_verb(Relation) :=
  (strict_intrans_verb,
   rels:hd:Relation).
 
+intrans_verb(Relation,Sort) :=
+ (@intrans_verb(Relation),
+  rels:hd:(arg1:sort:Sort)).
+
 np_pp_verb *> 
  (%non_scopal_intrans_verb,
   %bi_or_more_val_verb, 
@@ -522,6 +544,11 @@ np_pp_verb(PForm,Case,Relation) :=
  (np_pp_verb,
   synsem:loc:cat:arg_st:hd: @pp(PForm,Case),
   rels:hd:Relation).
+
+np_pp_verb(PForm,Case,Relation,Sort1,Sort2) :=
+ (@np_pp_verb(PForm,Case,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
 
 
 % grauen
@@ -534,6 +561,10 @@ subjlos_verb(Case,Relation) :=
  (subjlos_verb,
   synsem:loc:cat:arg_st:[ @np(Case,_Ind) ],
   rels:hd:Relation).
+
+subjlos_verb(Case,Relation,Sort) :=
+ (@subjlos_verb(Case,Relation),
+  rels:hd:(arg2:sort:Sort)).
 
 % kennen, helfen verbs with at least two arguments and a nominative
 bi_or_more_val_verb *>
@@ -551,6 +582,11 @@ trans_verb(Relation) :=
  (strict_trans_verb,
   rels:hd:Relation).
 
+trans_verb(Relation,Sort1,Sort2) :=
+ (@trans_verb(Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
 np_np_dat_verb *>
  (%bi_or_more_val_verb
   synsem:loc:cat:arg_st:[ @np(dat,_), _ ]).
@@ -558,6 +594,11 @@ np_np_dat_verb *>
 np_np_dat_verb(Relation) :=
  (np_np_dat_verb,
   rels:hd:Relation).
+
+np_np_dat_verb(Relation,Sort1,Sort2) :=
+ (@np_np_dat_verb(Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
 
 ditrans_verb *>
  (%trans_verb = bi_or_more_val_verb
@@ -567,6 +608,12 @@ ditrans_verb *>
 ditrans_verb(Relation) :=
  (ditrans_verb,
   rels:hd:Relation).
+
+ditrans_verb(Relation,Sort1,Sort2,Sort3) :=
+ (@ditrans_verb(Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2,
+          arg3:sort:Sort3)).
 
 
 % NP- oder dass-Satz-Argument: IND bei Nomina, LTOP bei Sätzen.
@@ -607,6 +654,10 @@ glauben_denken_verb *>
 glauben_denken_verb(Relation) :=
  (glauben_denken_verb,
   rels:hd:Relation).
+
+glauben_denken_verb(Relation,Sort) :=
+ (@glauben_denken_verb(Relation),
+  rels:hd:(arg1:sort:Sort)).
 
 
 % Das sind die Beschränkungen, die nötig sind, damit
@@ -710,7 +761,13 @@ modal_flip_verb(Relation) :=
   synsem:loc:cat:head:(vform:ppp,
                        flip:plus),
   rels:hd:Relation,
+  inf_marking:minus,
   dtr:modal_verb).
+% TODO (St. Mü.): Kapitel 16 hat zusätzlich
+%   dtr:(modal_verb,
+%        synsem:loc:cat:head:vform:bse)
+% In Kapitel 15 schließt das den Ersatzinfinitiv aus ("dass Aicke den
+% Roman hat lesen dürfen", Items 163, 166-168: 0 Lesarten). Prüfen.
 
 futur_aux_verb *>
   rels:hd:futur_rel.
@@ -780,7 +837,6 @@ control_verb *>
   goal last(ArgSt,@np_str(SubjInd)).
 
 
-
 subj_control_verb *>
   (synsem:loc:cat:arg_st:(ArgSt,
                           hd:loc:cat:head:subj:hd:loc:cont:ind:SubjInd))
@@ -803,6 +859,10 @@ np_v_subj_control_verb(Relation) :=
   (np_v_subj_zu_inf_control_verb,
    rels:hd:Relation).
 
+np_v_subj_control_verb(Relation,Sort) :=
+ (@np_v_subj_control_verb(Relation),
+  rels:hd:(arg1:sort:Sort)).
+
 np_np_v_subj_zu_inf_control_verb *>
   (%zu_inf_control_verb,
    synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append_known_prefix(Comps,[@np(ObjInd),@np_str])],
@@ -815,11 +875,21 @@ np_np_v_subj_control_verb(Case,Relation) :=
    synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append_known_prefix(Comps,[@np(Case,_ObjInd),_])],
    rels:hd:Relation).
 
+np_np_v_subj_control_verb(Case,Relation,Sort1,Sort2) :=
+ (@np_np_v_subj_control_verb(Case,Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
+
 % zwingen
 np_np_v_obj_control_verb(Relation) :=
   (np_np_v_obj_zu_inf_control_verb,
    synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append_known_prefix(Comps,[@np_str,_])],
    rels:hd:Relation).
+
+np_np_v_obj_control_verb(Relation,Sort1,Sort2) :=
+ (@np_np_v_obj_control_verb(Relation),
+  rels:hd:(arg1:sort:Sort1,
+          arg2:sort:Sort2)).
 
 % scheinen
 coherent_subject_raising_verb(Relation) :=
@@ -845,6 +915,9 @@ aci_verb(Relation) :=
  (aci_verb,
   rels:hd:Relation).
 
+aci_verb(Relation,Sort) :=
+ (@aci_verb(Relation),
+  rels:hd:(arg1:sort:Sort)).
 
 
 preposition_word *>
@@ -1026,81 +1099,3 @@ complementizer_word *>
 complementizer(CForm) :=
  (complementizer_word,
   synsem:loc:cat:head:cform:CForm).
-
-
-% Sorten an nominalen Indizes (wie Kapitel 16)
-relational_noun(Case,Genus,Numerus,Relation,Sort) :=
- (@relational_noun(Case,Genus,Numerus,Relation),
-  synsem:loc:cont:ind:sort:Sort).
-
-proper_noun(Genus,Name,Sort) :=
- (@proper_noun(Genus,Name),
-  synsem:loc:cont:ind:sort:Sort).
-
-(pers_pronoun,
- synsem:loc:cont:ind:(per:first,
-                      num:sg))  *> synsem:loc:cont:ind:sort:human.
-
-% wir oder ihr können Katzen einschließen.
-(pers_pronoun,
- synsem:loc:cont:ind:(per:first,
-                      num:pl))  *> synsem:loc:cont:ind:sort:agentive.
-
-(pers_pronoun,
- synsem:loc:cont:ind:per:second) *> synsem:loc:cont:ind:sort:agentive.
-
-
-% Sorten (Selektionsrestriktionen) wie in Kapitel 16, z. B. für die
-% LP-Regel belebt < unbelebt. Die Sorten stehen am Index (event_or_index:sort),
-% die Typen stammen aus ../Gemeinsames/verbmobil-ontology.tdl.
-
-aci_verb(Relation,Sort) :=
- (@aci_verb(Relation),
-  rels:hd:(arg1:sort:Sort)).
-
-ditrans_verb(Relation,Sort1,Sort2,Sort3) :=
- (@ditrans_verb(Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2,
-          arg3:sort:Sort3)).
-
-glauben_denken_verb(Relation,Sort) :=
- (@glauben_denken_verb(Relation),
-  rels:hd:(arg1:sort:Sort)).
-
-intrans_verb(Relation,Sort) :=
- (@intrans_verb(Relation),
-  rels:hd:(arg1:sort:Sort)).
-
-np_np_dat_verb(Relation,Sort1,Sort2) :=
- (@np_np_dat_verb(Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_np_v_obj_control_verb(Relation,Sort1,Sort2) :=
- (@np_np_v_obj_control_verb(Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_np_v_subj_control_verb(Case,Relation,Sort1,Sort2) :=
- (@np_np_v_subj_control_verb(Case,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_pp_verb(PForm,Case,Relation,Sort1,Sort2) :=
- (@np_pp_verb(PForm,Case,Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).
-
-np_v_subj_control_verb(Relation,Sort) :=
- (@np_v_subj_control_verb(Relation),
-  rels:hd:(arg1:sort:Sort)).
-
-subjlos_verb(Case,Relation,Sort) :=
- (@subjlos_verb(Case,Relation),
-  rels:hd:(arg2:sort:Sort)).
-
-trans_verb(Relation,Sort1,Sort2) :=
- (@trans_verb(Relation),
-  rels:hd:(arg1:sort:Sort1,
-          arg2:sort:Sort2)).

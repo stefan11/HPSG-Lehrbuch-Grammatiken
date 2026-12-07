@@ -70,7 +70,7 @@ signature(tdl(['signature.tdl','../Gemeinsames/verbmobil-ontology.tdl'])).
 
 % load some constraints that are not linguistically necessary,
 % but good for performance/termination
-:- [speed].
+:- [speed,generator_speed].
 
 
 % load relational constraints for rules
