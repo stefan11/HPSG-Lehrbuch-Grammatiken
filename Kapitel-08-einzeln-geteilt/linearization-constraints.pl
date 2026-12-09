@@ -1,0 +1,118 @@
+% -*- coding: utf-8; mode: trale-prolog -*-
+% LP-Regeln für Kapitel 8. Die Domäne kommt aus DOMAIN (syntax.pl, lp-domain-local.pl).
+% Übernommen sind die Regeln aus Kapitel 17, die nur Merkmale benutzen, die es
+% in Kapitel 8 gibt (WCLASS aus weights.pl), mit den Werten aus Kapitel 17.
+% Regeln mit DEFINITENESS, CONT:KEY oder roles(...) fehlen.
+% Die Budgets stehen in soft-constraints.pl.
+
+:- dynamic lp_rule/2.
+:- multifile lp_rule/2.
+:- dynamic lp_rule/4.
+:- multifile lp_rule/4.
+:- discontiguous lp_rule/4.
+
+% Wegen fehlender Typen oder Merkmale in Kapitel 8 nicht übernommen:
+%   'NP < VP/XP (freezing)' (Merkmal nonloc, Merkmal slash)
+%   'PP < VP[inf]' (Typ inf)
+%   'pronoun < VP[inf]' (Typ inf)
+
+% In Kapitel 8-10 gibt es noch kein SYNSEM; die Beschreibungen gelten dem Zeichen.
+
+% Beim Parsen: Ein Pronomen steht vor einem dass-Satz.
+% * Glaubt, dass der Affe schläft, er?
+lp_rule('Pronoun < dass-CP (parsing)',
+        (loc:cat:head:noun,
+         wclass:short),
+        loc:cat:head:(comp,
+                      cform:dass),
+        [apply(parsing),penalty(hard)]).
+
+% NP < dass-CP (generation)
+lp_rule('NP < dass-CP (generation)',
+        loc:cat:head:noun,
+        loc:cat:head:(comp,
+                      cform:dass),
+        [apply(generation),penalty(hard)]).
+
+% PP < dass-CP
+lp_rule('PP < dass-CP',
+        loc:cat:head:comp_prep, % nur Argument-PPs
+        loc:cat:head:(comp,
+                      cform:dass),
+        [apply(generation),penalty(hard)]).
+
+% Belebtes vor Unbelebtem (Sorten am Index, siehe signature.tdl).
+% Die Belohnung kann eine andere LP-Strafe für dasselbe Paar ausgleichen.
+lp_rule('belebt < unbelebt',
+        loc:(cat:head:(noun;prep),
+             cont:ind:sort:agentive),
+        loc:(cat:head:(noun;prep),
+             cont:ind:sort:non_agentive),
+        [apply(both),penalty(15),reward(22)]).
+
+% Wörter mit zwei oder drei Buchstaben stehen vor verbalen Phrasen.
+lp_rule('short < VP',
+        (loc:cat:head:noun,
+         wclass:short),
+        (phrase:plus,
+         loc:cat:head:verb),
+        [apply(generation),penalty(hard)]).
+
+% Angelacht wird von ihm er.
+lp_rule('pronoun < PP',
+        (loc:cat:head:noun,
+         wclass:short),
+        loc:cat:head:comp_prep, % nur Argument-PPs
+        [apply(generation),penalty(34)]). % zusätzlich zu 'NP < PP'
+
+% NP < PP
+lp_rule('NP < PP',
+        loc:cat:head:noun,
+        loc:cat:head:comp_prep, % nur Argument-PPs
+        [apply(generation),penalty(33)]).
+
+% Bei zwei Akkusativen steht der belebte vor dem unbelebten.
+% er sieht den Aufsatz ihn lesen müssen
+lp_rule('NP[acc,animate] < NP[acc,inanimate]',
+        loc:(cat:head:(noun,
+                       case:acc),
+             cont:ind:sort:agentive),
+        loc:(cat:head:(noun,
+                       case:acc),
+             cont:ind:sort:non_agentive),
+        [apply(both),penalty(hard)]).
+
+% Adverbiale PP (MOD synsem: mod_prep)
+lp_rule('NP[nom] < adjunct PP',
+        loc:cat:head:noun,
+        loc:cat:head:mod_prep,
+        [apply(generation),penalty(17)]).
+
+% Kurzes Nominativpronomen vor Objekten.
+lp_rule('short nominative < gen/dat/acc',
+        (loc:cat:head:(noun,
+                       case:nom),
+         wclass:short),
+        loc:cat:head:(noun,
+                      case:gen_or_dat_or_acc),
+        [apply(generation),penalty(86)]).
+
+% Schwache oblique Pronomen vor vollen NPs (Wackernagel).
+% ? zu helfen hat der Mann ihm
+lp_rule('pronoun < NP[nom]',
+        (loc:cat:head:(noun,
+                       case:gen_or_dat_or_acc),
+         wclass:short),
+        (loc:cat:head:(noun,
+                       case:nom),
+         wclass:nonshort),
+        [apply(generation),penalty(33)]).
+
+lp_rule('pronoun < NP[obl]',
+        (loc:cat:head:(noun,
+                       case:gen_or_dat_or_acc),
+         wclass:short),
+        (loc:cat:head:(noun,
+                       case:gen_or_dat_or_acc),
+         wclass:nonshort),
+        [apply(generation),penalty(66)]).
