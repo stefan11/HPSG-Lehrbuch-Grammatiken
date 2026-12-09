@@ -28,8 +28,8 @@ conj_word *>
                               cont:(ltop:LHandle,
                                     ind:LInd))),
               spr:[],
-              arg_st:[(loc:(cat:(Cat,
-                                 head:dsl:none  % auskommentieren bei zyklischer Verbspur.
+              arg_st:[(loc:(cat:(Cat%,
+                                 %head:dsl:none  % auskommentieren bei zyklischer Verbspur.
                                 ), 
                             cont:(ltop:RHandle, 
                              % =\=LH\), % Nicht mehr nötig

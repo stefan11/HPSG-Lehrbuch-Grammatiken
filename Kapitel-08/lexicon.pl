@@ -189,8 +189,7 @@ oft ---> @isect_adv(oft_rel).
 dass ---> @complementizer(dass).
 
 
-% Die alte zyklische Verbspur. Im Prinzip bräuchte man nicht mal die Information darüber, dass es ein Verb und final ist.
-/*
+% Die zyklische Verbspur. Im Prinzip bräuchte man nicht mal die Information darüber, dass es ein Verb und final ist.
 empty
    (word,
     phon:[],
@@ -199,9 +198,9 @@ empty
                    initial:minus,
                    dsl:Loc)),
     trace:vm).
-*/
 
 
+/*
 empty
    (word,
     phon:[],
@@ -214,3 +213,4 @@ empty
               comps:Comps),
          cont:Cont),
     trace:vm).
+*/

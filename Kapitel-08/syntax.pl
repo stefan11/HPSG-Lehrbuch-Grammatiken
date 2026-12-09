@@ -161,14 +161,18 @@ verb_initial_rule *>
  dtrs:[coord_phrase]) *> dtrs:hd:dtrs:[phrase:minus,              % X
                                        dtrs:tl:hd:phrase:minus].  % Y
 
-/*
-% alt für zyklische Verbspur.
+% für zyklische Verbspur.
 % * Er schläft schläft.
 %
 (headed_phrase,
  head_dtr:(word,
            phon:ne_list)) *> head_dtr:loc:cat:head:dsl:none.
 
+/*
+% * Gibt der affe lacht und dem kind den stock?
+% * Kennt der Affe lacht und den Stock?
+(headed_phrase,
+ head_dtr:coord_phrase) *> head_dtr:loc:cat:head:dsl:none.
 */
 
 % Da coord_phrase nicht Untertyp von headed_phrase ist,
