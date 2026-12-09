@@ -365,8 +365,9 @@ verb_word *>
   %arg0_ltop_lbl_le
   synsem:loc:(cat:(head:(verb,
                          vform:fin,
-                         initial:minus,
-                         dsl:none),
+                         initial:minus%,
+                         %dsl:none  % auskommentiert für zyklische Verbspur
+                        ),
                    spr:[]),
               cont:ind:event)).
 

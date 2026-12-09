@@ -165,6 +165,17 @@ headed_phrase *> phrase:plus.
 
 word *> phrase:minus.
 
+% für zyklische Verbspur.
+% * Er schläft schläft.
+(headed_phrase,
+ head_dtr:(word,
+           phon:ne_list)) *> head_dtr:loc:cat:head:dsl:none.
+
+% * Gibt der affe lacht und dem kind den stock?
+% * Kennt der Affe lacht und den Stock?
+(headed_phrase,
+ head_dtr:coord_phrase) *> head_dtr:loc:cat:head:dsl:none.
+
 % Da coord_phrase nicht Untertyp von headed_phrase ist,
 % ist der PHRASE-Wert unterspezifiziert.
 

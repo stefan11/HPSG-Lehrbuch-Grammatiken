@@ -272,10 +272,12 @@ head_cluster_phrase *> (synsem:loc:cat:comps:(list_of_argument_synsems,
 % Das schließt das finite Verb als cluster daughter aus.
 % Diese Implikation schließt auch Partikel und Adjektive aus, ist also zu stark.
 % Die Einschränkung auf gefüllte PHON läßt Verbspuren für die mehrfache Vorfeldbesetzung zu.
-(head_cluster_phrase
-% ,phon:ne_list  % funktioniert nicht. TRALE-Bug??
-, non_head_dtrs:[synsem:loc:cat:head:dsl:none] 
-)         *> non_head_dtrs:[synsem:loc:cat:head:vform:non_fin].
+% Mit der zyklischen Verbspur wirkungslos, weil echte Verben nicht mehr dsl:none
+% haben. Ersetzt durch die Beschränkung über VFORM am Ende der Datei.
+%(head_cluster_phrase
+%% ,phon:ne_list  % funktioniert nicht. TRALE-Bug??
+%, non_head_dtrs:[synsem:loc:cat:head:dsl:none] 
+%)         *> non_head_dtrs:[synsem:loc:cat:head:vform:non_fin].
 % Optional kohärente Verben und Anhebungsverben: Die VP steht vorn auf COMPS,
 % danach die von ihr angezogenen Argumente, deren Liste offen ist, bis die VP
 % bekannt ist. Wird ein solches Verb über eine Kopf-Komplement-Struktur mit
@@ -302,3 +304,8 @@ head_cluster_phrase *> (synsem:loc:cat:comps:(list_of_argument_synsems,
 
 (head_complement_phrase,
  synsem:loc:cat:head:vform:bse_or_ppp) *> synsem:nonloc:slash:e_list.
+
+% Das finite Verb darf nur als Spur innerhalb des Verbalkomplexes stehen:
+% [Zum zweiten Mal die Weltmeisterschaft]_i errang_j Clarc 1965 _i _j.
+(head_cluster_phrase,
+ non_head_dtrs:hd:synsem:loc:cat:head:vform:fin) *> non_head_dtrs:hd:synsem:loc:cat:head:dsl:local.

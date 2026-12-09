@@ -234,18 +234,18 @@ oft ---> @isect_adv(oft_rel).
 dass ---> @complementizer(dass).
 
 
-/*
-% Die alte zyklische Verbspur. Im Prinzip bräuchte man nicht mal die Information darüber, dass es ein Verb und final ist.
+% Die zyklische Verbspur. Im Prinzip bräuchte man nicht mal die Information darüber, dass es ein Verb und final ist.
 empty
    (trace,
-    loc:(Loc,
-         cat:head:(verb,
-                   initial:minus,
-                   dsl:Loc)),
-    nonloc:slash:[],
-    trace:vm).
-*/
+    synsem:(loc:(Loc,
+                 cat:head:(verb,
+                           initial:minus,
+                           dsl:Loc)),
+            nonloc:slash:[],
+            trace:vm)).
 
+/*
+% Die nicht-zyklische Verbspur.
 empty
    (trace,
     synsem:(loc:(cat:(head:(verb,
@@ -258,6 +258,7 @@ empty
                  cont:Cont),
             nonloc:slash:[],
             trace:vm)).
+*/
 
 
 empty 

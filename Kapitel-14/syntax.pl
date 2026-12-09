@@ -223,6 +223,17 @@ headed_phrase *> synsem:phrase:plus.
 
 word *> synsem:phrase:minus.
 
+% für zyklische Verbspur.
+% * Er schläft schläft.
+(headed_phrase,
+ head_dtr:(word,
+           phon:ne_list)) *> head_dtr:synsem:loc:cat:head:dsl:none.
+
+% * Gibt der affe lacht und dem kind den stock?
+% * Kennt der Affe lacht und den Stock?
+(headed_phrase,
+ head_dtr:coord_phrase) *> head_dtr:synsem:loc:cat:head:dsl:none.
+
 % Da coord_phrase nicht Untertyp von headed_phrase ist,
 % ist der PHRASE-Wert unterspezifiziert.
 
@@ -593,3 +604,8 @@ decl :=
 imp :=
  (@initial_fin_verb,
   synsem:loc:cont:ind:mode:imperative).
+
+% Eine Koordinationsprojektion (und + Konjunkt) ist nie Komplement.
+% Normale Köpfe schließen das über ihre Valenz aus, die Verbspur nicht.
+head_complement_phrase *>
+  non_head_dtrs:hd:synsem:loc:cat:head: @not(coord).

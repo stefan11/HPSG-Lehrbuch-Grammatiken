@@ -289,20 +289,21 @@ head_cluster_phrase *> synsem:loc:cat:comps:list_of_arguments. % Extraktionsspur
 % Das schließt das finite Verb als cluster daughter aus.
 % Diese Implikation schließt auch Partikel und Adjektive aus, ist also zu stark.
 % Die Einschränkung auf gefüllte PHON läßt Verbspuren für die mehrfache Vorfeldbesetzung zu.
-(head_cluster_phrase
-% ,phon:ne_list  % funktioniert nicht. TRALE-Bug??
-, non_head_dtrs:[synsem:loc:cat:head:(verb,
-                                      dsl:none)] 
-)         *> non_head_dtrs:hd:synsem:loc:cat:head:vform:non_fin.
+% Mit der zyklischen Verbspur wirkungslos, weil echte Verben nicht mehr dsl:none
+% haben. Ersetzt durch die Beschränkung über VFORM unten.
+%(head_cluster_phrase
+%% ,phon:ne_list  % funktioniert nicht. TRALE-Bug??
+%, non_head_dtrs:[synsem:loc:cat:head:(verb,
+%                                      dsl:none)] 
+%)         *> non_head_dtrs:hd:synsem:loc:cat:head:vform:non_fin.
 
-/*
-Das stand im alten Kapitel 18 statt dem oben.
+% Das stand im alten Kapitel 18 statt dem oben. Mit der zyklischen
+% Verbspur greift die Bedingung dsl:none oben bei echten Verben nicht mehr.
 
 % Das finite Verb darf nur als Spur innerhalb des Verbalkomplexes stehen:
 % [Zum zweiten Mal die Weiltmeisterschaft]_i errang_j Clarc 1965 _i _j.
 (head_cluster_phrase,
  non_head_dtrs:hd:synsem:loc:cat:head:vform:fin) *> non_head_dtrs:hd:synsem:loc:cat:head:dsl:local.
-*/
 
 
 

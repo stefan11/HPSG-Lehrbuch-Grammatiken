@@ -283,7 +283,7 @@ verb_initial_rule *>
 
 (verb_initial_rule,
  dtrs:hd:coord_phrase) *> dtrs:hd:dtrs:[synsem:phrase:minus,              % X
-                                       dtrs:tl:hd:synsem:phrase:minus].  % Y
+                                        dtrs:tl:hd:synsem:phrase:minus].  % Y
 
 % Das schließt einstellige Verben als Konjunkte aus, wenn deren Argument im Vorfeld steht.
 %

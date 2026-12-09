@@ -38,8 +38,11 @@ overt_le *>
 % Verbspur unter ein Hilfs- oder Modalverb auszuschließen.
 %
 % * Der Frau den Aufsatz _v will er.
-
-overt_le *>
+%
+% Kann nicht für overt_le gelten, weil coord_word etwas in DSL haben kann.
+%
+%overt_le *>
+verb_stem *>
   synsem:loc:cat:arg_st:list_of_non_dsl_synsems.
 
 fun list_of_non_dsl_synsems(-).
@@ -72,18 +75,19 @@ e_trace *>
           nonloc:slash:[Loc],
           trace:extraction)).
 
-/*
-% Die alte zyklische Verbspur. Im Prinzip bräuchte man nicht mal die Information darüber, dass es ein Verb und final ist.
-empty
-   (trace,
-    loc:(Loc,
-         cat:head:(verb,
-                   initial:minus,
-                   dsl:Loc)),
-    nonloc:slash:[],
-    trace:vm).
-*/
+% Die zyklische Verbspur. Im Prinzip bräuchte man nicht mal die Information darüber, dass es ein Verb und final ist.
+v_trace *>
+ (%trace,
+  %non_slashed_le,
+  %spr_saturated_le
+  synsem:(loc:(Loc,
+               cat:head:(verb,
+                         initial:minus,
+                         dsl:Loc)),
+          trace:vm)).
 
+/*
+% Die nicht-zyklische Verbspur.
 v_trace *>
  (%trace,
   %non_slashed_le,
@@ -101,6 +105,7 @@ v_trace *>
                     arg_st:ArgSt),
                  cont:Cont),
             trace:vm)).
+*/
 
 empty_determiner *>
   synsem:trace:minus.
@@ -497,8 +502,9 @@ verb_stem *>
  (%word,
   %arg0_ltop_lbl_le
   synsem:loc:(cat:(head:(verb,
-                         initial:minus,
-                         dsl:none),
+                         initial:minus%,
+                         %dsl:none  % auskommentiert für zyklische Verbspur
+                        ),
                    spr:[]),
               cont:ind:event)).
 

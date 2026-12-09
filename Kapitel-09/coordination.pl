@@ -34,8 +34,9 @@ conj_word *>
                          nonloc:Nonloc,
                          v2:V2)),
              spr:[],
-             arg_st:[(loc:(cat:(Cat,
-                                head:dsl:none),  % auskommentieren bei zyklischer Verbspur.
+             arg_st:[(loc:(cat:(Cat%,
+                                %head:dsl:none  % auskommentieren bei zyklischer Verbspur.
+                               ),
                            cont:(ltop:RHandle,
                                       % =\=LHandle\), % ohne das loopt Ein Affe nimmt einen Stock und ein Affe lacht.
                                  ind:RInd)),
