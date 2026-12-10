@@ -107,7 +107,7 @@ sem_head> HeadDtr.
 % (the character count WEIGHT itself is on the sign, weights.pl).
 inf_zu rule
 
- (complex_word,
+ (noncannonical_complex_word,   % nicht complex_word: sonst bleibt @not(possessive) in closure.pl verzögert
   phon:[(a_ zu)|Phon],
   synsem:(loc:Local,
           nonloc:Nonlocal,

@@ -11,30 +11,32 @@
 
 :- multifile ':='/2.
 
+% Nominalflexion: FK ist die Flexionsklasse, die morphophonologischen
+% Merkmale werden mit dem Affix geteilt (n_v_infl_lr).
 noun_infl(UmlautStem-(a_ _),FK-fk_n,GenE-bool,DatE-bool,EvorN-bool,KUmw-bool) :=
   (infl:(umlaut:UmlautStem,
-         affix:(fk:FK,
-                gen_e:GenE,
-                dat_e:DatE,
-                e_vor_n:EvorN),
+         fk:FK,
+         morphophon:(gen_e:GenE,
+                     dat_e:DatE,
+                     e_vor_n:EvorN),
          k_umw:KUmw)).
 
 pl_stem(Stem-(a_ _)) :=
   (infl:umlaut:Stem).
 
-noun_flex_fk(FK) :=
-  (infl:affix:fk:FK).
+noun_flex_fk(FK-fk_n) :=
+  (infl:fk:FK).
 
-noun_flex_gen_e(Gen) :=
-  (infl:affix:gen_e:Gen).
+noun_flex_gen_e(Val-bool) :=
+  (infl:morphophon:gen_e:Val).
 
-noun_flex_dat_e(Dat) :=
-  (infl:affix:dat_e:Dat).
+noun_flex_dat_e(Val-bool) :=
+  (infl:morphophon:dat_e:Val).
 
-noun_flex_e_vor_n(Dat) :=
-  (infl:affix:e_vor_n:Dat).
+noun_flex_e_vor_n(Val-bool) :=
+  (infl:morphophon:e_vor_n:Val).
 
-noun_flex_kumw(KUmw) :=
+noun_flex_kumw(KUmw-bool) :=
   (infl:k_umw:KUmw).
 
 
@@ -95,6 +97,19 @@ a_infl_affix(Phon,Num,Gen,Case,DType) :=
   dtype:DType).
 
 
+
+% Nominalaffixe: FK, Numerus, Kasus und DAT_E stehen in den Tabellenzeilen.
+n_infl_affix(Phon) :=
+ (noun_i_suffix,
+  phon:Phon).
+
+n_infl_affix(Phon,MorphoPhon) :=
+ (@n_infl_affix(Phon),
+  morphophon:MorphoPhon).
+
+det_infl_affix(Phon) :=
+ (det_i_suffix,
+  phon:Phon).
 
 fin_v_infl_affix(Phon,FK,Sem,Per,Num) :=
  (phon:Phon,

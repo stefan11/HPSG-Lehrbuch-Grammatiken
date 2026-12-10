@@ -837,182 +837,65 @@ morphs
   X becomes X.
 
 
-% Die Analyse der Partikelverben so, wie sie im Buch beschrieben ist,
-% sieht vor, daß der Verbstamm flektiert und erst danach mit der Partikel
-% kombiniert wird. Da es Lexikoneinträge für Partikeln gibt und da
-% Trale keine eigene Morphologiekomponente hat, die eine Kombination
-% von Wörtern zu neuen Wörtern erlaubt, muß man die Kombination mit
-% Lexikonregeln nachbauen, die die Information der Lexikoneinträge
-% für die Partikel einschließen.
-% Dazu wird der lexikalische Typ der ersten Tochter spezifiziert (particle).
-% Für diesen Typ gibt es eine disjunktive Spezifikation aller Verbpartikel
-% (siehe lexicon.pl).
-
-% Die Kombination kann nicht vom Typ head_cluster_phrase sein, da die
-% Töchter von Phrasen in Bezug auf `zu' vollständig sein müssen.
-% Das ist aber für Fälle wie `anzulachen' nicht gegeben, denn das `zu'
-% wird durch die Lexikonregel eingeführt.
-
-% Eigentlich sollte cluster_word ein Untertyp von cluster_structure sein,
-% aber aus irgendwelchen Gründen, die ich nicht durchschaue, interagiert
-% das mit der bar-Derivations-LR und Trale hängt sich auf.
+get_prefix(plus, (a_ [g,e])) if true.
+get_prefix(minus,(a_ [])   ) if true.
 
 
-% Da die Lexikonregel die Arbeit eines Schemas übernimmt, muß sie
-% auch die Ergebnisse von Beschränkungen einbauen, die für Schemata gelten
-% würden. Dazu zählt die Spezifikation des DSL-Werts bei phonologisch gefüllten
-% Töchtern.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Flexion von Nomina
 
-head_cluster_word *>
-(%complex_word,
- synsem:(loc:(cat:(head:Head,
-                   spr:Spr,
-                   comps:[(raised:Raised,
-                            realized:plus,
-                            arg:Arg)|Comps]),
-              cont:Cont),
-         nonloc:Nonloc,
-         lex:Lex,
-         trace:Trace),
- dtrs:[(particle,
-        synsem:Arg),
-       (word,
-        synsem:(loc:(cat:(head:(Head,
-                                dsl:none),
-                          spr:Spr,
-                          comps:[(raised:Raised,
-                                   realized:minus,
-                                   arg:Arg)|Comps]), % Das erste Element ist die Partikel. Das wird abgebunden.
-                     cont:Cont),
-                nonloc:Nonloc,
-                lex:Lex,
-                trace:Trace))]
-).
-
-
-% für fin-, bse- und ppp-Formen = anlachst, anlachen, gelacht
-% für Adjektive und Nomina
-head_cluster_word_fin_bse_ppp_lr lexrule
- (zu:(Zu,
-      minus),
-  Dtr)
-**>
-(head_cluster_word,
- dtrs:[phon:[a_ ParticlePhon],
-       Dtr],
- zu:Zu)
-morphs
-  X becomes (ParticlePhon,X).
-
-
-% für inf-Formen = anzulachen
-head_cluster_word_inf_lr_hack lexrule
- (zu:plus,
-  Dtr)
-**>
-(head_cluster_word,
- dtrs:[phon:[a_ ParticlePhon],
-       Dtr],
- zu:minus)
-morphs
-  X becomes (ParticlePhon,zu,X).
-
-
-
-bar_derivation_lr *>
-(% arg0-ltop-lbl
- synsem:(loc:(cat:(head:(adj,
-                         subj:[Obj]),
-                   comps:Rest)),
-         nonloc:Nonloc,
-         lex:Lex,
-         trace:Trace),
- rels:[(modal_rel,
-        arg3:VLTop)],
- zu:minus,
- dtr:(stem,
-      synsem:(loc:(cat:(head:(verb,
-                              subj:[],              % Der Verbstamm wird modifiziert.
-                                                    % Ohne diese Beschränkung, bliebe der SUBJ-Wert uninstantiiert ->
-                                                    % Residuen bzw. mehrere Modelle bei Auflösung der Werte.
-                              da:[@blocked_np_ref]),
-                        comps:(append(Rest,[(Obj,
-                                             @np_str),@pro_np(_Ind)]),
-                               hd:arg:loc:cat:head: @not(verb)) % *zwingbar, *versuchbar, *erlaubbar
-                       ),
-                   cont:(ltop:VLTop,
-                         key:main_rel)), % schließt `habbar' und `bekommbar' aus
-              nonloc:Nonloc,
-              lex:Lex,
-              trace:Trace),
-        % Diese Spezifikation ist unschön! Sie schließt nur unechte Mehrdeutigkeiten aus.
-        % Sie sollte durche eine Änderung der Merkmalsgeometrie unnötig gemacht werden.
-      infl:affix_:unused)).
-
-
-
-bar_derivation_lr lexrule
-  Dtr
- **>
-( bar_derivation_lr,
-  dtr:Dtr)
-morphs
-  X becomes (X,bar).
-
-
+% Die Endung legt Kasus und Numerus fest. Welche Kombinationen möglich sind,
+% steht in den Tabellen in suffixes.pl. Jede Form wird nur einmal erzeugt,
+% die Auswahl zwischen den Tabellenzeilen erfolgt verzögert.
 noun_infl_lr *>
 (synsem:(Synsem,
          loc:(cat:head:case:morph_case:Case,
               cont:ind:num:Num)),
- zu:Zu,
  affix:(noun_i_suffix,
         num:Num,
         morph_case:Case),
- dtr:(stem,
-      synsem:(Synsem,
-              loc:cat:head:noun),
-      zu:Zu,
+ dtr:(det_noun_le,   % Nominalstämme und abgeleitete Stämme (Gelache)
+      stem,
+      synsem:Synsem,
       infl:noun_infl)).
 
-
-% If `Dtr' is placed before `infl' we get an instantiation error.
-% This is defeinitely a Trale-Bug. 19.08.06
-noun_infl_lr lexrule
-  (infl:umlaut:UmlautStem,
-   Dtr)
+% Der Umlautstamm (Bücher, Söhne) wird nur für Pluralformen verwendet.
+noun_infl_lr lex_rule
+( det_noun_le,
+  stem,
+  infl:(umlaut:Umlaut,
+        affix_:(Affix,
+                noun_i_suffix,
+                phon:[(a_ AffixPhon)])),
+  Dtr
+)
  **>
 ( noun_infl_lr,
-  affix:(noun_i_suffix,                 % siehe oben
-         num:Num,
-         phon:[a_ Suff]),
-  dtrs:[Dtr])
- if
-   (%prolog(format("~w ~w~n", [Num,Suff])),
-   get_irreg_n_stem(Num,UmlautStem,(a_ IStem)))
+  dtr:Dtr)
+if get_irreg_n_stem(Affix,Umlaut,a_ IStem)
 morphs
-  X becomes (X,Suff) when IStem = none,
-  X becomes (IStem,Suff).
+  X becomes (X,AffixPhon) when IStem = none,
+  X becomes (IStem,AffixPhon).
 
-% Beamter, Gesandter
+
+% Beamter, Gesandter: Die Endungen sind die der attributiven Adjektive.
 adj_noun_infl_lr *>
 (synsem:(Synsem,
-         loc:cat:spr:[loc:cat:head:(case:morph_case:Case,
-                                    gen:Genus,
-                                    num:Num,
-                                    dtype:DType)]),
- zu:Zu,
+         loc:cat:spr:[arg:loc:cat:head:(case:morph_case:Case,
+                                        gen:Genus,
+                                        num:Num,
+                                        dtype:DType)]),
  affix:(attr_adj_i_suffix,
         dtype:DType,
         num:Num,
         gen:Genus,
         morph_case:Case),
- dtr:(synsem:(Synsem,
-              loc:cat:head:noun),
-      zu:Zu,
+ dtr:(noun_stem,
+      synsem:Synsem,
       infl:adj_infl)).
 
 
-adj_noun_infl_lr lexrule
+adj_noun_infl_lr lex_rule
   Dtr
  **>
 ( adj_noun_infl_lr,
@@ -1022,66 +905,8 @@ morphs
   X becomes (X,Suffix).
 
 
-ge_e_nominalization_lr *>
-(%derived_stem,
- %det_noun,
- %noun_nominal
- synsem:(loc:(cat:(head:noun,
-                   comps:(ClusterParts,
-                          list_of_non_move_arguments)), % Left Branch Condition, Extraktion der Partikel ist
-                                                        % in der Nominalphrase natürlich nicht möglich.
-                                                        % Das sollte irgendwo prinzipiell geregelt sein.
-              cont:(ind:(num:sg,
-                         gen:neu))),
-         nonloc:Nonloc,
-         lex:Lex,
-         trace:Trace),
- zu:minus,
- infl:(fk:nfk_1,
-       morphophon:gen_e:minus),
- rels:[(repeated_event,
-        arg3:VCont)],
- dtr:(stem,
-      synsem:(loc:(cat:(head:verb,
-                        comps:append((ClusterParts,
-                                      list_of_complex_forming_arguments),
-                                     (list_of_non_complex_forming_arguments,
-                                         list_of_blocked_arguments))),
-                   cont:ltop:VLtop),
-              nonloc:Nonloc,
-              lex:Lex,
-              trace:Trace),
-        % Diese Spezifikation ist unschön! Sie schließt nur unechte Mehrdeutigkeiten aus.
-        % Sie sollte durche eine Änderung der Merkmalsgeometrie unnötig gemacht werden.
-      infl:affix_:unused
-        )).
-
-ge_e_nominalization_lr lexrule
-  Dtr
- **>
-( ge_e_nominalization_lr,
-  dtr:Dtr)
-morphs
-  X becomes (ge,X,e).
-
-% Im Prinzip ist das eine Liste von LEX+-Elementen, aber das
-% würde ein zu großes Lexikon erzeugen, das Lexikoneinträge enthält,
-% die wegen syntaktischer Prinzipien nie genutzt werden würden.
-% Für die hier interessierenden Fälle sind nur die Partikeln interessant,
-% also wird eine Einschränkung auf die Wortart vorgenommen.
-fun list_of_complex_forming_arguments(-).
-list_of_complex_forming_arguments(L) if
-   when( (L=(e_list;ne_list)),
-         undelayed_list_of_complex_forming_arguments(L) ).
-
-undelayed_list_of_complex_forming_arguments([]) if true.
-undelayed_list_of_complex_forming_arguments([arg:loc:cat:head:part|T]) if     %([arg:lex:plus|T]) if
-   list_of_complex_forming_arguments(T).
-
-
-get_prefix(plus, (a_ [g,e])) if true.
-get_prefix(minus,(a_ [])   ) if true.
-
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Flexion von Artikelwörtern (ein, jed-, all-, mein- usw.)
 
 det_infl_lr *>
   (synsem:(Synsem,
@@ -1095,23 +920,146 @@ det_infl_lr *>
           gen:Gen,
           morph_case:Case,
           dtype:DType),
-   dtrs:[(stem,
-          synsem:Synsem)]).
-          
+   dtr:(determiner_stem,
+        synsem:Synsem,
+        infl:det_infl)).
 
 
-% sharing of declension class is done in the macros for lexical entries
-% in cases like `ein' in which we have mixed declension the value from the suffix is ignored
-det_infl_lr lexrule
- Dtr
+overt_det_infl_lr lex_rule
+ (overt_det_stem,
+  Dtr)
 **>
-(det_infl_lr,
+(overt_det_infl_lr,
  affix:phon:[a_ Suff],
- dtrs:[Dtr])
+ dtr:Dtr)
+morphs
+  X becomes (X,Suff).
+
+poss_infl_lr lex_rule
+ (possessive_stem,
+  Dtr)
+**>
+(poss_infl_lr,
+ affix:phon:[a_ Suff],
+ dtr:Dtr)
 morphs
   X becomes (X,Suff).
 
 
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Ableitungen
+
+% -bar-Adjektive: lesbar, erzählbar, anlachbar
+% Das Objekt mit strukturellem Kasus wird zum Subjekt des Adjektivs, das
+% designierte Argument (Agens) wird nicht realisiert, und es wird eine
+% Modalrelation eingeführt: das lesbare Buch = das Buch, das gelesen werden kann.
+% * zwingbar (verbales erstes Argument), * hilfbar (kein Objekt mit strukturellem Kasus),
+% * habbar, * bekommbar (Hilfsverben)
+% Wie beim zu-Partizip werden die Argumente angehoben: Sie gehören zum Verb
+% und bekommen ihren Kasus im Valenzrahmen des Adjektivs.
+% Bei Partikelverben steht die Partikel am Anfang der ARG-ST und bleibt dort.
+% Die Partikel wird dann von der Partikelregel (particle-verb-lr-hack.pl) vor das
+% flektierte Adjektiv gesetzt: anlachbare.
+% erzählen: [Akk, Dat, Nom] -> erzählbar: [Dat, Akk]
+% anlachen: [an, Akk, Nom]  -> anlachbar: [an, Akk]
+bar_derivation_lr *>
+(% derived_stem & isect_modifier & relational_two_rels_lr
+ synsem:(loc:(cat:(head:adj,
+                   spr:[]),
+              cont:ind:event),
+         nonloc:Nonloc,
+         lex:Lex,
+         trace:Trace),
+ inf_marking:minus,
+ rels:[(pres_ind,
+         arg0:Ind,
+         arg3:ModalLTop),
+        (können_rel, % dürfen_können_müssen_sollen_rel,
+         lbl:ModalLTop,
+         arg0:Ind,
+         %arg1:SubjInd,
+         arg3:VLTop)|Rels],
+ dtr:(stem,
+      synsem:(loc:(cat:(head:(verb,
+                              aux:minus),
+                        da:[@blocked_np_ref]),   % nur Verben mit designiertem Argument
+                   cont:ltop:VLTop),
+              nonloc:Nonloc,
+              lex:Lex,
+              trace:Trace),
+      rels:Rels)).
+
+bar_derivation_lr *>
+( (synsem:loc:cat:arg_st:raise(append(Others,[Obj])),
+   dtr:(@not(particle_verb),
+        synsem:loc:cat:arg_st:[(Obj,
+                                @np_str)|append(Others,[_])]))
+ ;
+  (synsem:loc:cat:arg_st:raise([Particle|append(Others,[Obj])]),
+   dtr:(particle_verb,
+        synsem:loc:cat:arg_st:[Particle,(Obj,
+                                         @np_str)|append(Others,[_])]))).
+
+bar_derivation_lr lex_rule
+  Dtr
+ **>
+( bar_derivation_lr,
+  dtr:Dtr)
+morphs
+  X becomes (X,bar).
+
+
+% Ge-...-e-Nominalisierung: Gelache, Gerenne, Angelache
+% Die Argumente des Verbs werden nicht realisiert. Bei Partikelverben bleibt
+% die Partikel auf der ARG-ST und wird wie bei den Partizipien von der
+% Partikelregel davorgesetzt.
+ge_e_nominalization_lr *>
+(synsem:loc:cont:ind:(num:sg,
+                      gen:neu),
+ inf_marking:minus,
+ infl:(noun_infl,
+       fk:nfk_1,
+       morphophon:gen_e:minus),
+ rels:hd:(repeated_event_rel,
+          arg3:VLTop),
+ dtr:(stem,
+      synsem:loc:(cat:head:(verb,
+                            aux:minus),
+                  cont:ltop:VLTop))).
+
+ge_e_nominalization_lr *>
+( (synsem:loc:cat:arg_st:[_],
+   dtr: @not(particle_verb))
+ ;
+  (synsem:loc:cat:arg_st:[Particle,_],
+   dtr:(particle_verb,
+        synsem:loc:cat:arg_st:[Particle|_]))).
+
+ge_e_nominalization_lr lex_rule
+  Dtr
+ **>
+( ge_e_nominalization_lr,
+  synsem:loc:cat:spr:[arg:loc:cat:head:gen:neu],
+  dtr:Dtr)
+morphs
+  X becomes (ge,X,e).
+
+
+% Umlautstamm für den Plural. Wie bei den Verben wird erst gewählt,
+% wenn die Endung bekannt ist, und nur dann, wenn die Tabellenzeilen
+% verschiedene Stämme verlangen (Vater/Väter: endungslos in beiden Numeri).
+get_irreg_n_stem((Affix,
+                  phon:Phon),Umlaut,IrregStem) if
+  when(Phon=(e_list;ne_list)
+       ,prolog(suffix_stem_choice(noun,Affix,Umlaut,IrregStem))).
+
+noun_get_irreg_stem((num:pl),(a_ Stem),(a_ Stem)) if !,true.
+noun_get_irreg_stem(_,_,(a_ none)) if true.
+
+:- multifile morphology_stem/4.
+morphology_stem(noun,Affix,Umlaut,Selected) :-
+  fs_noun_get_irreg_stem(Affix,Umlaut,Selected),
+  get_type(Selected,a_ Value),(var(Value) -> Value=none ; true).
 
 
 %fun get_irreg_v_stem(-,+,+).

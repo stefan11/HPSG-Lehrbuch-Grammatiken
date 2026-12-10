@@ -489,108 +489,108 @@ ts(293,"der das Buch zu lesende Mann",@root,0,[],[],[],'Kapitel 17: modaler Infi
 ts(294,"der zu lesen zu habende Roman",@root,0,[],[],[],'Kapitel 17: modaler Infinitiv + attributiv').
 ts(295,"der erzählt zu bekommende Roman",@root,0,[],[],[],'Kapitel 17: modaler Infinitiv + attributiv').
 ts(296,"Der den Aufsatz lesende Affe lacht.",@decl,1,[1],[12],[12],'Kapitel 17: modaler Infinitiv + attributiv').
-ts(296,"Der den Aufsatz lesen wollende Affe lacht.",@decl,1,[1],[12],[12],'Kapitel 17: modaler Infinitiv + attributiv').
-ts(297,"Er hat den Aufsatz zu lesen.",@decl,1,[1],[24],[24],'Kapitel 17: modaler Infinitiv + haben').
-ts(298,"Der Mann hat ihm zu helfen.",@decl,1,[1],[46],[36],'Kapitel 17: modaler Infinitiv + haben').
-ts(299,"Der Frau hat zu helfen.",@decl,0,[],[],[],'Kapitel 17: modaler Infinitiv + haben').
-ts(300,"Dem Mann hat zu grauen.",@decl,1,[1],[3],[3],'Kapitel 17: modaler Infinitiv + haben + subjektloses Prädikat').
-ts(301,"Der Aufsatz hat gelesen zu werden.",@decl,1,[1],[31],[31],'Kapitel 17: modaler Infinitiv + haben + Passiv').
-ts(302,"Das Buch wird zu lesen gehabt.",@decl,0,[],[],[],'Kapitel 17: modaler Infinitiv + haben + Passiv').
-ts(303,"Ihm hat geholfen zu werden.",@decl,1,[1],[13],[13],'Kapitel 17: modaler Infinitiv + haben + Passiv + subjektloses Prädikat').
-ts(304,"dass ihm nicht geholfen zu werden ist",@root,0,[],[],[],'Kapitel 17: modaler Infinitiv + haben + Passiv + subjektloses Prädikat').
-ts(305,"Dem Mann gelungen wurde nicht.",@decl,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(297,"Der den Aufsatz lesen wollende Affe lacht.",@decl,1,[1],[12],[12],'Kapitel 17: modaler Infinitiv + attributiv').
+ts(298,"Er hat den Aufsatz zu lesen.",@decl,1,[1],[24],[24],'Kapitel 17: modaler Infinitiv + haben').
+ts(299,"Der Mann hat ihm zu helfen.",@decl,1,[1],[46],[36],'Kapitel 17: modaler Infinitiv + haben').
+ts(300,"Der Frau hat zu helfen.",@decl,0,[],[],[],'Kapitel 17: modaler Infinitiv + haben').
+ts(301,"Dem Mann hat zu grauen.",@decl,1,[1],[3],[3],'Kapitel 17: modaler Infinitiv + haben + subjektloses Prädikat').
+ts(302,"Der Aufsatz hat gelesen zu werden.",@decl,1,[1],[31],[31],'Kapitel 17: modaler Infinitiv + haben + Passiv').
+ts(303,"Das Buch wird zu lesen gehabt.",@decl,0,[],[],[],'Kapitel 17: modaler Infinitiv + haben + Passiv').
+ts(304,"Ihm hat geholfen zu werden.",@decl,1,[1],[13],[13],'Kapitel 17: modaler Infinitiv + haben + Passiv + subjektloses Prädikat').
+ts(305,"dass ihm nicht geholfen zu werden ist",@root,0,[],[],[],'Kapitel 17: modaler Infinitiv + haben + Passiv + subjektloses Prädikat').
+ts(306,"Dem Mann gelungen wurde nicht.",@decl,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 % Realisierung der Passiv-von-Phrase im Aktiv. 
-ts(306,"Sie versucht, von ihr zu schlafen.",@decl,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(307,"Sie versucht, von ihr zu schlafen.",@decl,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
-ts(307,"Aicke scheint von ihm zu schlafen.",@decl,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(308,"Aicke scheint von ihm zu schlafen.",@decl,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 % der zu lesende Aufsatz
-ts(308,"der zu lesen seiende Aufsatz",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(309,"der zu lesen seiende Aufsatz",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 
 %       1A99/MAR.22425 	wir nicht um einen globalen Konsens über die in dieser Ordnung verbindlich zu 	gelten habenden Grundwerte und Prioritäten herum, dem sich alle Staaten verpflichtet fühlen
 %	3 	WPD/ZZZ.01930 	einverstanden, nichts 	auszusetzen habend.
 %	4 	M06/JAN.00578 	und geschirrspülenden Robotern ausgestattet, aber wenn all die nichts mehr zu 	tun habenden Bewohner an den Strand vor ihrer Haustür streben ... Christel Heybrock 
-ts(309,"die den Aufsatz zu lesen habende Frau",@root,1,[],[8],[8],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(310,"die den Aufsatz zu lesen habende Frau",@root,1,[],[8],[8],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 % scheint es nicht im COSMAS zu geben.
 % ? der zu diesem Zeitpunkt bereits gestorben gewesene Mann
 % * Der Mann ist gestorben gewesen.
-% ts(310,"der gestorben gewesene Mann",@root,1,[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+% ts(311,"der gestorben gewesene Mann",@root,1,[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 % NON09/APR.17659 	Aus dem Tank eines in der Anton-Scheiblin-Gasse 	abgestellt gewesenen Lkw sind 50 Liter Dieseltreibstoff gestohlen worden.
 % SOZ09/APR.04976 	Auch wenn der im Spätherbst 	angekündigt gewesene Lance Armstrong (USA) und der Tour-de-France-Sieger Carlos Sastre (Sp)
-ts(311,"die gelesen gewesene Zeitschrift",@root,1,[],[8],[8],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(312,"die gelesen gewesene Zeitschrift",@root,1,[],[8],[8],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 
 % gibt es in COSMAS nur einen false positive
-ts(312,"der gestorben seiende Mann",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(313,"der gestorben seiende Mann",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 % keine Belege in COSMAS
-ts(313,"der geschlagen seiende Mann",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(314,"der geschlagen seiende Mann",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 %	NON09/JUL.04732 	denn das Finale mit den in ekstatischer Copula gefressen werdenden Regenwürmern namens Heinz und Anna durfte einfach nicht der Sc
-ts(314,"die gelesen werdende Zeitschrift",@root,1,[],[10],[10],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(315,"die gelesen werdende Zeitschrift",@root,1,[],[10],[10],'Kapitel 16: Passiv + Voranstellung + PVP').
 
-ts(315,"das die Zeitschrift lesen werdende Kind",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(316,"das die Zeitschrift lesen werdende Kind",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
-ts(316,"das gelesen wordene Buch",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(317,"das gelesen wordene Buch",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 
 
 % belegt in COSMAS
 % 1 	A00/JUL.47575 	Das verstand der 1914-1918 	gesiegt habende Westen auch 1938 noch nicht.
 % 4 	WPD/OOO.03573 	Von ihm gibt es ein Aufsehen 	erregt habendes Werk: "Das Finanzkapital". 
-ts(317,"die den Aufsatz gelesen habende Frau",@root,1,[],[6],[6],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(318,"die den Aufsatz gelesen habende Frau",@root,1,[],[6],[6],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 
 
 
 % Passiv-von-Phrase verlangt, dass DA ein Pronomen ist, aber "er" ist kompatibel.
 % Finite Verben haben leeres DA. -> Modifikation durch von-PP ist ausgeschlossen.
-ts(318,"dass er von dem Mann schläft",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(319,"dass er von dem Mann schläft",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 
 
 % Perfekt mit haben
-ts(319,"Das Kind ist gelacht",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(320,"Das Kind ist gelacht",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 % gelacht ist. Angezapft ist, aber da ist das Objekt implizit
-ts(320,"Gelacht ist.",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(321,"Gelacht ist.",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 
 
 % von-PP modifiziert Adjektiv
-ts(321,"von dem Affen kleinen",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
-ts(322,"kleinen von dem Affen",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(322,"von dem Affen kleinen",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(323,"kleinen von dem Affen",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
-ts(323,"Er hat gestorben.",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
-ts(324,"Er ist das Buch gelesen.",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(324,"Er hat gestorben.",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(325,"Er ist das Buch gelesen.",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
-ts(325,"Des Romans wird gekannt und von dem Kind geliebt",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(326,"Des Romans wird gekannt und von dem Kind geliebt",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 % Extraktion von Adjunkten aus Adjunkten in der NP left-branch condition
-ts(326,"Oft schläft der lachende Affe.",@decl,1,[1],[21],[21],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(327,"Oft schläft der lachende Affe.",@decl,1,[1],[21],[21],'Kapitel 16: Passiv + Voranstellung + PVP').
 
-ts(327,"Der das Buch zu lesen gezwungene Mann lacht.",@decl,1,[1],[44],[43],'Kapitel 16: Passiv + Voranstellung + PVP').
-ts(328,"der das Buch zu lesen versprochene Mann",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
-ts(329,"Der zu lesen versprochene Aufsatz fetzt.",@decl,1,[1],[9],[9],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(328,"Der das Buch zu lesen gezwungene Mann lacht.",@decl,1,[1],[44],[43],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(329,"der das Buch zu lesen versprochene Mann",@root,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
+ts(330,"Der zu lesen versprochene Aufsatz fetzt.",@decl,1,[1],[9],[9],'Kapitel 16: Passiv + Voranstellung + PVP').
 
-ts(330,"geschlafen wird haben werden wollen",@root,0,[],[],[],'Kapitel 16: Passiv + Modelverben').
-ts(331,"von Aicke geschlafen wird haben werden wollen",@root,0,[],[],[],'Kapitel 16: Passiv + Modelverben').
-ts(332,"Geschlafen werden wollen wird von Aicke haben",@root,0,[],[],[],'Kapitel 16: Passiv + Modelverben').
+ts(331,"geschlafen wird haben werden wollen",@root,0,[],[],[],'Kapitel 16: Passiv + Modelverben').
+ts(332,"von Aicke geschlafen wird haben werden wollen",@root,0,[],[],[],'Kapitel 16: Passiv + Modelverben').
+ts(333,"Geschlafen werden wollen wird von Aicke haben",@root,0,[],[],[],'Kapitel 16: Passiv + Modelverben').
 
 % Linearisierungsbedingungen mit Spirits
-ts(333,"Glaubt, dass Aicke lacht, er?",@root,0,[],[],[],'Kapitel 16: Linearisierungsbedingungen mit Spirits').
-ts(334,"Glaubt er, dass Aicke lacht?", @interrog,1,[2],[44],[20],'Kapitel 16: Linearisierungsbedingungen mit Spirits').
+ts(334,"Glaubt, dass Aicke lacht, er?",@root,0,[],[],[],'Kapitel 16: Linearisierungsbedingungen mit Spirits').
+ts(335,"Glaubt er, dass Aicke lacht?", @interrog,1,[2],[44],[20],'Kapitel 16: Linearisierungsbedingungen mit Spirits').
 
-ts(335,"dass gefetzt wurde", @root,0,[],[],[],'Kapitel 16: Linearisierungsbedingungen mit Spirits').
-ts(336,"Von Aicke gefetzt wurde", @root,0,[],[],[],'Kapitel 16: Linearisierungsbedingungen mit Spirits').
+ts(336,"dass gefetzt wurde", @root,0,[],[],[],'Kapitel 16: Linearisierungsbedingungen mit Spirits').
+ts(337,"Von Aicke gefetzt wurde", @root,0,[],[],[],'Kapitel 16: Linearisierungsbedingungen mit Spirits').
 
-ts(337,"dass gefetzt und gearbeitet wurde", @root,0,[],[],[],'Kapitel 16: Koordination und Passiv').
+ts(338,"dass gefetzt und gearbeitet wurde", @root,0,[],[],[],'Kapitel 16: Koordination und Passiv').
 
-ts(338,"Wurde gearbeitet und gelacht?", @interrog,1,[1],[42],[42],'Kapitel 16: Koordination und Passiv').
+ts(339,"Wurde gearbeitet und gelacht?", @interrog,1,[1],[42],[42],'Kapitel 16: Koordination und Passiv').
 
 
 % Von den Kindern wurde getanzt.
@@ -600,42 +600,48 @@ ts(338,"Wurde gearbeitet und gelacht?", @interrog,1,[1],[42],[42],'Kapitel 16: K
 % * dass der aufsatz geschenkt zu bekommen sein wird
 
 % es-expl < XP
-ts(339,"dass zu regnen es beginnt",@root,0,[],[],[],'Kapitel 15: Anhebung und Kontrolle').
+ts(340,"dass zu regnen es beginnt",@root,0,[],[],[],'Kapitel 15: Anhebung und Kontrolle').
 
 
-ts(340,"Er schlägt die Frau vor.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').
-ts(341,"Er lacht los.",@decl,1,[1],[5],[3],'Kapitel 18: Partikelverben').
-ts(342,"Er lacht ihn los.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(343,"Er lacht ihn an.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').
-ts(344,"Er lacht an.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(345,"Er wird an gelacht.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(346,"Er wird angelacht.",@decl,1,[1],[15],[9],'Kapitel 18: Partikelverben').
-ts(347,"Er versucht, ihn an zu lachen.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(348,"Er versucht, ihn anzulachen.",@decl,1,[1],[24],[13],'Kapitel 18: Partikelverben').
-ts(349,"Er anlacht die Frau.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(350,"Er loslacht oft.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(341,"Er schlägt die Frau vor.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').
+ts(342,"Er lacht los.",@decl,1,[1],[5],[3],'Kapitel 18: Partikelverben').
+ts(343,"Er lacht ihn los.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(344,"Er lacht ihn an.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').
+ts(345,"Er lacht an.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(346,"Er wird an gelacht.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(347,"Er wird angelacht.",@decl,1,[1],[15],[9],'Kapitel 18: Partikelverben').
+ts(348,"Er versucht, ihn an zu lachen.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(349,"Er versucht, ihn anzulachen.",@decl,1,[1],[24],[13],'Kapitel 18: Partikelverben').
+ts(350,"Er anlacht die Frau.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(351,"Er loslacht oft.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
 
-ts(351,"Das loslachende Kind fetzt.",@decl,1,[1],[3],[3],'Kapitel 18: Partikelverben').
-ts(352,"Das angelachte  Kind fetzt.",@decl,1,[1],[5],[5],'Kapitel 18: Partikelverben').
-ts(353,"Der das Kind anlachende Affe fetzt.",@decl,1,[1],[3],[3],'Kapitel 18: Partikelverben').
-ts(354,"Der anzulachende Affe fetzt.",@decl,1,[1],[7],[7],'Kapitel 18: Partikelverben').
+ts(352,"Das loslachende Kind fetzt.",@decl,1,[1],[3],[3],'Kapitel 18: Partikelverben').
+ts(353,"Das angelachte  Kind fetzt.",@decl,1,[1],[5],[5],'Kapitel 18: Partikelverben').
+ts(354,"Der das Kind anlachende Affe fetzt.",@decl,1,[1],[3],[3],'Kapitel 18: Partikelverben').
+ts(355,"Der anzulachende Affe fetzt.",@decl,1,[1],[7],[7],'Kapitel 18: Partikelverben').
 
 
-ts(279,"das gelesen habbare Buch",@root,0,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(280,"der das Buch gelesen habbare Mann",@root,0,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(281,"die an lachbare Frau",@root,0,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(282,"die anlachbare Frau",@root,1,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(283,"die angelachte Frau",@root,1,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(284,"das lesbare Buch",@root,1,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(285,"das liestbare Buch",@root,0,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(286,"das liest bar e Buch",@root,0,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(287,"das Angelache",@root,1,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(288,"das Gelachean",@root,0,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(289,"das An gelache",@root,0,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(290,"das gelache An",@root,0,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(291,"das Angelache",@root,1,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(292,"das Herum gerenne",@root,0,_Scopes,_Generated,'Kapitel 19: Morphologie').
-ts(293,"das Herumgerenne",@root,1,_Scopes,_Generated,'Kapitel 19: Morphologie').
+ts(356,"das gelesen habbare Buch",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(357,"der das Buch gelesen habbare Mann",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(358,"die an lachbare Frau",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(359,"die anlachbare Frau",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(360,"die angelachte Frau",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(361,"das lesbare Buch",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(362,"das liestbare Buch",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(363,"das liest bar e Buch",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(364,"das Angelache",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(365,"das Gelachean",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(366,"das An gelache",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(367,"das gelache An",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(368,"das Herum gerenne",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(369,"das Herumgerenne",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(370,"das dem Kind erzählbare Märchen",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(371,"Er kennt das lesbare Buch.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(372,"der lesbare Mann",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(373,"das Gelache",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(374,"des Gelaches",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(375,"die Gelache",@root,0,[],[],[],'Kapitel 19: Morphologie').
+ts(376,"das Gelese",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
 
 
 

@@ -145,7 +145,7 @@ saturated_word *>
 % Die RELS- und HCONS-Liste ist offen, so dass
 % entweder nur die Information über einen Quantor darin
 % enthalten sein kann oder aber noch weitere Relationen und HANDLE-Constraints.
-determiner_word *>
+determiner_le *>
  (%saturated_word Diese Information steht in der signatur
   synsem:loc:cat:head:(det,
                        spec:loc:cont:(ind:Ind,
@@ -171,10 +171,10 @@ determiner(Case,Numerus,Genus,DType) :=
 % Determinators. Das Nomen übernimmt den Wert seines Determinators
 % (det_noun_word), Kopfphrasen mit nominalem Kopf den Wert der Kopftochter
 % (rules.pl). Possessiva haben def_q.
-(determiner_word, rels:hd:def_q)    *> synsem:definiteness:definite.
-(determiner_word, rels:hd:exists_q) *> synsem:definiteness:indefinite.
-(determiner_word, rels:hd:udef_q)   *> synsem:definiteness:indefinite.
-(determiner_word, rels:hd:every_q)  *> synsem:definiteness:universal.
+(determiner_le, rels:hd:def_q)    *> synsem:definiteness:definite.
+(determiner_le, rels:hd:exists_q) *> synsem:definiteness:indefinite.
+(determiner_le, rels:hd:udef_q)   *> synsem:definiteness:indefinite.
+(determiner_le, rels:hd:every_q)  *> synsem:definiteness:universal.
 
 % Genau ein Element in der RELS- und HCONS-Liste.
 % Ließe sich mit rels:tl:e_liste effizienter aufschreiben. Aber weniger lesbar.
@@ -190,12 +190,22 @@ det(Numerus,DType,Quant) :=
 % Determinatoren mit Genus
 det(Case,Numerus,Genus,DType,Quant) :=
 (@determiner(Case,Numerus,Genus,DType),
- overt_determiner,
+ overt_determiner_word,   % Vollform (der, die, das)
  @det(Numerus,DType,Quant)).
 
 % Determinatoren ohne Genus
 det(Case,Numerus,DType,Quant) :=
   @det(Case,Numerus,genus,DType,Quant).
+
+% Flektierbare Artikelwörter: Kasus, Genus und Numerus des Nomens kommen
+% über die Flexionsregel (suffixes.pl). FK: dfk_mixed (ein, mein) oder
+% dfk_strong (jed-, all-).
+det_stem(Numerus,FK,Quant) :=
+ (overt_det_stem,
+  synsem:loc:cat:head:num:Numerus,
+  infl:(det_infl,
+        fk:FK),
+  rels:hd:Quant).
 
 % Sowohl für normale Possessiva als auch für possessive Relativpronomina.
 possessive *>
@@ -219,6 +229,16 @@ simple_possessive *>
   synsem:loc:(cat:head:spec:loc:cont:ltop:NLTop,
               cont:ltop:NLTop)).
  
+
+% Possessivstämme: mein, dein, sein, ihr
+possessive_stem(Person,Numerus,Genus) :=
+ (possessive_stem,
+  synsem:loc:(cat:head:det,
+              cont:ind:(per:Person,
+                        num:Numerus,
+                        gen:Genus)),
+  infl:(det_infl,
+        fk:dfk_mixed)).
 
 possessive(Case,Person,Numerus,Genus,NNumerus,NGenus,DType) :=
  (@determiner(Case,NNumerus,NGenus,DType),
@@ -451,13 +471,13 @@ ltop_lbl_le *>
 
 
 % alle Nomina
-noun_word *>
+noun_le *>
  (%word
   synsem:loc:cat:head:(noun,
                        initial:plus)).
 
 % Nomen mit Determinator
-det_noun_word *>
+det_noun_le *>
 (%noun_word,
   %non_scopal_le
   %relational_arg0_word,  % enthält auch lbl:LTop
@@ -485,29 +505,33 @@ simple_noun *>
   synsem:loc:cat:arg_st:tl:e_list ).
 
 
+% Nominalstämme. Kasus und Numerus kommen über die Flexionsregel.
 % Bei Mädchen, Weib usw. sind SynGenus und SemGenus
 % verschieden.
-noun(Case,SynGenus,SemGenus,Numerus,Relation,Sort) :=
- (simple_noun,
-  synsem:loc:(cat:(head:case:morph_case:Case,
-                   spr:[arg:loc:cat:head:gen:SynGenus]),
-              cont:ind:(num:Numerus,
-                        gen:SemGenus,
+noun(SynGenus,SemGenus,Relation,Sort) :=
+ (simple_noun_stem,
+  synsem:loc:(cat:spr:[arg:loc:cat:head:gen:SynGenus],
+              cont:ind:(gen:SemGenus,
                         sort:Sort)),
+  infl:noun_infl,
   rels:[Relation]).
 
 % Normalerweise sind die Genus-Werte aber gleich.
 % Haus
-noun(Case,Genus,Numerus,Relation) :=
- (@noun(Case,Genus,Genus,Numerus,Relation,anything)).
+noun(Genus,Relation,Sort) :=
+ (@noun(Genus,Genus,Relation,Sort)).
 
-noun(Case,Genus,Numerus,Relation,Sort) :=
- (@noun(Case,Genus,Genus,Numerus,Relation,Sort)).
+noun(Genus,Relation) :=
+ (@noun(Genus,Genus,Relation,anything)).
 
-% Beamter, Verwandter
-adj_noun(Case,Genus,Numerus,DType,Relation,Sort) :=
- (@noun(Case,Genus,Genus,Numerus,Relation,Sort),
-  synsem:loc:cat:spr:[arg:loc:cat:head:dtype:DType]).
+% Beamter, Verwandter: adjektivisch flektiert, nie Neutrum.
+adj_noun(Relation,Sort) :=
+ (simple_noun_stem,
+  synsem:loc:(cat:spr:[arg:loc:cat:head:gen:fem_or_mas],
+              cont:ind:(gen:fem_or_mas,
+                        sort:Sort)),
+  infl:adj_infl,
+  rels:[Relation]).
 
 
 % keine Extraktion des Genitivs, aber Extraktion der PP
@@ -531,11 +555,11 @@ relational_noun *>
   synsem:loc:cat:arg_st:hd:arg:nonloc:rel:[]).
 
 
-relational_noun(Case,Genus,Numerus,Relation,Sort) :=
- (relational_noun,
-  synsem:loc:(cat:head:case:morph_case:Case,
-              cont:ind:(num:Numerus,
-                        gen:Genus)),
+relational_noun(Genus,Relation,Sort) :=
+ (relational_noun_stem,
+  synsem:loc:(cat:spr:[arg:loc:cat:head:gen:Genus],
+              cont:ind:gen:Genus),
+  infl:noun_infl,
   rels:[(Relation,
          arg0:sort:Sort)]).
 

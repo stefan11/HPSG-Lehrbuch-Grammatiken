@@ -128,6 +128,13 @@ relational_two_rels_lr := intro_complex_sign_dtr & arg0_ltop_lbl_le.
 ; Teilt auch morphophonologische Merkmale.
 n_v_infl_lr := infl_lr.
 
+; Flexion von Nomina, adjektivisch flektierten Nomina und Artikelwörtern
+noun_infl_lr     := n_v_infl_lr & cannonical_complex_word & non_relational_lr & det_noun_le.
+adj_noun_infl_lr := infl_lr & cannonical_complex_word & non_relational_lr & det_noun_le.
+det_infl_lr      := infl_lr & cannonical_complex_word & non_relational_lr & saturated_word.
+overt_det_infl_lr := det_infl_lr & overt_determiner.
+poss_infl_lr      := det_infl_lr & simple_possessive.
+
 prd_adj_infl_lr  :< infl_lr.
 
 attr_adj_infl_lr := infl_lr & non_relational_lr & spr_saturated_le & cannonical_complex_word.
@@ -180,6 +187,12 @@ particle_verb :< sign.
 ; the transparent particle verb takes the semantics of the input verb. The particle adds semantics via its own RELS.
 ; non_relational_lr takes over the CONT from the daughter. But this is wrong for the particle LR since it takes over the CONT from the particle.
 transparent_particle_verb_lr := particle_verb & derived_stem.; & non_relational_lr.
+
+; lesbar: Verbstamm -> Adjektivstamm (Objekt wird Subjekt, Agens blockiert, Modalität)
+bar_derivation_lr := derived_stem & isect_modifier & relational_two_rels_lr.
+
+; Gelache: Verbstamm -> Nominalstamm (wiederholtes Ereignis)
+ge_e_nominalization_lr := derived_stem & det_noun_le & relational_lr.
 
 ; Wörter, die im Lexikon aufgelistet sind.
 
@@ -298,18 +311,28 @@ relational_le  := ltop_lbl_le.
 
 relational_arg0_le := relational_le & arg0_ltop_lbl_le.
 
-determiner_word := saturated_word & simple_word.
+; Für Artikelwörter und Possessiva: gemeinsame Typen für Stämme und Wörter.
+determiner_le := lexical_sign.
 
-determiner := determiner_word & empty_rel_word.
-possessive := determiner_word & overt_le.
+determiner_word := determiner_le & saturated_word & simple_word.
+
+determiner := determiner_le & empty_rel_le.
+possessive := determiner_le & overt_le.
 
 overt_determiner := determiner & overt_le.
-empty_determiner := determiner & empty.
+overt_determiner_word := overt_determiner & determiner_word.   ; der, die, das (Vollformen)
+empty_determiner := determiner & empty & determiner_word.
 
-simple_possessive      := possessive & empty_rel_word.
-possessive_rel_pronoun := possessive & rel_pronoun.
+simple_possessive      := possessive & empty_rel_le.
+possessive_rel_pronoun := possessive & rel_pronoun & determiner_word.
 
-noun_word := overt_le & simple_word.
+; Flektierbare Artikelwörter (ein-, jed-, all-, mein- usw.)
+determiner_stem    := underived_stem.
+overt_det_stem     := overt_determiner & determiner_stem.
+possessive_stem    := simple_possessive & determiner_stem.
+
+noun_le := overt_le.
+noun_word := noun_le & simple_word.
 
 pronoun := saturated_word & overt_le.
 
@@ -333,14 +356,19 @@ non_relational_rel_pronoun := rel_pronoun & non_scopal_non_relational_no_key_le.
 
 nominal_rel_pronoun  := nominal_pronoun & non_relational_rel_pronoun.
 
-; noun with a determiner
-det_noun_word := noun_word & non_scopal_le & relational_arg0_le & empty_rel_word.
+; noun with a determiner (Stämme und flektierte Wörter)
+det_noun_le := noun_le & non_scopal_le & relational_arg0_le & empty_rel_le.
 
 ; noun with a determiner and nothing else.
-simple_noun  := det_noun_word.
+simple_noun  := det_noun_le.
 
 ; noun with a determiner and a genitive NP.
-relational_noun := det_noun_word.
+relational_noun := det_noun_le.
+
+; Nominalstämme
+noun_stem            := underived_stem.
+simple_noun_stem     := simple_noun & noun_stem.
+relational_noun_stem := relational_noun & noun_stem.
 
 ;; Stems
 
@@ -782,6 +810,19 @@ fin_verb_i_suffix := verb_i_suffix & intro_per & intro_num &
 
 ppp_verb_i_suffix := verb_i_suffix.
 
+; Nominalaffixe. DAT_E spiegelt MORPHOPHON|DAT_E, damit es in den
+; Suffixtabellen als Spalte verwendet werden kann.
+intro_dat_e := bot &
+ [ dat_e bool ].
+
+noun_i_suffix := suffix & intro_num & intro_morph_case & intro_morphophon & intro_dat_e.
+
+n_morphophon := morphophon & intro_dat_e &
+ [ gen_e   bool,
+   e_vor_n bool ].
+
+det_i_suffix := suffix & intro_num & intro_gen & intro_morph_case & intro_dtype.
+
 argument := bot & [
   arg      synsem,
   realized bool,
@@ -996,6 +1037,7 @@ versuchen_rel := verbal_arg013_relation.
 ; Es beginnt zu lachen.
 ; Es lacht los.
 beginnen_rel := verbal_arg03_relation.
+herum_rel := verbal_arg03_relation.
 
 
 ; Kopula
@@ -1012,6 +1054,7 @@ fetzen_rel    := verbal_arg01_relation & [
                  passive minus].
 
 lachen_rel    := verbal_arg01_relation.
+rennen_rel    := verbal_arg01_relation.
 
 schlafen_rel  := verbal_arg01_relation.
 
@@ -1132,6 +1175,9 @@ müssen_sollen_rel :< können_müssen_sollen_rel.
 
 dürfen_rel := dürfen_können_müssen_sollen_rel.
 können_rel := können_müssen_rel.
+
+; Gelache, Gerenne: Nominalisierung eines wiederholten Ereignisses
+repeated_event_rel := arg03_relation.
 müssen_rel := können_müssen_rel & müssen_sollen_rel.
 sollen_rel := müssen_sollen_rel.
 wollen_rel := modal_rel. ; & verbal_arg013_relation.
@@ -1343,6 +1389,11 @@ nfk_p   := fk_n.
 nfk_i1  := fk_n.
 nfk_ten := fk_n.
 
+; Flexionsklassen der Artikelwörter: ein, mein (gemischt) und jed-, all- (stark)
+fk_d := fk.
+dfk_mixed  := fk_d.
+dfk_strong := fk_d.
+
 non_strong := fk_v.
 non_weak   := fk_v.
 mixed_or_modal := non_strong & non_weak.
@@ -1359,9 +1410,12 @@ v_strong := non_weak.
 infl := bot & [
   affix_ affix ].
 
-noun_infl := infl & intro_fk & [
+noun_infl := infl & intro_fk & intro_morphophon & [
   umlaut string,
   k_umw  bool ].
+
+det_infl := infl & intro_fk.
+adj_infl := infl & intro_fk.
 
 ; Alle flexionsrelevante Information:
 ; FK ist die FLexionsklasse.

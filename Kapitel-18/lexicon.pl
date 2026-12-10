@@ -39,25 +39,10 @@ den ---> @det(dat,       pl,strong,def_q).
 der ---> @det(gen,       pl,strong,def_q).
 
 
-ein   ---> @det(nom,       sg,mas,       weak,  exists_q).
-ein   ---> @det(nom_or_acc,sg,neu,       weak,  exists_q).
-eine  ---> @det(nom_or_acc,sg,fem,       strong,exists_q).
-einen ---> @det(acc,       sg,mas,       strong,exists_q).
-einem ---> @det(dat,       sg,mas_or_neu,strong,exists_q).
-
-einer ---> @det(gen_or_dat,sg,fem,       strong,exists_q).
-eines ---> @det(gen,       sg,mas_or_neu,strong,exists_q).
-
-
-jede  ---> @det(nom_or_acc,sg,fem,       strong,every_q).
-jedem ---> @det(dat,       sg,mas_or_neu,strong,every_q).
-jeder ---> @det(gen_or_dat,sg,fem,       strong,every_q).
-jeder ---> @det(nom,       sg,mas,       strong,every_q).
-jedes ---> @det(nom_or_acc,sg,neu,       strong,every_q).
-
-alle  ---> @det(nom_or_acc,pl,genus,     strong,every_q).
-allen ---> @det(dat,       pl,genus,     strong,every_q).
-aller ---> @det(gen,       pl,genus,     strong,every_q).
+% Flektierbare Artikelwörter (Endungen in suffixes.pl)
+ein ---> @det_stem(sg,dfk_mixed, exists_q).
+jed ---> @det_stem(sg,dfk_strong,every_q).
+all ---> @det_stem(pl,dfk_strong,every_q).
 
 
 die    ---> @rel_pronoun(nom_or_acc,third,sg,fem).
@@ -77,145 +62,164 @@ dessen ---> @possessive_rel_pronoun(mas_or_neu,sg).
 deren  ---> @possessive_rel_pronoun(fem,sg).
 
 
+% Nominalstämme (Endungen in suffixes.pl, Flexionsklassen nach Old/Kapitel-19)
+
 % Nomina neutr
 
-buch    ---> @noun(nom_or_dat_or_acc,neu,sg,buch_rel,info_bearer).
-buches  ---> @noun(gen,              neu,sg,buch_rel,info_bearer).
-bücher  ---> @noun(nom_or_gen_or_acc,neu,pl,buch_rel,info_bearer).
-büchern ---> @noun(dat,              neu,pl,buch_rel,info_bearer).
+buch     ---> @noun(neu,buch_rel,info_bearer),
+              @pl_stem(a_ büch),
+              @noun_flex_fk(nfk_er),
+              @noun_flex_gen_e(plus),
+              @noun_flex_dat_e(minus).
 
-kind   ---> @noun(nom_or_dat_or_acc,neu,sg,kind_rel,human).
-kindes ---> @noun(gen,              neu,sg,kind_rel,human).
-kinder ---> @noun(nom_or_gen_or_acc,neu,pl,kind_rel,human).
-kindern ---> @noun(dat,             neu,pl,kind_rel,human).
+kind     ---> @noun(neu,kind_rel,human),
+              @noun_flex_fk(nfk_er),
+              @noun_flex_gen_e(plus),
+              @noun_flex_dat_e(minus).
 
+beispiel ---> @noun(neu,beispiel_rel,info_content),
+              @noun_flex_fk(nfk_e1),
+              @noun_flex_gen_e(minus),
+              @noun_flex_dat_e(minus).
 
-beispiel ---> @noun(nom_or_dat_or_acc,neu,sg,beispiel_rel,info_content).
+bild     ---> @relational_noun(neu,bild_rel,info_bearer),
+              @noun_flex_fk(nfk_er),
+              @noun_flex_gen_e(plus),
+              @noun_flex_dat_e(minus).
 
-bild     ---> @relational_noun(nom_or_dat_or_acc,neu,sg,bild_rel,info_bearer).
+einhorn  ---> @noun(neu,einhorn_rel,animal),
+              @pl_stem(a_ einhörn),
+              @noun_flex_fk(nfk_er),
+              @noun_flex_gen_e(minus),
+              @noun_flex_dat_e(minus).
 
-einhorn  ---> @noun(nom_or_dat_or_acc,neu,sg,einhorn_rel,animal).
-einhorns ---> @noun(gen,              neu,sg,einhorn_rel,animal).
+fahrrad  ---> @noun(neu,fahrrad_rel,vehicle),
+              @pl_stem(a_ fahrräd),
+              @noun_flex_fk(nfk_er),
+              @noun_flex_gen_e(minus),
+              @noun_flex_dat_e(minus).
 
-fahrrad  ---> @noun(nom_or_dat_or_acc,neu,sg,fahrrad_rel,vehicle).
-fahrrads ---> @noun(gen,              neu,sg,fahrrad_rel,vehicle).
+lied     ---> @noun(neu,lied_rel,info_content),
+              @noun_flex_fk(nfk_er),
+              @noun_flex_gen_e(plus),
+              @noun_flex_dat_e(minus).
 
-lied    ---> @noun(nom_or_dat_or_acc,neu,sg,lied_rel,info_content).
-liedes  ---> @noun(gen,              neu,sg,lied_rel,info_content).
-lieder  ---> @noun(nom_or_gen_or_acc,neu,pl,lied_rel,info_content).
-liedern ---> @noun(dat,              neu,pl,lied_rel,info_content).
+märchen  ---> @noun(neu,märchen_rel,info_content),
+              @noun_flex_fk(nfk_1),
+              @noun_flex_gen_e(minus).
 
-
-märchen  ---> @noun(nom_or_dat_or_acc,neu,sg,märchen_rel,info_content).
-märchens ---> @noun(gen,              neu,sg,märchen_rel,info_content).
-märchen  ---> @noun(case,             neu,pl,märchen_rel,info_content).
+eis      ---> @noun(neu,eis_rel,substance),
+              synsem:loc:cont:ind:num:sg,
+              @noun_flex_fk(nfk_e1),
+              @noun_flex_gen_e(plus),
+              @noun_flex_dat_e(minus).
 
 % Achtung! Mädchen hat das Genus Neutrum, für Pronomenbindung
 % ist allerdings feminin oder neutrum möglich.
 % Das Mädchen ... Sie/es ...
 
-mädchen  ---> @noun(nom_or_dat_or_acc,neu,  fem_or_neu,sg,mädchen_rel,human).
-mädchens ---> @noun(gen,              neu,  fem_or_neu,sg,mädchen_rel,human).
-mädchen  ---> @noun(case,             genus,fem_or_neu,pl,mädchen_rel,human).
+mädchen  ---> @noun(neu,fem_or_neu,mädchen_rel,human),
+              @noun_flex_fk(nfk_1),
+              @noun_flex_gen_e(minus).
 
 
 % Nomina mask
 
-affe   ---> @noun(nom,              mas,sg,affe_rel,animal).
-affen  ---> @noun(gen_or_dat_or_acc,mas,sg,affe_rel,animal).
-affen  ---> @noun(case,             mas,pl,affe_rel,animal).
+affe        ---> @noun(mas,affe_rel,animal),
+                 @noun_flex_fk(nfk_n2),
+                 @noun_flex_e_vor_n(minus).
 
-aufsatz   ---> @noun(nom_or_dat_or_acc,mas,sg,aufsatz_rel,info_bearer).
-aufsatzes ---> @noun(gen,              mas,sg,aufsatz_rel,info_bearer).
-aufsätze  ---> @noun(nom_or_gen_or_acc,mas,pl,aufsatz_rel,info_bearer).
-aufsätzen ---> @noun(dat,              mas,pl,aufsatz_rel,info_bearer).
+aufsatz     ---> @noun(mas,aufsatz_rel,info_bearer),
+                 @pl_stem(a_ aufsätz),
+                 @noun_flex_fk(nfk_e1),
+                 @noun_flex_gen_e(plus),
+                 @noun_flex_dat_e(minus).
 
-ball   ---> @noun(nom_or_dat_or_acc,mas,sg,ball_rel,thing).
-balls  ---> @noun(gen,              mas,sg,ball_rel,thing).
-bälle  ---> @noun(nom_or_gen_or_acc,mas,pl,ball_rel,thing).
-bällen ---> @noun(dat,              mas,pl,ball_rel,thing).
+ball        ---> @noun(mas,ball_rel,thing),
+                 @pl_stem(a_ bäll),
+                 @noun_flex_fk(nfk_e1),
+                 @noun_flex_gen_e(minus),
+                 @noun_flex_dat_e(minus).
 
-film   ---> @noun(nom_or_dat_or_acc,mas,sg,film_rel,info_bearer).
-films  ---> @noun(gen,              mas,sg,film_rel,info_bearer).
-filme  ---> @noun(nom_or_gen_or_acc,mas,pl,film_rel,info_bearer).
-filmen ---> @noun(dat,              mas,pl,film_rel,info_bearer).
+film        ---> @noun(mas,film_rel,info_bearer),
+                 @noun_flex_fk(nfk_e1),
+                 @noun_flex_gen_e(minus),
+                 @noun_flex_dat_e(minus).
 
-kran    ---> @noun(nom_or_dat_or_acc,mas,sg,kran_rel,instrument).
-kranes  ---> @noun(gen,              mas,sg,kran_rel,instrument).
-kräne   ---> @noun(nom_or_gen_or_acc,mas,pl,kran_rel,instrument).
-kränen  ---> @noun(dat,              neu,pl,kran_rel,instrument).
+kran        ---> @noun(mas,kran_rel,instrument),
+                 @pl_stem(a_ krän),
+                 @noun_flex_fk(nfk_e1),
+                 @noun_flex_gen_e(plus),
+                 @noun_flex_dat_e(minus).
 
-lügner  ---> @noun(nom_or_dat_or_acc,mas,sg,lügner_rel,human).
-lügners ---> @noun(gen,              mas,sg,lügner_rel,human).
-lügner  ---> @noun(nom_or_gen_or_acc,mas,pl,lügner_rel,human).
-lügnern ---> @noun(dat,              neu,pl,lügner_rel,human).
+lügner      ---> @noun(mas,lügner_rel,human),
+                 @noun_flex_fk(nfk_2).
 
+mann        ---> @noun(mas,mann_rel,human),
+                 @pl_stem(a_ männ),
+                 @noun_flex_fk(nfk_er),
+                 @noun_flex_gen_e(plus),
+                 @noun_flex_dat_e(minus).
 
-mann    ---> @noun(nom_or_dat_or_acc,mas,sg,mann_rel,human).
-mannes  ---> @noun(gen,              mas,sg,mann_rel,human).
-männer  ---> @noun(nom_or_gen_or_acc,mas,pl,mann_rel,human).
-männern ---> @noun(dat,              mas,pl,mann_rel,human).
+mitarbeiter ---> @noun(mas,mitarbeiter_rel,human),
+                 @noun_flex_fk(nfk_2).
 
-mitarbeiter  ---> @noun(nom_or_dat_or_acc,mas,sg,mitarbeiter_rel,human).
-mitarbeiters ---> @noun(gen,              mas,sg,mitarbeiter_rel,human).
-mitarbeiter  ---> @noun(nom_or_gen_or_acc,mas,pl,mitarbeiter_rel,human).
-mitarbeitern ---> @noun(dat,              mas,pl,mitarbeiter_rel,human).
+montag      ---> @noun(mas,montag_rel,time),
+                 @noun_flex_fk(nfk_e1),
+                 @noun_flex_gen_e(minus),
+                 @noun_flex_dat_e(minus).
 
-montag   ---> @noun(nom_or_dat_or_acc,mas,sg,montag_rel,time).
-montags  ---> @noun(gen,              mas,sg,montag_rel,time).
-montage  ---> @noun(nom_or_gen_or_acc,mas,pl,montag_rel,time).
-montagen ---> @noun(dat,              mas,pl,montag_rel,time).
+mörder      ---> @noun(mas,mörder_rel,human),
+                 @noun_flex_fk(nfk_2).
 
+roman       ---> @noun(mas,roman_rel,info_bearer),
+                 @noun_flex_fk(nfk_e1),
+                 @noun_flex_gen_e(minus),
+                 @noun_flex_dat_e(minus).
 
-mörder  ---> @noun(nom_or_dat_or_acc,mas,sg,mörder_rel,human).
-mörders ---> @noun(gen,              mas,sg,mörder_rel,human).
-mörder  ---> @noun(nom_or_gen_or_acc,mas,pl,mörder_rel,human).
-mördern ---> @noun(dat,              neu,pl,mörder_rel,human).
+sohn        ---> @noun(mas,sohn_rel),
+                 @pl_stem(a_ söhn),
+                 @noun_flex_fk(nfk_e1),
+                 @noun_flex_gen_e(plus),
+                 @noun_flex_dat_e(minus).
 
-roman   ---> @noun(nom_or_dat_or_acc,mas,sg,roman_rel,info_bearer).
-romans  ---> @noun(gen,              mas,sg,roman_rel,info_bearer).
-romane  ---> @noun(nom_or_gen_or_acc,mas,pl,roman_rel,info_bearer).
-romanen ---> @noun(dat,              mas,pl,roman_rel,info_bearer).
+% Stöcker wie im bisherigen Lexikon (nfk_er).
+stock       ---> @noun(mas,stock_rel,thing),
+                 @pl_stem(a_ stöck),
+                 @noun_flex_fk(nfk_er),
+                 @noun_flex_gen_e(plus),
+                 @noun_flex_dat_e(minus).
 
-sohn    ---> @noun(nom_or_dat_or_acc,mas,sg,sohn_rel).
-sohnes  ---> @noun(gen,              mas,sg,sohn_rel).
-söhne   ---> @noun(nom_or_gen_or_acc,mas,pl,sohn_rel).
-söhnen  ---> @noun(dat,              neu,pl,sohn_rel).
-
-stock    ---> @noun(nom_or_dat_or_acc,mas,sg,stock_rel,thing).
-stockes  ---> @noun(gen,              mas,sg,stock_rel,thing).
-stöcker  ---> @noun(nom_or_gen_or_acc,mas,pl,stock_rel,thing).
-stöckern ---> @noun(dat,              mas,pl,stock_rel,thing).
-
-eis   ---> @noun(nom_or_dat_or_acc,neu,sg,eis_rel,substance).
-eises ---> @noun(gen,              neu,sg,eis_rel,substance).
-
-wagen   ---> @noun(nom_or_dat_or_acc,mas,sg,wagen_rel,vehicle).
-wagens  ---> @noun(gen,              mas,sg,wagen_rel,vehicle).
-wagen   ---> @noun(case,             mas,pl,wagen_rel,vehicle).
+wagen       ---> @noun(mas,wagen_rel,vehicle),
+                 @noun_flex_fk(nfk_1),
+                 @noun_flex_gen_e(minus).
 
 
 % Nomina fem
 
-frau   ---> @noun(case,fem,sg,frau_rel,human).
-frauen ---> @noun(case,fem,pl,frau_rel,human).
+frau         ---> @noun(fem,frau_rel,human),
+                  @noun_flex_fk(nfk_n5),
+                  @noun_flex_e_vor_n(plus).
 
-speisekammer  ---> @noun(case,fem,sg,speisekammer_rel,nongeo_location).
-speisekammern ---> @noun(case,fem,pl,speisekammer_rel,nongeo_location).
+speisekammer ---> @noun(fem,speisekammer_rel,nongeo_location),
+                  @noun_flex_fk(nfk_n5),
+                  @noun_flex_e_vor_n(minus).
 
-tochter  ---> @relational_noun(case,             fem,sg,tochter_rel,human).
-töchter  ---> @relational_noun(nom_or_gen_or_acc,fem,pl,tochter_rel,human).
-töchtern ---> @relational_noun(dat,              fem,pl,tochter_rel,human).
+tochter      ---> @relational_noun(fem,tochter_rel,human),
+                  @pl_stem(a_ töchter),
+                  @noun_flex_fk(nfk_4).
 
-überraschung   ---> @noun(case,fem,sg,überraschung_rel,situation).
-überraschungen ---> @noun(case,fem,pl,überraschung_rel,situation).
+überraschung ---> @noun(fem,überraschung_rel,situation),
+                  @noun_flex_fk(nfk_n5),
+                  @noun_flex_e_vor_n(plus).
 
-wurst   ---> @noun(case,             fem,sg,wurst_rel,food).
-würste  ---> @noun(nom_or_gen_or_acc,fem,pl,wurst_rel,food).
-würsten ---> @noun(dat,              fem,pl,wurst_rel,food).
+wurst        ---> @noun(fem,wurst_rel,food),
+                  @pl_stem(a_ würst),
+                  @noun_flex_fk(nfk_e3).
 
-zeitschrift   ---> @noun(case,fem,sg,zeitschrift_rel,info_bearer).
-zeitschriften ---> @noun(case,fem,pl,zeitschrift_rel,info_bearer).
+zeitschrift  ---> @noun(fem,zeitschrift_rel,info_bearer),
+                  @noun_flex_fk(nfk_n5),
+                  @noun_flex_e_vor_n(plus).
 
 
 % adjektivisch flektierte Nomina
@@ -223,37 +227,13 @@ zeitschriften ---> @noun(case,fem,pl,zeitschrift_rel,info_bearer).
 % außer daß das Genus nie neutrum ist, da Beamte immer mas
 % oder fem sind.
 %
-% Auskommentierte Formen werden nicht gebraucht. Bei Adjektiven sind
-% sie notwendig, da der Artikel wegfallen kann:
+% Die Endungen kommen aus der Tabelle der attributiven Adjektive.
+% Formen ohne Artikel braucht man z.B. in Kopulakonstruktionen:
 %
-% Er rechnet mit frischer Milch.
-%
-% Für den Nominativ & Akkusativ braucht man die Formen aber, da in Kopulakonstruktionen
-% der Artikel wegfallen kann zulässig ist.
-% 
 % Er ist Beamter.
 % Er ließ ihn Beamten werden.
 
-
-beamte ---> @adj_noun(nom_or_acc,fem,        sg,dtype, beamter_rel,human).
-beamte ---> @adj_noun(nom,       mas,        sg,strong,beamter_rel,human).
-beamte ---> @adj_noun(nom_or_acc,fem_or_mas, pl,weak,  beamter_rel,human).
-
-beamten ---> @adj_noun(gen_or_dat,fem_or_mas,sg,strong,beamter_rel,human).
-%beamten ---> @adj_noun(gen,       mas,       sg,weak,  beamter_rel,human).  % nicht gebraucht
-beamten ---> @adj_noun(case,      fem_or_mas,pl,strong,beamter_rel,human).
-beamten ---> @adj_noun(acc,       mas,       sg,dtype, beamter_rel,human).
-beamten ---> @adj_noun(gen,       mas,       pl,weak,  beamter_rel,human).
-beamten ---> @adj_noun(dat,       fem_or_mas,pl,weak,  beamter_rel,human).
-
-%beamtem ---> @adj_noun(dat,       mas,       sg,weak,  beamter_rel,human).  % nicht gebraucht
-
-
-%
-%beamter ---> @noun(gen_or_dat,fem,       sg,weak,  beamter_rel,human).      % nicht gebraucht
-
-beamter ---> @adj_noun(nom,       mas,       sg,weak,  beamter_rel,human).
-beamter ---> @adj_noun(gen,       fem_or_mas,pl,weak,  beamter_rel,human).
+beamt ---> @adj_noun(beamter_rel,human).
 
 
 
@@ -306,65 +286,10 @@ es    ---> expl_pronoun.
 
 % Syntaktische Eigenschaften erst, dann semantische sein = mas, ihr = fem
 
-mein   ---> @possessive(nom,       first, sg,genus,     sg,mas,       weak).
-mein   ---> @possessive(nom_or_acc,first, sg,genus,     sg,neu,       weak).
-meine  ---> @possessive(nom_or_acc,first, sg,genus,     sg,fem,       strong).
-meine  ---> @possessive(nom_or_acc,first, sg,genus,     pl,genus,     strong).
-
-meinen ---> @possessive(acc,       first, sg,genus,     sg,mas,       strong).
-meinen ---> @possessive(dat,       first, sg,genus,     pl,genus,     strong).
-
-meinem ---> @possessive(dat,       first, sg,genus,     sg,mas_or_neu,strong).
-
-meiner ---> @possessive(gen_or_dat,first, sg,genus,     sg,fem,       strong).
-meiner ---> @possessive(gen,       first, sg,genus,     pl,genus,     strong).
-
-meines ---> @possessive(gen,       first, sg,genus,     sg,mas_or_neu,strong).
-
-dein   ---> @possessive(nom,       second,sg,genus,     sg,mas,       weak).
-dein   ---> @possessive(nom_or_acc,second,sg,genus,     sg,neu,       weak).
-deine  ---> @possessive(nom_or_acc,second,sg,genus,     sg,fem,       strong).
-deine  ---> @possessive(nom_or_acc,second,sg,genus,     pl,genus,     strong).
-
-deinen ---> @possessive(acc,       second,sg,genus,     sg,mas,       strong).
-deinen ---> @possessive(dat,       second,sg,genus,     pl,genus,     strong).
-
-deinem ---> @possessive(dat,       second,sg,genus,     sg,mas_or_neu,strong).
-
-deiner ---> @possessive(gen_or_dat,second,sg,genus,     sg,fem,       strong).
-deiner ---> @possessive(gen,       second,sg,genus,     pl,genus,     strong).
-
-deines ---> @possessive(gen,       second, sg,genus,    sg,mas_or_neu,strong).
-
-sein   ---> @possessive(nom,       third, sg,mas_or_neu,sg,mas,       weak).
-sein   ---> @possessive(nom_or_acc,third, sg,mas_or_neu,sg,neu,       weak).
-seine  ---> @possessive(nom_or_acc,third, sg,mas_or_neu,sg,fem,       strong).
-seine  ---> @possessive(nom_or_acc,third, sg,mas_or_neu,pl,genus,     strong).
-
-seinen ---> @possessive(acc,       third, sg,mas_or_neu,sg,mas,       strong).
-seinen ---> @possessive(dat,       third, sg,mas_or_neu,pl,genus,     strong).
-
-seinem ---> @possessive(dat,       third, sg,mas_or_neu,sg,mas_or_neu,strong).
-
-seiner ---> @possessive(gen_or_dat,third, sg,mas_or_neu,sg,fem,       strong).
-seiner ---> @possessive(gen,       third, sg,mas_or_neu,pl,genus,     strong).
-
-seines ---> @possessive(gen,       third, sg,mas_or_neu,sg,mas_or_neu,strong).
-
-ihr   ---> @possessive(nom,       third, sg,fem,sg,mas,       weak).
-ihr   ---> @possessive(nom_or_acc,third, sg,fem,sg,neu,       weak).
-ihre  ---> @possessive(nom_or_acc,third, sg,fem,sg,fem,       strong).
-ihre  ---> @possessive(nom_or_acc,third, sg,fem,pl,genus,     strong).
-
-ihren ---> @possessive(acc,       third, sg,fem,sg,mas,       strong).
-ihren ---> @possessive(dat,       third, sg,fem,pl,genus,     strong).
-
-ihrem ---> @possessive(dat,       third, sg,fem,sg,mas_or_neu,strong).
-
-ihrer ---> @possessive(gen_or_dat,third, sg,fem,sg,fem,       strong).
-ihrer ---> @possessive(gen,       third, sg,fem,pl,genus,     strong).
-
-ihres ---> @possessive(gen,       third, sg,fem,sg,mas_or_neu,strong).
+mein ---> @possessive_stem(first, sg,genus).
+dein ---> @possessive_stem(second,sg,genus).
+sein ---> @possessive_stem(third, sg,mas_or_neu).
+ihr  ---> @possessive_stem(third, sg,fem).
 
 
 aicke ---> @proper_noun(fem_or_mas,(a_ 'Aicke'),human).
@@ -402,6 +327,21 @@ lach    ---> @intrans_verb(lachen_rel,activity,agentive),
             @vflex_pl_n(minus),
             @vflex_em(minus),
             @vflex_bet1(plus).
+
+
+renn   ---> @intrans_verb(rennen_rel,activity,agentive),
+           @past_stem(a_ rann),
+           @part_stem(a_ rann),
+            
+           @vflex_fk(mixed),
+           
+           @vflex_ep(minus),
+           @vflex_sm(minus),
+           @vflex_pl_n(minus),
+           @vflex_spe(minus),
+           @vflex_tm(minus),
+           @vflex_em(minus),
+           @vflex_bet1(plus).
 
 
 % schlafen ist ein Grenzfall zwischen Activity und stage-level State. Ich habe Activity gewählt (Imperativ und Progressiv gehen).
@@ -1145,6 +1085,10 @@ los --->
 (subj_less_scopal_modifying_particle,
  rels:[beginnen_rel]).
 
+herum --->
+(subj_less_scopal_modifying_particle,
+ rels:[herum_rel]).
+
 
 vor ---> @non_trans_particle(a_ vor).
 
@@ -1172,6 +1116,10 @@ particle *>
   (phon:[a_ los],
    subj_less_scopal_modifying_particle,
    rels:hd:beginnen_rel)
+ ;
+  (phon:[a_ herum],
+   subj_less_scopal_modifying_particle,
+   rels:hd:herum_rel)
  ;
    (phon:[a_ vor],
     @non_trans_particle(a_ vor))).

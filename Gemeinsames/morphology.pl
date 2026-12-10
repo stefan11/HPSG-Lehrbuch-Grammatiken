@@ -2,7 +2,7 @@
 % Generic correlated inflection tables and stem selection.
 % Grammar data: suffix_table(Kind,Name,Fields,Description,Rows).
 % Grammar callback: morphology_stem(Affix,Stems,Selected).
-:- multifile (fun)/1, (if)/2, suffix_table/5, morphology_stem/3.
+:- multifile (fun)/1, (if)/2, suffix_table/5, morphology_stem/3, morphology_stem/4.
 
 fun suffix_choices(-,+).
 suffix_choices(Affix,Key) if prolog(suffix_choices_native(Affix,Key)).
@@ -65,11 +65,16 @@ suffix_wait_condition([C|Cs],(C;Rest)) :- suffix_wait_condition(Cs,Rest).
 % Test the old stem rules only on complete table rows. A common stem does not
 % force an unnecessary choice of agreement or mood. Different stems stay apart.
 suffix_stem_choice(Affix,VStems,Stem) :-
+  suffix_stem_choice(fin,Affix,VStems,Stem).
+
+% Kind selects the tables (fin, noun). The callback for fin is
+% morphology_stem/3, for other kinds morphology_stem(Kind,Affix,Stems,Selected).
+suffix_stem_choice(Kind,Affix,VStems,Stem) :-
   findall(S-Fields-Row,
-    (suffix_table(fin,_,Fields,Description,Rows),member(Row,Rows),
+    (suffix_table(Kind,_,Fields,Description,Rows),member(Row,Rows),
      A=Affix,V=VStems,add_to(Description,A),
      suffix_field_nodes(Fields,A,Nodes),suffix_assign_row(Nodes,Row),
-     morphology_stem(A,V,Chosen),get_type(Chosen,a_ S),ground(S)),
+     suffix_kind_stem(Kind,A,V,Chosen),get_type(Chosen,a_ S),ground(S)),
     Found),sort(Found,Choices),Choices=[_|_],
   findall(S,member(S-_-_,Choices),Stems0),sort(Stems0,Stems),
   member(Selected,Stems),
@@ -82,3 +87,6 @@ suffix_assign_row([],[]).
 suffix_assign_row([N|Ns],[T|Ts]) :- add_to(T,N),suffix_assign_row(Ns,Ts).
 suffix_choice_fields(S,[S-F-_|_],F) :- !.
 suffix_choice_fields(S,[_|Xs],F) :- suffix_choice_fields(S,Xs,F).
+
+suffix_kind_stem(fin,A,V,Chosen) :- !, morphology_stem(A,V,Chosen).
+suffix_kind_stem(Kind,A,V,Chosen) :- morphology_stem(Kind,A,V,Chosen).
