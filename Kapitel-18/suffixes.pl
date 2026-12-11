@@ -8,7 +8,7 @@
 % Kind fin participates in stem selection; adj describes adjective endings.
 % Names are references only, not linguistic types.
 :- multifile suffix_table/5, '*>'/2, generator_lexical_type_path/1.
-:- discontiguous '*>'/2.
+:- discontiguous '*>'/2,suffix_table/5.
 
 suffix_table(adj, adj_0, [num,gen,morph_case,dtype], @a_infl_affix([a_ e],  num,genus,case,dtype), [[sg, mas,        nom,        strong],
                                                                                                     [sg, fem,        nom_or_acc, dtype],
@@ -289,5 +289,3 @@ generator_lexical_type_path([affix,temo]).
 generator_lexical_type_path([affix,gen]).
 generator_lexical_type_path([affix,morph_case]).
 generator_lexical_type_path([affix,dtype]).
-generator_lexical_type_path([affix,fk]).
-generator_lexical_type_path([affix,dat_e]).

@@ -289,41 +289,21 @@ quantifiers([udef_q,def_q,some_q,demonstrative_q,proper_q]).
 
 
 % Tree labels retain their projection information and append SLASH categories.
+% The same labels apply to SYNSEM objects in DOMAIN lists.
 grale_abbreviation(
-    synsem:(not(trace:plus),
-            loc:cat:(head:(noun,case:morph_case:Case),
-                     spr:[realized:plus],
-                     comps:([];[realized:plus])),
-            nonloc:slash:Slash),
-    ['NP'(Case),suffixes('/',category,Slash)]).
+    synsem:Synsem,
+    abbreviate(projection,Synsem)).
+
+% DOMAIN elements are shared SYNSEM objects (tags); at_feature_tags shows the
+% labels beside the tags. Projections receive the tree labels,
+% other elements (e.g. the verbal complex) the category of their LOCAL value.
+grale_abbreviation(
+    (synsem,Synsem),
+    at_feature_tags(domain,abbreviate(projection,Synsem))).
 
 grale_abbreviation(
-    synsem:(not(trace:plus),
-            loc:cat:(head:(noun,case:morph_case:Case),
-                     spr:[realized:minus],
-                     comps:([];[realized:plus])),
-            nonloc:slash:Slash),
-    ['\x0305\N'(Case),suffixes('/',category,Slash)]).
-
-grale_abbreviation(
-    synsem:(not(trace:plus),
-            loc:cat:(head:(noun,case:morph_case:Case),
-                     spr:[realized:minus],
-                     comps:[realized:minus]),
-            nonloc:slash:Slash),
-    ['N'(Case),suffixes('/',category,Slash)]).
-
-grale_abbreviation(
-    synsem:(loc:cat:head:(det,case:morph_case:Case),
-            nonloc:slash:Slash),
-    ['Det'(Case),suffixes('/',category,Slash)]).
-
-grale_abbreviation(
-    synsem:(loc:cat:(head:(comp_prep,
-                           pform:PForm),
-                     comps:[realized:plus]),
-            nonloc:slash:Slash),
-    ['PP'(PForm),suffixes('/',category,Slash)]).
+    (synsem,loc:Local,nonloc:slash:Slash),
+    at_feature_tags(domain,[abbreviate(category,Local),suffixes('/',category,Slash)])).
 
 % abbreviate(Group,Node) reuses a named part for a captured feature value.
 % suffixes(Separator,Group,List) appends one abbreviated element at a time.
@@ -344,10 +324,59 @@ grale_abbreviation(
     (local,Local),
     at_feature(slash,abbreviate(category,Local))).
 
+% Projection labels for signs and DOMAIN elements (see above).
+grale_abbreviation_part(projection,
+    (not(trace:plus),
+     loc:cat:(head:(noun,case:morph_case:Case),
+              spr:[realized:plus],
+              comps:([];[realized:plus])),
+     nonloc:slash:Slash),
+    ['NP'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (not(trace:plus),
+     loc:cat:(head:(noun,case:morph_case:Case),
+              spr:[realized:minus],
+              comps:([];[realized:plus])),
+     nonloc:slash:Slash),
+    ['\x0305\N'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (not(trace:plus),
+     loc:cat:(head:(noun,case:morph_case:Case),
+              spr:[realized:minus],
+              comps:[realized:minus]),
+     nonloc:slash:Slash),
+    ['N'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (loc:cat:head:(det,case:morph_case:Case),
+     nonloc:slash:Slash),
+    ['Det'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (loc:cat:(head:(comp_prep,
+                    pform:PForm),
+              comps:[realized:plus]),
+     nonloc:slash:Slash),
+    ['PP'(PForm),suffixes('/',category,Slash)]).
+
 % Reusable abbreviations for LOCAL values in arguments and SLASH lists.
 grale_abbreviation_part(category,
     cat:head:det,
     'Det').
+
+grale_abbreviation_part(category,
+    cat:head:adv,
+    'Adv').
+
+grale_abbreviation_part(category,
+    cat:head:adj,
+    'Adj').
+
+grale_abbreviation_part(category,
+    cat:head:comp,
+    'C').
 
 grale_abbreviation_part(category,
     cat:head:(noun,case:(case_type:str,

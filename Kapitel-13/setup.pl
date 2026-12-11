@@ -208,3 +208,136 @@ generator_candidate_filter(cp_matrix_verb_trace,early,
      type([synsem,loc,cat,head,vform],fin),
      type([synsem,loc,cat,head],verb),
      same_as_input_root([synsem,loc,cont,ind])]).
+
+
+% Display abbreviations (Grale): tree labels, DOMAIN elements, SLASH categories.
+% Labels only inspect existing information; no linguistic constraint changes.
+% Tree labels; the same labels apply to SYNSEM objects in DOMAIN lists.
+grale_abbreviation(
+    synsem:Synsem,
+    abbreviate(projection,Synsem)).
+
+% DOMAIN elements are shared SYNSEM objects (tags); at_feature_tags shows the
+% labels beside the tags. Projections receive the tree labels,
+% other elements (e.g. the verbal complex) the category of their LOCAL value.
+grale_abbreviation(
+    (synsem,Synsem),
+    at_feature_tags(domain,abbreviate(projection,Synsem))).
+
+grale_abbreviation(
+    (synsem,loc:Local,nonloc:slash:Slash),
+    at_feature_tags(domain,[abbreviate(category,Local),suffixes('/',category,Slash)])).
+
+% LOCAL values in SLASH lists.
+grale_abbreviation(
+    (local,Local),
+    at_feature(slash,abbreviate(category,Local))).
+
+% Projection labels for signs and DOMAIN elements.
+grale_abbreviation_part(projection,
+    (not(trace:extraction),
+     loc:cat:(head:(noun,case:morph_case:Case),
+              spr:[]),
+     nonloc:slash:Slash),
+    ['NP'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (not(trace:extraction),
+     loc:cat:(head:(noun,case:morph_case:Case),
+              spr:[_],
+              comps:[]),
+     nonloc:slash:Slash),
+    ['\x0305\N'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (not(trace:extraction),
+     loc:cat:(head:(noun,case:morph_case:Case),
+              spr:[_],
+              comps:ne_list),
+     nonloc:slash:Slash),
+    ['N'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (loc:cat:head:(det,case:morph_case:Case),
+     nonloc:slash:Slash),
+    ['Det'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (loc:cat:(head:(comp_prep,
+                    pform:PForm),
+              comps:[]),
+     nonloc:slash:Slash),
+    ['PP'(PForm),suffixes('/',category,Slash)]).
+
+% Reusable abbreviations for LOCAL values in DOMAIN and SLASH lists.
+grale_abbreviation_part(category,
+    cat:head:det,
+    'Det').
+
+grale_abbreviation_part(category,
+    cat:head:adv,
+    'Adv').
+
+grale_abbreviation_part(category,
+    cat:head:adj,
+    'Adj').
+
+grale_abbreviation_part(category,
+    cat:head:comp,
+    'C').
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:(case_type:str,
+                           morph_case:nom)),
+    'NP'(snom)).
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:(case_type:str,
+                           morph_case:gen)),
+    'NP'(sgen)).
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:(case_type:str,
+                           morph_case:acc)),
+    'NP'(sacc)).
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:(case_type:lex,
+                           morph_case:nom)),
+    'NP'(lnom)).
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:(case_type:lex,
+                           morph_case:gen)),
+    'NP'(lgen)).
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:(case_type:lex,
+                           morph_case:dat)),
+    'NP'(ldat)).
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:(case_type:lex,
+                           morph_case:acc)),
+    'NP'(lacc)).
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:case_type:str),
+    'NP'(str)).
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:morph_case:Case),
+    'NP'(Case)).
+
+grale_abbreviation_part(category,
+    cat:head:(comp_prep,
+              pform:PForm),
+    'PP'(PForm)).
+
+grale_abbreviation_part(category,
+    cat:head:(verb,dsl:local),
+    'VP//V').
+
+grale_abbreviation_part(category,
+    cat:head:vform:VForm,
+    'V'(VForm)).

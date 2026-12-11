@@ -152,3 +152,79 @@ generator_candidate_filter(cp_matrix_verb_trace,early,
      type([loc,cat,head,vform],fin),
      type([loc,cat,head],verb),
      same_as_input_root([loc,cont,ind])]).
+
+
+% Display abbreviations (Grale): tree labels, DOMAIN elements.
+% Labels only inspect existing information; no linguistic constraint changes.
+% DOMAIN elements are the daughters (shared signs). Projections keep their
+% tree label and also show it beside the DOMAIN tags; other elements (e.g. the
+% verbal complex) show the category of their LOCAL value there.
+grale_abbreviation(
+    (sign,Sign),
+    with_tags(domain,abbreviate(projection,Sign))).
+
+grale_abbreviation(
+    (sign,loc:Local),
+    at_feature_tags(domain,[abbreviate(category,Local)])).
+
+% Projection labels for signs and DOMAIN elements.
+grale_abbreviation_part(projection,
+    (loc:cat:(head:(noun,case:Case),
+              spr:[])),
+    ['NP'(Case)]).
+
+grale_abbreviation_part(projection,
+    (loc:cat:(head:(noun,case:Case),
+              spr:[_],
+              comps:[])),
+    ['\x0305\N'(Case)]).
+
+grale_abbreviation_part(projection,
+    (loc:cat:(head:(noun,case:Case),
+              spr:[_],
+              comps:ne_list)),
+    ['N'(Case)]).
+
+grale_abbreviation_part(projection,
+    (loc:cat:head:(det,case:Case)),
+    ['Det'(Case)]).
+
+grale_abbreviation_part(projection,
+    (loc:cat:(head:(comp_prep,
+                    pform:PForm),
+              comps:[])),
+    ['PP'(PForm)]).
+
+% Reusable abbreviations for LOCAL values in DOMAIN lists.
+grale_abbreviation_part(category,
+    cat:head:det,
+    'Det').
+
+grale_abbreviation_part(category,
+    cat:head:adv,
+    'Adv').
+
+grale_abbreviation_part(category,
+    cat:head:adj,
+    'Adj').
+
+grale_abbreviation_part(category,
+    cat:head:comp,
+    'C').
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:Case),
+    'NP'(Case)).
+
+grale_abbreviation_part(category,
+    cat:head:(comp_prep,
+              pform:PForm),
+    'PP'(PForm)).
+
+grale_abbreviation_part(category,
+    cat:head:(verb,dsl:local),
+    'VP//V').
+
+grale_abbreviation_part(category,
+    cat:head:vform:VForm,
+    'V'(VForm)).

@@ -181,3 +181,92 @@ generator_candidate_filter(cp_matrix_verb_trace,early,
      type([loc,cat,head,vform],fin),
      type([loc,cat,head],verb),
      same_as_input_root([loc,cont,ind])]).
+
+
+% Display abbreviations (Grale): tree labels, DOMAIN elements, SLASH categories.
+% Labels only inspect existing information; no linguistic constraint changes.
+% DOMAIN elements are the daughters (shared signs). Projections keep their
+% tree label and also show it beside the DOMAIN tags; other elements (e.g. the
+% verbal complex) show the category of their LOCAL value there.
+grale_abbreviation(
+    (sign,Sign),
+    with_tags(domain,abbreviate(projection,Sign))).
+
+grale_abbreviation(
+    (sign,loc:Local,nonloc:slash:Slash),
+    at_feature_tags(domain,[abbreviate(category,Local),suffixes('/',category,Slash)])).
+
+% LOCAL values in SLASH lists.
+grale_abbreviation(
+    (local,Local),
+    at_feature(slash,abbreviate(category,Local))).
+
+% Projection labels for signs and DOMAIN elements.
+grale_abbreviation_part(projection,
+    (not(trace:extraction),
+     loc:cat:(head:(noun,case:Case),
+              spr:[]),
+     nonloc:slash:Slash),
+    ['NP'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (not(trace:extraction),
+     loc:cat:(head:(noun,case:Case),
+              spr:[_],
+              comps:[]),
+     nonloc:slash:Slash),
+    ['\x0305\N'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (not(trace:extraction),
+     loc:cat:(head:(noun,case:Case),
+              spr:[_],
+              comps:ne_list),
+     nonloc:slash:Slash),
+    ['N'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (loc:cat:head:(det,case:Case),
+     nonloc:slash:Slash),
+    ['Det'(Case),suffixes('/',category,Slash)]).
+
+grale_abbreviation_part(projection,
+    (loc:cat:(head:(comp_prep,
+                    pform:PForm),
+              comps:[]),
+     nonloc:slash:Slash),
+    ['PP'(PForm),suffixes('/',category,Slash)]).
+
+% Reusable abbreviations for LOCAL values in DOMAIN and SLASH lists.
+grale_abbreviation_part(category,
+    cat:head:det,
+    'Det').
+
+grale_abbreviation_part(category,
+    cat:head:adv,
+    'Adv').
+
+grale_abbreviation_part(category,
+    cat:head:adj,
+    'Adj').
+
+grale_abbreviation_part(category,
+    cat:head:comp,
+    'C').
+
+grale_abbreviation_part(category,
+    cat:head:(noun,case:Case),
+    'NP'(Case)).
+
+grale_abbreviation_part(category,
+    cat:head:(comp_prep,
+              pform:PForm),
+    'PP'(PForm)).
+
+grale_abbreviation_part(category,
+    cat:head:(verb,dsl:local),
+    'VP//V').
+
+grale_abbreviation_part(category,
+    cat:head:vform:VForm,
+    'V'(VForm)).
