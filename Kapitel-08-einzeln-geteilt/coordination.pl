@@ -40,18 +40,17 @@ conj_word *>
                                 % nicht kompatibel sein. Ausnahme: Schläft und schläft Aicke? Für
                                 % diesen Fall hilft nur die Ungleichheitsbedingung.
                        trace:minus)]),
-         cont:(Cont,
-               rels:coord_sem(Cont1,Cont2,Cont,HCons),
-               hcons:HCons)).
+         cont:coord_sem(Cont1,Cont2)).
 
 
-fun coord_sem(+,+,+,-,+).
-%coord_sem(Cont1,Cont2,Cont,Rels,HCons)
+fun coord_sem(+,+,-).
+%coord_sem(Cont1,Cont2,Cont)
+% RELS und HCONS sind hier Teil von CONT.
 
-coord_sem((Cont1,ind:Ind1),(Cont2,ind:Ind2),Cont,Rels,HCons) if
+coord_sem((Cont1,ind:Ind1),(Cont2,ind:Ind2),Cont) if
   when((Ind1=(index;event),
         Ind2=(index;event))
-      ,undelayed_coord_sem(Cont1,Cont2,Cont,Rels,HCons)).
+      ,undelayed_coord_sem(Cont1,Cont2,Cont)).
 
 
 % What about scope of the quantifiers in the coordinated NP?
@@ -74,27 +73,26 @@ undelayed_coord_sem((ind:Ind1,
                           Ind2),
                      definiteness:Def2),
           (npro,
-           definiteness:Def),
-         [(%und_rel
-           lbl:ConjHandle, 
-           arg0:(Ind0,
-                 per:third,
-                 num:pl),
-           lindex:Ind1,
-           rindex:Ind2
+           definiteness:Def,
+           rels:[(%und_rel
+                  lbl:ConjHandle, 
+                  arg0:(Ind0,
+                        per:third,
+                        num:pl),
+                  lindex:Ind1,
+                  rindex:Ind2
 % In the case of nouns, it is not the handle of the noun that is plugged in here.          
 %           ,l_handle:LHandle,
 %           r_handle:RHandle
-          ),
-          (udef_q,        
-           lbl:_QHandle,
-           arg0:Ind0,
-           rstr:Restr)          
-          ],
-
-         [(qeq,
-           harg:Restr,
-           larg:ConjHandle)]) if
+                 ),
+                 (udef_q,        
+                  lbl:_QHandle,
+                  arg0:Ind0,
+                  rstr:Restr)          
+                 ],
+           hcons:[(qeq,
+                   harg:Restr,
+                   larg:ConjHandle)])) if
   coord_definiteness(Def1,Def2,Def).
 
 % koordinierte Ereignisse
@@ -102,17 +100,17 @@ undelayed_coord_sem((ind:Ind1,
                      ltop:LHandle),
                     (ind:(event,
                           Ind2),
-                     ltop:RHandle),_Cont,
-         [(%und_rel,
-           %lbl:ConjHandle, % Label und Index werden durch conj_word über Vererbung geteilt.
-           arg0:(%Ind0,
-                 event),
-           lindex:Ind1,
-           rindex:Ind2,
-           lhandle:LHandle,
-           rhandle:RHandle)
-          ],
-         []) if true.
+                     ltop:RHandle),
+          (rels:[(%und_rel,
+                  %lbl:ConjHandle, % Label und Index werden durch conj_word über Vererbung geteilt.
+                  arg0:(%Ind0,
+                        event),
+                  lindex:Ind1,
+                  rindex:Ind2,
+                  lhandle:LHandle,
+                  rhandle:RHandle)
+                 ],
+           hcons:[])) if true.
 
 
 % Definitheit koordinierter NPs (coord_phrase unten).
