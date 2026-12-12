@@ -10,7 +10,8 @@
 
 none_or_sign := bot.
 
-none := none_or_sign & none_or_local.
+; none ist auch ein möglicher KEY-Wert (Elemente ohne eigene Relation).
+none := none_or_sign & none_or_local & relation.
 
 sign := none_or_sign & [
  phon list,
@@ -41,12 +42,31 @@ cat := bot & [
   arg_st list ].
 
 
+; KEY ist die Relation, die das lexikalische Element beiträgt (die erste
+; Relation in RELS), oder none für Elemente ohne eigene Relation. Kopfphrasen
+; teilen KEY mit der Kopftochter (syntax.pl). KEY wird von den LP-Regeln für
+; "nicht" und "oft" gebraucht (linearization-constraints.pl).
 mrs := bot & [
   gtop handle,
   ltop handle,
   ind  event_or_index,
+  key  relation,
   rels  list,
   hcons list ].
+
+; Nominale CONT-Werte nach Pollard & Sag (1994: 254): nom-obj mit den
+; Untertypen pron (ana: refl, recp; ppro) und npro. DEFINITENESS
+; (Definitheit für LP-Regeln) ist nur für nominale Objekte angemessen.
+; Gesetzt in le_macros.pl, in Kopfphrasen projiziert (syntax.pl).
+nom_obj := mrs & [
+  ind          index,
+  definiteness definiteness ].
+pron := nom_obj.
+ana  := pron.
+refl := ana.
+recp := ana.
+ppro := pron.
+npro := nom_obj.
 
 ; phrases and the verb_initial_rule The principles of RELS and HCONS computation hold for phrases
 ; but not for verb_initial_rule, since RELS and HCONS are threaded through the verb trace.
@@ -344,7 +364,8 @@ named_rel := arg0_relation & [
 
 
 morgen_rel := arg1_relation.
-oft_rel    := arg1_relation.
+frequency_rel := arg1_relation. ; für die LP-Regel 'pronoun < oft'
+oft_rel    := frequency_rel.
 
 quant_rel := arg0_relation & [
   rstr handle,
@@ -524,6 +545,15 @@ vm := minus_or_vm.
 ; unifizieren mit diesen Typen statt Disjunktionen über weight.
 ; Weitere Bereiche: neue Obertypen über den Blatttypen; feinere Blatttypen
 ; erfordern eine Anpassung von weights_class_type/2.
+
+; Definitheit einer NP für LP-Regeln. Sie ist ein Merkmal nominaler CONT-Werte
+; (nom_obj), nicht des Index (Koindizierung: ein Affe ... er) und nicht von HEAD
+; (Koordination teilt HEAD: einen Film und den Roman). Gesetzt in le_macros.pl.
+definiteness := bot.
+definite := definiteness.       ; def_q, Personalpronomen, Eigennamen
+indefinite := definiteness.     ; exists_q, udef_q
+universal := definiteness.      ; every_q
+mixed_definiteness := definiteness. ; Koordination aus Konjunkten verschiedener Definitheit (coordination.pl)
 
 wclass := bot.
 weight_0 := wclass.          ; leere Elemente

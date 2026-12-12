@@ -399,14 +399,14 @@ lp_rule('pronoun < nicht',
 % Claude, 03.12.: Satznegation steht hinter definiten und gegebenen Argumenten.
 % Eine definite NP nach "nicht" ergibt Konstituentennegation (Kontrastakzent,
 % sondern-Fortsetzung). Pronomen bestraft schon 'pronoun < nicht'.
-% Definitheit: SYNSEM:DEFINITENESS (signature.tdl, le_macros.pl).
+% Definitheit: LOC:CONT:DEFINITENESS (nom_obj, signature.tdl, le_macros.pl).
 %   ?* er gibt nicht dem Affen den Stock oft
 %      er gibt dem Affen den Stock nicht oft
 % Fit an der Neubewertung vom 03.12. (alle 69 Sätze 80-100): schon eine Verletzung
 % muss über das Budget, also 101.
 lp_rule('definite NP < nicht',
-        (loc:cat:head:noun,
-         definiteness:definite,
+        (loc:(cat:head:noun,
+              cont:definiteness:definite),
          wclass:nonshort),
         loc:cont:key:nicht_rel,
         [apply(generation),penalty(101)]).

@@ -102,8 +102,44 @@ headed_phrase *>
 */
 
 headed_phrase *>
-   (synsem:loc:cont:ind:Ind,
-    head_dtr:synsem:loc:cont:ind:Ind).
+   (synsem:loc:cont:(ind:Ind,
+                     key:Key),
+    head_dtr:synsem:loc:cont:(ind:Ind,
+                              key:Key)).
+
+% DEFINITENESS (Definitheit für LP-Regeln) ist kein Kopfmerkmal: "einen Film
+% und den Roman" teilt HEAD. Es ist ein Merkmal nominaler CONT-Werte (nom_obj,
+% signature.tdl). Kopfphrasen mit nominalem Kopf übernehmen den Wert und den
+% Untertyp (npro, ppro, ...) der Kopftochter; Koordination siehe coordination.pl.
+% Die Antezedenzien prüfen den Kopftyp, der lexikalisch feststeht.
+(headed_phrase,
+ synsem:loc:cat:head:noun) *>
+   (synsem:loc:cont:definiteness:Def,
+    head_dtr:synsem:loc:cont:definiteness:Def).
+
+% In Kopf-Nichtadjunkt-Strukturen sind LTOP, IND und KEY ohnehin mit der
+% Kopftochter identisch (s. u.). Bei nominalem Kopf ist der ganze CONT-Wert
+% identisch, so dass die NP auch den Untertyp (npro, ppro, ...) hat.
+(head_non_adjunct_phrase,
+ synsem:loc:cat:head:noun) *>
+   (synsem:loc:cont:Cont,
+    head_dtr:synsem:loc:cont:Cont).
+
+% Ebenso bei der Konjunktion und ihrem Komplement ([und Y]): Die Konjunktion
+% bestimmt in coord_sem den CONT-Wert der ganzen Koordination (coordination.pl).
+(head_non_adjunct_phrase,
+ synsem:loc:cat:head:coord) *>
+   (synsem:loc:cont:Cont,
+    head_dtr:synsem:loc:cont:Cont).
+
+% In Kopf-Adjunkt-Strukturen kommt LTOP vom Adjunkt, deshalb wird nur der
+% Untertyp übernommen.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:npro) *> synsem:loc:cont:npro.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:pron) *> synsem:loc:cont:pron.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:ana)  *> synsem:loc:cont:ana.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:refl) *> synsem:loc:cont:refl.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:recp) *> synsem:loc:cont:recp.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:ppro) *> synsem:loc:cont:ppro.
 
 % head_complement_phrase, head_specifier_phrase, head_filler_phrase
 head_non_adjunct_phrase *>

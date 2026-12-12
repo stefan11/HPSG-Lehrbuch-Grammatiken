@@ -39,7 +39,6 @@ synsem := none_or_synsem & [
  phrase bool,
  v2     bool,
  wclass wclass, ; Gewichtsklasse, aus weight berechnet (weights.pl)
- definiteness definiteness, ; Definitheit nominaler Projektionen, vom Quantor (le_macros.pl)
  max_   bool].
 
 
@@ -61,6 +60,20 @@ hook := bot & [
   ind        event_or_index,
   key        relation,
   aktionsart aktionsart_or_none ].
+
+; Nominale CONT-Werte nach Pollard & Sag (1994: 254): nom-obj mit den
+; Untertypen pron (ana: refl, recp; ppro) und npro. DEFINITENESS
+; (Definitheit für LP-Regeln) ist nur für nominale Objekte angemessen.
+; Gesetzt in le_macros.pl, in Kopfphrasen projiziert (syntax.pl).
+nom_obj := hook & [
+  ind          index,
+  definiteness definiteness ].
+pron := nom_obj.
+ana  := pron.
+refl := ana.
+recp := ana.
+ppro := pron.
+npro := nom_obj.
 
 intro_complex_sign := sign &
  [ dtrs list ].
@@ -1441,9 +1454,9 @@ v_stems := bot & [
 ; unifizieren mit diesen Typen statt Disjunktionen über weight.
 ; Weitere Bereiche: neue Obertypen über den Blatttypen; feinere Blatttypen
 ; erfordern eine Anpassung von weights_class_type/2.
-; Definitheit einer NP für LP-Regeln. Sie hängt an SYNSEM, nicht am Index
-; (Koindizierung: ein Affe ... er) und nicht an HEAD (Koordination teilt HEAD:
-; einen Film und den Roman). Gesetzt in le_macros.pl.
+; Definitheit einer NP für LP-Regeln. Sie ist ein Merkmal nominaler CONT-Werte
+; (nom_obj), nicht des Index (Koindizierung: ein Affe ... er) und nicht von HEAD
+; (Koordination teilt HEAD: einen Film und den Roman). Gesetzt in le_macros.pl.
 definiteness := bot.
 definite := definiteness.       ; def_q, Personalpronomen, Eigennamen
 indefinite := definiteness.     ; exists_q, udef_q, jemand

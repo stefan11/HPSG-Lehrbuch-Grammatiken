@@ -51,11 +51,41 @@ headed_phrase *>
     head_dtr:synsem:loc:cat:da:DA).
 
 % DEFINITENESS (Definitheit für LP-Regeln) ist aus demselben Grund kein Kopfmerkmal:
-% "einen Film und den Roman" teilt HEAD. Kopfphrasen übernehmen den Wert der Kopftochter,
-% Koordination siehe coordination.pl.
-headed_phrase *>
-   (synsem:definiteness:Def,
-    head_dtr:synsem:definiteness:Def).
+% "einen Film und den Roman" teilt HEAD. Es ist ein Merkmal nominaler CONT-Werte
+% (nom_obj, signature.tdl). Kopfphrasen mit nominalem Kopf übernehmen den Wert der
+% Kopftochter; Koordination siehe coordination.pl. Die Antezedenzien prüfen den
+% Kopftyp, der lexikalisch feststeht. Ein Test auf den CONT-Typ bliebe bei
+% verbalen Köpfen verzögert (hook könnte noch nom_obj werden).
+(headed_phrase,
+ synsem:loc:cat:head:noun) *>
+   (synsem:loc:cont:definiteness:Def,
+    head_dtr:synsem:loc:cont:definiteness:Def).
+
+% In Kopf-Nichtadjunkt-Strukturen sind LTOP, IND, KEY und AKTIONSART ohnehin
+% mit der Kopftochter identisch (s. u.). Bei nominalem Kopf ist der ganze
+% CONT-Wert identisch, so dass die NP auch den Untertyp (npro, ppro, ...) hat.
+(head_non_adjunct_phrase,
+ synsem:loc:cat:head:noun) *>
+   (synsem:loc:cont:Cont,
+    head_dtr:synsem:loc:cont:Cont).
+
+% Ebenso bei der Konjunktion und ihrem Komplement ([und Y]): Die Konjunktion
+% bestimmt in coord_sem den CONT-Wert der ganzen Koordination (coordination.pl).
+(head_non_adjunct_phrase,
+ synsem:loc:cat:head:coord) *>
+   (synsem:loc:cont:Cont,
+    head_dtr:synsem:loc:cont:Cont).
+
+% In Kopf-Adjunkt-Strukturen kommen LTOP und AKTIONSART vom Adjunkt, deshalb
+% wird nur der Untertyp übernommen. Jeder nominale CONT-Wert hat einen
+% Untertyp von npro oder pron (le_macros.pl, closure.pl, coordination.pl),
+% so dass keine dieser Implikationen verzögert bleibt.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:npro) *> synsem:loc:cont:npro.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:pron) *> synsem:loc:cont:pron.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:ana)  *> synsem:loc:cont:ana.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:refl) *> synsem:loc:cont:refl.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:recp) *> synsem:loc:cont:recp.
+(head_adjunct_phrase, synsem:loc:cat:head:noun, head_dtr:synsem:loc:cont:ppro) *> synsem:loc:cont:ppro.
 
 % DA ist nur für Verben und adjektivische Partizipien relevant
 head:(noun;adj;prep;comp) *> da:e_list.

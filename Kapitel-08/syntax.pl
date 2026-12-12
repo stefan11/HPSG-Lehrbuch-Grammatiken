@@ -89,8 +89,26 @@ headed_phrase *>
 */
 
 headed_phrase *>
-   (loc:cont:ind:Ind,
-    head_dtr:loc:cont:ind:Ind).
+   (loc:cont:(ind:Ind,
+              key:Key),
+    head_dtr:loc:cont:(ind:Ind,
+                       key:Key)).
+
+% DEFINITENESS (Definitheit für LP-Regeln) ist kein Kopfmerkmal: "einen Film
+% und den Roman" teilt HEAD. Es ist ein Merkmal nominaler CONT-Werte (nom_obj,
+% signature.tdl). Kopfphrasen mit nominalem Kopf übernehmen den Wert und den
+% Untertyp (npro, ppro, ...) der Kopftochter; Koordination siehe coordination.pl.
+% Die Antezedenzien prüfen den Kopftyp, der lexikalisch feststeht.
+(headed_phrase,
+ loc:cat:head:noun) *>
+   (loc:cont:definiteness:Def,
+    head_dtr:loc:cont:definiteness:Def).
+(headed_phrase, loc:cat:head:noun, head_dtr:loc:cont:npro) *> loc:cont:npro.
+(headed_phrase, loc:cat:head:noun, head_dtr:loc:cont:pron) *> loc:cont:pron.
+(headed_phrase, loc:cat:head:noun, head_dtr:loc:cont:ana)  *> loc:cont:ana.
+(headed_phrase, loc:cat:head:noun, head_dtr:loc:cont:refl) *> loc:cont:refl.
+(headed_phrase, loc:cat:head:noun, head_dtr:loc:cont:recp) *> loc:cont:recp.
+(headed_phrase, loc:cat:head:noun, head_dtr:loc:cont:ppro) *> loc:cont:ppro.
 
 % head_complement_phrase, head_specifier_phrase
 head_non_adjunct_phrase *>
@@ -168,12 +186,12 @@ verb_initial_rule *>
  head_dtr:(word,
            phon:ne_list)) *> head_dtr:loc:cat:head:dsl:none.
 
-/*
+
 % * Gibt der affe lacht und dem kind den stock?
 % * Kennt der Affe lacht und den Stock?
 (headed_phrase,
  head_dtr:coord_phrase) *> head_dtr:loc:cat:head:dsl:none.
-*/
+
 
 % Da coord_phrase nicht Untertyp von headed_phrase ist,
 % ist der PHRASE-Wert unterspezifiziert.

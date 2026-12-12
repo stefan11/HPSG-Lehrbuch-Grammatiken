@@ -953,15 +953,18 @@ morphs
 % Das Objekt mit strukturellem Kasus wird zum Subjekt des Adjektivs, das
 % designierte Argument (Agens) wird nicht realisiert, und es wird eine
 % Modalrelation eingeführt: das lesbare Buch = das Buch, das gelesen werden kann.
-% * zwingbar (verbales erstes Argument), * hilfbar (kein Objekt mit strukturellem Kasus),
+%
+% * zwingbar (verbales erstes Argument), * helfbar (kein Objekt mit strukturellem Kasus),
 % * habbar, * bekommbar (Hilfsverben)
+%
 % Wie beim zu-Partizip werden die Argumente angehoben: Sie gehören zum Verb
 % und bekommen ihren Kasus im Valenzrahmen des Adjektivs.
 % Bei Partikelverben steht die Partikel am Anfang der ARG-ST und bleibt dort.
 % Die Partikel wird dann von der Partikelregel (particle-verb-lr-hack.pl) vor das
 % flektierte Adjektiv gesetzt: anlachbare.
+%
 % erzählen: [Akk, Dat, Nom] -> erzählbar: [Dat, Akk]
-% anlachen: [an, Akk, Nom]  -> anlachbar: [an, Akk]
+% anlachen: [an, Akk, Nom]  -> anlachbar: [an,  Akk]
 bar_derivation_lr *>
 (% derived_stem & isect_modifier & relational_two_rels_lr
  synsem:(loc:(cat:(head:adj,
@@ -989,6 +992,7 @@ bar_derivation_lr *>
               trace:Trace),
       rels:Rels)).
 
+/*
 bar_derivation_lr *>
 ( (synsem:loc:cat:arg_st:raise(append(Others,[Obj])),
    dtr:(@not(particle_verb),
@@ -999,6 +1003,14 @@ bar_derivation_lr *>
    dtr:(particle_verb,
         synsem:loc:cat:arg_st:[Particle,(Obj,
                                          @np_str)|append(Others,[_])]))).
+*/
+
+bar_derivation_lr *>
+ (synsem:loc:cat:arg_st:raise(append(Rest2,append(Rest1,[Obj]))),   % eigentlich muss in der Adjektiv-LR das Subjekt gesucht werden
+  dtr:synsem:loc:cat:(da:DA,
+                      arg_st:append(Rest2,[(Obj,
+                                            @np_str)|append(Rest1,DA)]))).
+
 
 bar_derivation_lr lex_rule
   Dtr

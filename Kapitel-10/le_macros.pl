@@ -102,6 +102,15 @@ simple_possessive *>
   loc:(cat:head:spec:loc:cont:ltop:NLTop,
        cont:ltop:NLTop)).
  
+% Definitheit (CONT:DEFINITENESS des Nomens) für LP-Regeln, nach dem Quantor
+% des Determinators. Der Determinator legt sie über SPEC im CONT-Wert des
+% Nomens fest, Kopfphrasen mit nominalem Kopf übernehmen den Wert der
+% Kopftochter (syntax.pl). Possessiva haben def_q.
+(determiner_word, rels:hd:def_q)    *> loc:cat:head:spec:loc:cont:definiteness:definite.
+(determiner_word, rels:hd:exists_q) *> loc:cat:head:spec:loc:cont:definiteness:indefinite.
+(determiner_word, rels:hd:udef_q)   *> loc:cat:head:spec:loc:cont:definiteness:indefinite.
+(determiner_word, rels:hd:every_q)  *> loc:cat:head:spec:loc:cont:definiteness:universal.
+
 possessive(Case,NNumerus,NGenus,Person,Numerus,Genus) :=
  (@determiner(Case,NNumerus,NGenus),
   simple_possessive,
@@ -177,12 +186,14 @@ non_scopal_le *>
 non_relational_le *>
   rels:[].
 
-% complement prepositions and some complementizers.
+% complement prepositions and some complementizers: no relation of their own,
+% so KEY none (needed by the LP rules on "nicht"); IND and LTOP come from the argument.
 transparent_head_le *>
  loc:(cat:arg_st:[loc:cont:(ind:Ind,
                             ltop:LTop) ],
       cont:(ind:Ind,
-            ltop:LTop)).
+            ltop:LTop,
+            key:none)).
 
 
 arg0_le *>
@@ -192,6 +203,11 @@ arg0_le *>
 ltop_lbl_le *>
   (loc:cont:ltop:Lbl,
    rels:hd:lbl:Lbl).
+
+% KEY ist die erste Relation.
+ltop_lbl_le *>
+  (loc:cont:key:Key,
+   rels:hd:Key).
 
 % alle Nomina
 noun_word *>
@@ -331,6 +347,14 @@ possessive_rel_pronoun(Genus,Numerus) :=
                 num:Numerus,
                 gen:Genus)).
 
+
+% Nominale CONT-Werte (Pollard & Sag 1994) und Definitheit. Pronomen haben
+% keine eigene Relation (KEY none). KEY von Eigennamen ist die named_rel.
+det_noun_word *> loc:cont:npro.
+pers_pronoun *> loc:cont:(ppro,definiteness:definite,key:none).
+nominal_rel_pronoun *> loc:cont:(pron,definiteness:definite,key:none).
+proper_noun *> loc:cont:(npro,definiteness:definite).
+proper_noun *> (loc:cont:key:Key,rels:tl:hd:Key).
 
 proper_noun *>
  (%noun_word,

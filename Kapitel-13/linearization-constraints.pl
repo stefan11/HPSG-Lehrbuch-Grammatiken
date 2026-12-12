@@ -2,7 +2,8 @@
 % LP-Regeln für Kapitel 13. Die Domäne kommt aus DOMAIN (syntax.pl, lp-domain-local.pl).
 % Übernommen sind die Regeln aus Kapitel 17, die nur Merkmale benutzen, die es
 % in Kapitel 13 gibt (WCLASS aus weights.pl), mit den Werten aus Kapitel 17.
-% Regeln mit DEFINITENESS, CONT:KEY oder roles(...) fehlen.
+% Die Regeln zu "nicht" und "oft" benutzen CONT:KEY und CONT:DEFINITENESS
+% (signature.tdl, le_macros.pl, syntax.pl). Regeln mit roles(...) fehlen.
 % Die Budgets stehen in soft-constraints.pl.
 
 :- dynamic lp_rule/2.
@@ -122,3 +123,38 @@ lp_rule('pronoun < NP[obl]',
                        case:morph_case:gen_or_dat_or_acc),
          wclass:nonshort),
         [apply(generation),penalty(66)]).
+
+% Pronomen vor Satznegation. "nicht er" geht nur als Konstituentennegation.
+% ?* oft gibt nicht er den stock dem affen
+lp_rule('pronoun < nicht',
+        (loc:cat:head:noun,
+         wclass:short),
+        loc:cont:key:nicht_rel,
+        [apply(generation),penalty(101)]).
+
+% Satznegation steht hinter definiten und gegebenen Argumenten.
+% Eine definite NP nach "nicht" ergibt Konstituentennegation (Kontrastakzent,
+% sondern-Fortsetzung). Pronomen bestraft schon 'pronoun < nicht'.
+%   ?* er gibt nicht dem Affen den Stock oft
+%      er gibt dem Affen den Stock nicht oft
+lp_rule('definite NP < nicht',
+        (loc:(cat:head:noun,
+              cont:definiteness:definite),
+         wclass:nonshort),
+        loc:cont:key:nicht_rel,
+        [apply(generation),penalty(101)]).
+
+% Die Agens-von-PP verhält sich wie ein Subjekt.
+%   ?* den Stock gegeben bekommt der Affe nicht von ihm oft
+lp_rule('von-PP < nicht',
+        loc:cat:head:(prep,pform:von_pform),
+        loc:cont:key:nicht_rel,
+        [apply(generation),penalty(35)]).
+
+% Schwache Pronomen stehen vor Frequenzadverbien (Wackernagel).
+%   ?* den Stock gibt dem Affen nicht oft er
+lp_rule('pronoun < oft',
+        (loc:cat:head:noun,
+         wclass:short),
+        loc:cont:key:frequency_rel,
+        [apply(generation),penalty(44)]).

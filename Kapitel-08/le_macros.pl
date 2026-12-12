@@ -70,6 +70,15 @@ possessive *>
                        arg1:Ind,
                        arg2:Ind2)]))).
 
+% Definitheit (CONT:DEFINITENESS des Nomens) für LP-Regeln, nach dem Quantor
+% des Determinators. Der Determinator legt sie über SPEC im CONT-Wert des
+% Nomens fest, Kopfphrasen mit nominalem Kopf übernehmen den Wert der
+% Kopftochter (syntax.pl). Possessiva haben def_q.
+(determiner_word, loc:cont:rels:hd:def_q)    *> loc:cat:head:spec:loc:cont:definiteness:definite.
+(determiner_word, loc:cont:rels:hd:exists_q) *> loc:cat:head:spec:loc:cont:definiteness:indefinite.
+(determiner_word, loc:cont:rels:hd:udef_q)   *> loc:cat:head:spec:loc:cont:definiteness:indefinite.
+(determiner_word, loc:cont:rels:hd:every_q)  *> loc:cat:head:spec:loc:cont:definiteness:universal.
+
 possessive(Case,NNumerus,NGenus,Person,Numerus,Genus) :=
  (@determiner(Case,NNumerus,NGenus),
   possessive,
@@ -140,12 +149,14 @@ non_scopal_le *>
 non_relational_le *>
   loc:cont:rels:[].
 
-% complement prepositions and some complementizers.
+% complement prepositions and some complementizers: no relation of their own,
+% so KEY none (needed by the LP rules on "nicht"); IND and LTOP come from the argument.
 transparent_head_le *>
  loc:(cat:arg_st:[loc:cont:(ind:Ind,
                             ltop:LTop) ],
       cont:(ind:Ind,
-            ltop:LTop)).
+            ltop:LTop,
+            key:none)).
 
 
 arg0_le *>
@@ -155,6 +166,11 @@ arg0_le *>
 ltop_lbl_le *>
   loc:cont:(ltop:Lbl,
             rels:hd:lbl:Lbl).
+
+% KEY ist die erste Relation.
+ltop_lbl_le *>
+  loc:cont:(key:Key,
+            rels:hd:Key).
 
 % alle Nomina
 noun_word *>
@@ -176,10 +192,11 @@ det_noun_word *>
                                      gen:Genus),
                                spr:[],
                                comps:[])),
-       cont:ind:(               % Der Typ index folgt aus der Anwesneheit der Merkmale per, num, gen
+       cont:(npro,              % Definitheit vom Determinator über SPEC
+             ind:(              % Der Typ index folgt aus der Anwesneheit der Merkmale per, num, gen
                                 per:third,
                                 num:Numerus,
-                                gen:Genus) )).
+                                gen:Genus)) )).
  
 
 % alle einfachen Nomina (ohne Argument)
@@ -246,6 +263,12 @@ pers_pronoun(Case,Person,Numerus,Genus) :=
 
 (pers_pronoun,
  loc:cont:ind:per:second) *> loc:cont:ind:sort:agentive.
+
+% Pronomen haben keine eigene Relation (KEY none).
+pers_pronoun *> loc:cont:(ppro,definiteness:definite,key:none).
+proper_noun *> loc:cont:(npro,definiteness:definite).
+% KEY ist die named_rel (die Relation nach dem Quantor).
+proper_noun *> loc:cont:(key:Key,rels:tl:hd:Key).
 
 proper_noun *>
  (%noun_word,

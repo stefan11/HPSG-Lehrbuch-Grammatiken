@@ -167,14 +167,14 @@ determiner(Case,Numerus,Genus,DType) :=
  synsem:loc:cat:head:(case:morph_case:Case,
                       gen:Genus)).
 
-% Definitheit (SYNSEM:DEFINITENESS) für LP-Regeln, nach dem Quantor des
-% Determinators. Das Nomen übernimmt den Wert seines Determinators
-% (det_noun_word), Kopfphrasen mit nominalem Kopf den Wert der Kopftochter
-% (rules.pl). Possessiva haben def_q.
-(determiner_word, rels:hd:def_q)    *> synsem:definiteness:definite.
-(determiner_word, rels:hd:exists_q) *> synsem:definiteness:indefinite.
-(determiner_word, rels:hd:udef_q)   *> synsem:definiteness:indefinite.
-(determiner_word, rels:hd:every_q)  *> synsem:definiteness:universal.
+% Definitheit (CONT:DEFINITENESS des Nomens) für LP-Regeln, nach dem Quantor
+% des Determinators. Der Determinator legt sie über SPEC im CONT-Wert des
+% Nomens fest, Kopfphrasen mit nominalem Kopf übernehmen den Wert der
+% Kopftochter (syntax.pl). Possessiva haben def_q.
+(determiner_word, rels:hd:def_q)    *> synsem:loc:cat:head:spec:loc:cont:definiteness:definite.
+(determiner_word, rels:hd:exists_q) *> synsem:loc:cat:head:spec:loc:cont:definiteness:indefinite.
+(determiner_word, rels:hd:udef_q)   *> synsem:loc:cat:head:spec:loc:cont:definiteness:indefinite.
+(determiner_word, rels:hd:every_q)  *> synsem:loc:cat:head:spec:loc:cont:definiteness:universal.
 
 % Genau ein Element in der RELS- und HCONS-Liste.
 % Ließe sich mit rels:tl:e_liste effizienter aufschreiben. Aber weniger lesbar.
@@ -429,12 +429,14 @@ non_relational_le *>
 non_scopal_non_relational_no_key_le *>
   synsem:loc:cont:key:none.
 
-% complement prepositions and some complementizers.
+% complement prepositions and some complementizers: no relation of their own,
+% so KEY none (needed by the LP rules on "nicht"); IND and LTOP come from the argument.
 transparent_head_le *>
  synsem:loc:(cat:arg_st:[arg:loc:cont:(ind:Ind,
-                                       ltop:LTop) ],
+                                       ltop:LTop)],
              cont:(ind:Ind,
-                   ltop:LTop)).
+                   ltop:LTop,
+                   key:none)).
 
 
 arg0_le *>
@@ -461,22 +463,21 @@ det_noun_word *>
 (%noun_word,
   %non_scopal_le
   %relational_arg0_word,  % enthält auch lbl:LTop
-  synsem:(definiteness:Def, % vom Determinator, siehe unten
-          loc:(cat:(head:case:Case,
+  synsem:(loc:(cat:(head:case:Case,
                    spr:[_],
                                 % Das letzte Element der ARG-ST-Liste ist der Determinator.
                    arg_st:last((@argument,
-                                arg:(definiteness:Def,
-                                     loc:cat:(head:(det,
+                                arg:(loc:cat:(head:(det,
                                                   case:Case,
                                                   num:Numerus,
                                                   gen:Genus),
                                             spr:[],
                                             comps:[]))))),
-              cont:ind:(        % Der Typ index folgt aus der Anwesneheit der Merkmale per, num, gen
+              cont:(npro,       % Definitheit vom Determinator über SPEC
+                    ind:(       % Der Typ index folgt aus der Anwesneheit der Merkmale per, num, gen
                                 per:third,
                                 num:Numerus,
-                                gen:Genus) ))).
+                                gen:Genus)) ))).
  
 
 % alle einfachen Nomina (ohne Argument)
@@ -565,10 +566,10 @@ pers_pronoun *>
   loc:cont:ind:ref).
 */
 
-pers_pronoun *> synsem:definiteness:definite.
-expl_pronoun *> synsem:definiteness:nonreferential.
-nominal_rel_pronoun *> synsem:definiteness:definite.
-proper_noun *> synsem:definiteness:definite.
+pers_pronoun *> synsem:loc:cont:(ppro,definiteness:definite).
+expl_pronoun *> synsem:loc:cont:(pron,definiteness:nonreferential).
+nominal_rel_pronoun *> synsem:loc:cont:(pron,definiteness:definite).
+proper_noun *> synsem:loc:cont:(npro,definiteness:definite).
 
 pers_pronoun(Case,Person,Numerus,Genus) :=
  (pers_pronoun,
@@ -1917,8 +1918,7 @@ complementizer_word *>
  (%complementizer_like_sign
   synsem:loc:(cat:(head:comp,
                    arg_st:hd:arg:loc:cat:head:dsl:none),
-              cont:(ind:mode:assertion,
-                    key:none))).
+              cont:ind:mode:assertion)).
 
 
 /*

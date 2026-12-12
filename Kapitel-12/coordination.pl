@@ -29,22 +29,20 @@ conj_word *>
     %empty_rel_word
     synsem:loc:(cat:(head:(coord,
                            spec:(loc:(cat:Cat,
-                                      cont:(ltop:LHandle,
-                                            ind:LInd)),
+                                      cont:Cont1),
                                  nonloc:Nonloc,
                                  v2:V2)),
                      spr:[],
                      arg_st:[(loc:(cat:(Cat%,
                                         %head:dsl:none  % auskommentieren bei zyklischer Verbspur.
                                        ),
-                                   cont:(ltop:RHandle,
+                                   cont:Cont2),
                                        % =\=LHandle\), % ohne das loopt Ein Affe nimmt einen Stock und ein Affe lacht.
-                                         ind:RInd)),
                               nonloc:Nonloc,
                               v2:V2,
                               trace:minus)]),
                 cont:Cont),
-     rels:coord_sem(LInd,RInd,LHandle,RHandle,Cont,HCons),
+     rels:coord_sem(Cont1,Cont2,Cont,HCons),
      hcons:HCons).
 
 
@@ -63,13 +61,13 @@ rels:[(lhandle:LH,
 
 */
 
-fun coord_sem(+,+,+,+,+,-,+).
-%coord_sem(Ind1,Ind2,LHandle,RHandle,Cont,Rels,HCons)
+fun coord_sem(+,+,+,-,+).
+%coord_sem(Cont1,Cont2,Cont,Rels,HCons)
 
-coord_sem(Ind1,Ind2,LHandle,RHandle,Cont,Rels,HCons) if
+coord_sem((Cont1,ind:Ind1),(Cont2,ind:Ind2),Cont,Rels,HCons) if
   when((Ind1=(index;event),
         Ind2=(index;event))
-      ,undelayed_coord_sem(Ind1,Ind2,LHandle,RHandle,Cont,Rels,HCons)).
+      ,undelayed_coord_sem(Cont1,Cont2,Cont,Rels,HCons)).
 
 
 % What about scope of the quantifiers in the coordinated NP?
@@ -81,10 +79,20 @@ coord_sem(Ind1,Ind2,LHandle,RHandle,Cont,Rels,HCons) if
 % exists x buch(x) alle studenten exists y Zeitung(y) lesen x+y.
 
 % The nominal case with `and' we get a plural Index
-undelayed_coord_sem(Ind1,(index,
-                          Ind2),_LHandle,_RHandle,
-          (ind:Ind0,
-           ltop:ConjHandle),
+% Koordinierte NPs sind keine Pronomina (npro, Pollard & Sag 1994).
+% Definitheit koordinierter NPs: Gleiche Konjunkte vererben ihren Wert.
+% Verschiedene Konjunkte (auch mit einer schon gemischten Koordination)
+% ergeben mixed_definiteness. Dafür gibt es keine Abfolgeregel;
+% 'definite NP < nicht' gilt nur für rein definite Koordinationen.
+undelayed_coord_sem((ind:Ind1,
+                     definiteness:Def1),
+                    (ind:(index,
+                          Ind2),
+                     definiteness:Def2),
+          (npro,
+           ind:Ind0,
+           ltop:ConjHandle,
+           definiteness:Def),
          [(%und_rel
            lbl:ConjHandle,
            arg0:(Ind0,
@@ -104,10 +112,14 @@ undelayed_coord_sem(Ind1,(index,
 
          [(qeq,
            harg:Restr,
-           larg:ConjHandle)]) if true.
+           larg:ConjHandle)]) if
+  coord_definiteness(Def1,Def2,Def).
 
-undelayed_coord_sem(Ind1,(event,
-                          Ind2),LHandle,RHandle,
+undelayed_coord_sem((ind:Ind1,
+                     ltop:LHandle),
+                    (ind:(event,
+                          Ind2),
+                     ltop:RHandle),
           (ind:Ind0,
            ltop:ConjHandle),
          [(%und_rel,
@@ -121,6 +133,30 @@ undelayed_coord_sem(Ind1,(event,
           ],
          []) if true.
 
+
+
+% Definitheit koordinierter NPs (coord_phrase unten).
+coord_definiteness(Def1,Def2,Def) if
+  when((Def1=(definite;indefinite;universal;mixed_definiteness),
+        Def2=(definite;indefinite;universal;mixed_definiteness)),
+       coord_definiteness_known(Def1,Def2,Def)).
+
+coord_definiteness_known(definite,definite,definite) if true.
+coord_definiteness_known(definite,indefinite,mixed_definiteness) if true.
+coord_definiteness_known(definite,universal,mixed_definiteness) if true.
+coord_definiteness_known(definite,mixed_definiteness,mixed_definiteness) if true.
+coord_definiteness_known(indefinite,definite,mixed_definiteness) if true.
+coord_definiteness_known(indefinite,indefinite,indefinite) if true.
+coord_definiteness_known(indefinite,universal,mixed_definiteness) if true.
+coord_definiteness_known(indefinite,mixed_definiteness,mixed_definiteness) if true.
+coord_definiteness_known(universal,definite,mixed_definiteness) if true.
+coord_definiteness_known(universal,indefinite,mixed_definiteness) if true.
+coord_definiteness_known(universal,universal,universal) if true.
+coord_definiteness_known(universal,mixed_definiteness,mixed_definiteness) if true.
+coord_definiteness_known(mixed_definiteness,definite,mixed_definiteness) if true.
+coord_definiteness_known(mixed_definiteness,indefinite,mixed_definiteness) if true.
+coord_definiteness_known(mixed_definiteness,universal,mixed_definiteness) if true.
+coord_definiteness_known(mixed_definiteness,mixed_definiteness,mixed_definiteness) if true.
 
 
 conj_word(Relation) :=

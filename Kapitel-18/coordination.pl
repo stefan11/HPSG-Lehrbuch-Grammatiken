@@ -87,10 +87,20 @@ coord_sem((Cont1,ind:Ind1),(Cont2,ind:Ind2),Cont,Rels,HCons) if
 % exists x buch(x) alle studenten exists y Zeitung(y) lesen x+y.
 
 % The nominal case with `and' we get a plural Index
-undelayed_coord_sem(ind:Ind1,ind:(index,
-                                  Ind2),
-          (ind:Ind0,
-           ltop:ConjHandle),
+% Koordinierte NPs sind keine Pronomina (npro, Pollard & Sag 1994).
+% Definitheit koordinierter NPs: Gleiche Konjunkte vererben ihren Wert.
+% Verschiedene Konjunkte (auch mit einer schon gemischten Koordination)
+% ergeben mixed_definiteness. Dafür gibt es keine Abfolgeregel;
+% 'definite NP < nicht' gilt nur für rein definite Koordinationen.
+undelayed_coord_sem((ind:Ind1,
+                     definiteness:Def1),
+                    (ind:(index,
+                          Ind2),
+                     definiteness:Def2),
+          (npro,
+           ind:Ind0,
+           ltop:ConjHandle,
+           definiteness:Def),
          [(%und_rel
            lbl:ConjHandle,
            arg0:(Ind0,
@@ -113,7 +123,8 @@ undelayed_coord_sem(ind:Ind1,ind:(index,
 
          [(qeq,
            harg:Restr,
-           larg:ConjHandle)]) if true.
+           larg:ConjHandle)]) if
+  coord_definiteness(Def1,Def2,Def).
 
 % Wait for the first conjunct's KEY before selecting finite coordination.
 % During generation, the event indices can be known before the KEY type.
@@ -227,17 +238,6 @@ coord_phrase *>
                                                comps:Comps2),
                                   realized:plus)]),
                      cont:Cont)]).
-
-% Definitheit koordinierter NPs: Gleiche Konjunkte vererben ihren Wert.
-% Verschiedene Konjunkte (auch mit einer schon gemischten Koordination)
-% ergeben mixed_definiteness. Dafür gibt es keine Abfolgeregel;
-% 'definite NP < nicht' gilt nur für rein definite Koordinationen.
-(coord_phrase,
- synsem:loc:cat:head:noun) *>
-  (synsem:definiteness:Def,
-   dtrs:[synsem:definiteness:Def1,
-         synsem:loc:cat:comps:[arg:definiteness:Def2]])
-  goal coord_definiteness(Def1,Def2,Def).
 
 coord_definiteness(Def1,Def2,Def) if
   when((Def1=(definite;indefinite;universal;nonreferential;mixed_definiteness),
