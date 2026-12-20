@@ -98,9 +98,15 @@ ts(67,"Der Affe nimmt den Stock und lacht.",@decl,1,[1],_Generated,_GeneratedSof
 ts(68,"Ein Affe nimmt einen Stock und das Kind lacht.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
 ts(69,"Ein Affe nimmt einen Stock und lacht das Kind",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
 % Extraktion ist nicht Across-the-board (ATB)
-ts(70,"Dem Mann glaubt Aicke, dass er ein Buch gibt und ein Märchen erzählt.",@decl,1,[8],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(70,"Den Roman glaubt Aicke, dass er kennt und liebt.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
 % Extraktion ist ATB
-ts(71,"Dem Mann glaubt Aicke, dass er ein Buch gibt und dass er ein Märchen erzählt.",@decl,1,[8],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(71,"Den Roman glaubt Aicke, dass er kennt und dass er liebt.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+% Argumentspuren in koordinierten Verbletztprojektionen sind ausgeschlossen, alle Sätze sind eindeutig.
+ts(148,"dass er ihn kennt und liebt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(149,"dass er den Roman kennt und den Mann liebt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(150,"Den Roman kennt er und liebt sie.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(151,"Ihn kennt und liebt er.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(152,"Er kennt und liebt den Roman.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
 % Klaus ist ein Idiot und warum merkt das außer mir niemand?
 
 

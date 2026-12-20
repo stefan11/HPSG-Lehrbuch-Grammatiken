@@ -16,7 +16,9 @@
 :- multifile '*>'/2.
 :- discontiguous '*>'/2.
 :- multifile if/2.
+:- discontiguous if/2.
 :- multifile fun/1.
+:- discontiguous fun/1.
 
 % Koordination von verbalen Projektionen
 
@@ -204,6 +206,29 @@ coord_phrase *>
                           spec:Spec),
                     comps:[]),
                cont:Cont))]).
+
+% Ist ein Argument beider Verben im Vorfeld, könnte die Spur in jedem Konjunkt stehen oder einmal
+% neben der Koordination. Spuren von Argumenten, die gemeinsame Argumente der Koordination sein
+% können, werden in Verbletztprojektionen innerhalb der Konjunkte ausgeschlossen. Damit wird der
+% erste Satz eindeutig. Der zweite ist nicht betroffen, weil die Spuren innerhalb der dass-Sätze sind.
+%
+% Den Roman glaubt Aicke, dass er kennt und liebt.
+% Den Roman glaubt Aicke, dass er kennt und dass er liebt.
+%
+% Die Konjunkte teilen SLASH, also genügt es, das erste zu prüfen. In Kapitel 16 leisten das die Spirits.
+coord_phrase *>
+  dtrs:[Dtr,_] goal no_extracted_arguments(Dtr).
+
+fun no_extracted_arguments(-).
+no_extracted_arguments(Dtr) if
+  when( Dtr=(head_complement_phrase,
+             loc:cat:head:(verb,
+                           initial:minus))
+      , undelayed_no_extracted_arguments(Dtr) ).
+
+undelayed_no_extracted_arguments((head_dtr:HeadDtr,
+                                  non_head_dtrs:[trace:minus])) if
+  no_extracted_arguments(HeadDtr).
 
 x_conj_y rule (coord_phrase,
                   dtrs:[Dtr1,Dtr2])
