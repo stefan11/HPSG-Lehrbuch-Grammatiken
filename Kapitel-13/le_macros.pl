@@ -617,10 +617,9 @@ np_np_np_verb(Per,Num,Relation,Sort1,Sort2,Sort3) :=
 
 % NP- oder dass-Satz-Argument: IND bei Nomina, LTOP bei Sätzen.
 np_or_cp_verb *>
- (rels:[_],
-  synsem:loc:cat:arg_st:[loc:cat:(head:noun_or_comp,
-                                  spr:[],
-                                  comps:[])]).
+ synsem:loc:cat:arg_st:[loc:cat:(head:noun_or_comp,
+                                 spr:[],
+                                 comps:[])].
 
 (np_or_cp_verb,
  synsem:loc:cat:arg_st:hd:loc:cat:head:comp) *>
@@ -637,7 +636,7 @@ np_or_cp_verb(Per,Num,Relation) :=
  (np_or_cp_verb,
   synsem:loc:cat:(head:vform:fin,
                   arg_st:hd:np_or_cp_agreement(Per,Num)),
-  rels:hd:Relation).
+  rels:[Relation]).
 
 fun np_or_cp_agreement(+,+,-).
 np_or_cp_agreement(Per,Num,Arg) if
