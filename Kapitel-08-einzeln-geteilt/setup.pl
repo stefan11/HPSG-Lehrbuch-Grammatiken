@@ -66,6 +66,19 @@ cont_path([loc,cont]).
 liszt_path([loc,cont,rels]).
 hcons_path([loc,cont,hcons]).
 
+% Warnungen für Lexikoneinträge, siehe Kapitel 16.
+:- ale_flag(lexical_valence_checks,_,on).
+
+% RELS und HCONS müssen geschlossen sein, sonst scheitert die Generierung. rels:hd:R legt nur das
+% erste Element fest, rels:[R] die ganze Liste.
+lexical_valence_check([],bot,[loc,cont,rels],closed).
+lexical_valence_check([],bot,[loc,cont,hcons],closed).
+
+% Koordination: Ob es einen Quantor und eine qeq-Beschränkung gibt (NPen) oder nicht (Verben), steht
+% erst fest, wenn die Konjunkte bekannt sind (coord_sem).
+lexical_valence_exception(conj_word,[loc,cont,rels]).
+lexical_valence_exception(conj_word,[loc,cont,hcons]).
+
 outscoped_feat(larg).
 sc_arg_feat(harg).
 scopable_description([@decl,@interrog,@ass_or_imp]).
