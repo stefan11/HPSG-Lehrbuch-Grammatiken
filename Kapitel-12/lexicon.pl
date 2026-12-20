@@ -88,9 +88,7 @@ beispiel ---> @noun(nom_or_dat_or_acc,neu,sg,beispiel_rel,info_content).
 
 bild   ---> @relational_noun(nom_or_dat_or_acc,neu,sg,bild_rel,info_bearer).
 
-buch   ---> @noun(nom_or_dat_or_acc,neu,sg,buch_rel,info_bearer).
 
-buches ---> @noun(gen,neu,sg,buch_rel,info_bearer).
 
 einhorn ---> @noun(nom_or_dat_or_acc,neu,sg,einhorn_rel,animal).
 
