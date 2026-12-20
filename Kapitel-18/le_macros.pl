@@ -670,7 +670,8 @@ proper_noun(Genus,Name,Sort) :=
 
 
 particle *>
- synsem:(loc:cat:head:part,
+ synsem:(loc:cat:(head:part,
+                  spr:[]),
          lex:plus % schließt direkte Verwendung als Adjunkt aus
         ).
 
@@ -689,7 +690,7 @@ subj_isect_modifying_particle *>
  (% modifying_particle,
   % isect_v_modifier_word,
   synsem:loc:(cat:(head:(subj:[Subj],
-                         mod:loc:(cat:arg_st:[@np_str],
+                         mod:loc:(cat:arg_st:append(list_of_complex_forming_arguments,[@np_str]),
                                   cont:(ltop:LTop,
                                         ind:Event))),
                    arg_st:[(Subj,
@@ -701,12 +702,24 @@ subj_isect_modifying_particle *>
 % loslachen = beginnen_rel(arg1:h1), h1:lachen(x)
 subj_less_scopal_modifying_particle *>
  (%modifying_particle & scopal_v_modifier_word & saturated_word
-  synsem:loc:(cat:head:mod:loc:cat:arg_st:[@np_str],
+  synsem:loc:(cat:head:(subj:[],
+                        mod:loc:cat:arg_st:append(list_of_complex_forming_arguments,[@np_str])),
               cont:ind:Event),
+  rels:hd:arg0:Event).
+
+% vorvorschlafen = vor_rel(arg3:h1), h1:vor_rel(arg3:h2), h2:schlafen(x)
+% Anders als los und herum verbindet sich vor auch mit mehrstelligen Verben.
+unrestricted_scopal_modifying_particle *>
+ (%modifying_particle & scopal_v_modifier_word & saturated_word
+  synsem:loc:(cat:head:(subj:[],
+                        mod:loc:cont:aktionsart:Aktionsart),
+              cont:(ind:Event,
+                    aktionsart:Aktionsart)),
   rels:hd:arg0:Event).
 
 non_trans_particle *>
   synsem:loc:(cat:head:(mod:none,
+                        subj:[],
                         prd:minus),
               cont:ind:expl).
 

@@ -268,8 +268,9 @@ head_cluster_phrase *> synsem:loc:cat:comps:list_of_arguments. % Extraktionsspur
 
 
 % er ihm müssen mit verbleibendem Verb-Komplement auf der Valenzliste
-(head_complement_phrase,
- synsem:loc:cat:head:initial:minus) *> synsem:loc:cat:comps:list_of_non_complex_forming_arguments.
+% Das gilt auch für kopfinitiale Strukturen: Bei Gerenne ist die Partikel noch unbekannt und die
+% Liste dahinter offen. Könnte man die Partikel überspringen, würde die Analyse nicht terminieren.
+head_complement_phrase *> synsem:loc:cat:comps:list_of_non_complex_forming_arguments.
 
 
 

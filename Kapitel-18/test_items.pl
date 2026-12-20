@@ -603,7 +603,8 @@ ts(339,"Wurde gearbeitet und gelacht?", @interrog,1,[1],[42],[42],'Kapitel 16: K
 ts(340,"dass zu regnen es beginnt",@root,0,[],[],[],'Kapitel 15: Anhebung und Kontrolle').
 
 
-ts(341,"Er schlägt die Frau vor.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').
+% vorschlagen bzw. vor (= im Voraus) + schlagen
+ts(341,"Er schlägt die Frau vor.",@decl,2,[1,1],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
 ts(342,"Er lacht los.",@decl,1,[1],[5],[3],'Kapitel 18: Partikelverben').
 ts(343,"Er lacht ihn los.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
 ts(344,"Er lacht ihn an.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').
@@ -620,6 +621,45 @@ ts(353,"Das angelachte  Kind fetzt.",@decl,1,[1],[5],[5],'Kapitel 18: Partikelve
 ts(354,"Der das Kind anlachende Affe fetzt.",@decl,1,[1],[3],[3],'Kapitel 18: Partikelverben').
 ts(355,"Der anzulachende Affe fetzt.",@decl,1,[1],[7],[7],'Kapitel 18: Partikelverben').
 
+% Iteration von Partikeln: vor kann mit ein-, zwei- und dreistelligen Verben kombiniert werden.
+ts(377,"dass er vorschläft",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(378,"dass er vorvorschläft",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(379,"dass er das Buch vorliest",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(380,"dass er das Buch vorvorliest",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(381,"dass er ihm das Buch vorvorschenkt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(382,"dass das Buch vorvorgelesen wurde",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(383,"dass er vorvorgeschlafen hat",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(384,"Er versucht vorvorzuschlafen.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(385,"der vorschlafende Mann",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(386,"das Vorgeschlafe",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+
+% Verschiedene Partikeln: los, herum und an verlangen ein Verb mit genau einem Argument, das Partikeln enthalten kann.
+ts(387,"dass er vorloslacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(388,"dass er losvorlacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(389,"dass er ihn voranlacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(390,"dass er ihn loslacht",@root,0,[],[],[],'Kapitel 18: Partikelverben').
+
+% Mit einer Partikel ist Verberststellung möglich, mit mehreren nicht, weil die Verbspur nur eine Partikel aufnehmen kann.
+ts(391,"Er schläft vor.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(392,"Er schläft vor vor.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(393,"Heute lacht er vor los.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(394,"dass er vor los lacht",@root,0,[],[],[],'Kapitel 18: Partikelverben').
+
+
+% Im Passiv von ditransitiven Verben steht die Dativ-NP am Ende der ARG-ST. Das Subjekt ist die NP mit
+% strukturellem Kasus davor. Pluralsubjekte zeigen, dass das Verb wirklich mit dem Subjekt kongruiert.
+ts(395,"das ihm geschenkte Buch",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(396,"das ihm zu schenkende Buch",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(397,"der ihm zu lesen erlaubte Aufsatz",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(398,"dass ihm die Aufsätze geschenkt wurden",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(399,"dass ihm die Aufsätze geschenkt wurde",@root,0,[],[],[],'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(400,"dass ihm die Aufsätze geschenkt werden müssen",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(401,"dass ihm die Aufsätze geschenkt werden muss",@root,0,[],[],[],'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(402,"dass ihm die Aufsätze zu lesen erlaubt wurden",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+% Nur inkohärent, die Aufsätze ist Akkusativ:
+ts(403,"dass ihm die Aufsätze zu lesen erlaubt wurde",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(404,"Er versucht, ihm geschenkt zu werden.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+
 
 ts(356,"das gelesen habbare Buch",@root,0,[],[],[],'Kapitel 19: Morphologie').
 ts(357,"der das Buch gelesen habbare Mann",@root,0,[],[],[],'Kapitel 19: Morphologie').
@@ -635,7 +675,7 @@ ts(366,"das An gelache",@root,0,[],[],[],'Kapitel 19: Morphologie').
 ts(367,"das gelache An",@root,0,[],[],[],'Kapitel 19: Morphologie').
 ts(368,"das Herum gerenne",@root,0,[],[],[],'Kapitel 19: Morphologie').
 ts(369,"das Herumgerenne",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(370,"das dem Kind erzählbare Märchen",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(370,"Das dem Kind erzählbare Märchen fetzt.",@decl,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
 ts(371,"Er kennt das lesbare Buch.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
 ts(372,"der lesbare Mann",@root,0,[],[],[],'Kapitel 19: Morphologie').
 ts(373,"das Gelache",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
