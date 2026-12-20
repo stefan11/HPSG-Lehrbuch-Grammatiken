@@ -407,7 +407,7 @@ relational_noun *>
                            loc:cat:head:case:morph_case:gen,
                            nonloc:slash:[])
                          ;@pp(von_pform,dat,Ind2)),_],
-   rels:hd:arg2:Ind2).
+   rels:hd:arg1:Ind2).
 
 % * Der Affe, ein Bild von dessen Kind er kennt lacht.
 % * Der Affe, ein Bild dessen Kindes er kennt lacht.
@@ -597,7 +597,7 @@ np_pp_verb(PForm,Case,Relation,Sort1,Sort2) :=
 subjlos_verb *>
  (%non_scopal_verb_word,
   synsem:loc:cat:arg_st:[ @np(Ind) ],
-  rels:[arg2:Ind]).
+  rels:[arg1:Ind]).
 
 subjlos_verb(Case,Relation) :=
  (subjlos_verb,
@@ -606,7 +606,7 @@ subjlos_verb(Case,Relation) :=
 
 subjlos_verb(Case,Relation,Sort) :=
  (@subjlos_verb(Case,Relation),
-  rels:hd:(arg2:sort:Sort)).
+  rels:hd:(arg1:sort:Sort)).
 
 % regnen
 expl_np_verb *>
@@ -764,10 +764,20 @@ optionally_cluster_forming_le *>
 % HCONS oder direkte Einbettung?
 raising_verb *>
  (%optionally_coherent_verb,
-  synsem:loc:cat:arg_st:hd:loc:(cat:head:dsl:none, % the embedded verb is a real verb not a verb trace. 
-                                cont:ltop:VCont),
-  rels:[arg3:VCont],
+  synsem:loc:cat:arg_st:hd:loc:cat:head:dsl:none, % the embedded verb is a real verb not a verb trace. 
+  rels:[_],
   hcons:[]).
+
+% Anhebungsverben ohne eigenes referentielles Argument: Die eingebettete Proposition ist das erste
+% Argument: scheinen, beginnen, Modalverben, Futur, Perfekt
+scopal_arg1_raising_verb *>
+ (synsem:loc:cat:arg_st:hd:loc:cont:ltop:VCont,
+  rels:[arg1:VCont]).
+
+% AcI-Verben: Das Subjekt ist das erste, die eingebettete Proposition das zweite Argument: sehen, lassen
+scopal_arg2_raising_verb *>
+ (synsem:loc:cat:arg_st:hd:loc:cont:ltop:VCont,
+  rels:[arg2:VCont]).
 
 
 % scheinen, not AcI
@@ -894,14 +904,25 @@ pro :=
  loc:(cat:head:noun,
       cont:ind:index).
 
+% Position der eingebetteten Proposition in der Relation: Die Argumente sind durchnummeriert.
+% Aicke versucht zu lachen.             versuchen_rel(arg1:Aicke, arg2:lachen)
+% Aicke zwingt Conny zu lachen.         zwingen_rel(arg1:Aicke, arg2:Conny, arg3:lachen)
+% Aicke verspricht (Conny), zu lachen.  versprechen_rel(arg1:Aicke, arg2:(Conny), arg3:lachen)
+% Auch wenn das Dativobjekt von versprechen nicht ausgedrückt wird, ist die Proposition ARG3.
+scopal_arg2_control :=
+ (synsem:loc:cat:arg_st:hd:loc:cont:ltop:LTop,
+  rels:hd:arg2:LTop).
+
+scopal_arg3_control :=
+ (synsem:loc:cat:arg_st:hd:loc:cont:ltop:LTop,
+  rels:hd:arg3:LTop).
+
 % Kontrollverben betten den Infinitiv semantisch ein
 % und haben ein Subjekt.
 control_verb *>
   (synsem:loc:cat:arg_st:(ArgSt,
-                          hd:loc:(cat:head:subj:hd: @pro,
-                                  cont:ltop:VLTop)),
-   rels:[(arg1:SubjInd,
-          arg3:VLTop)])
+                          hd:loc:cat:head:subj:hd: @pro),
+   rels:[arg1:SubjInd])
   goal last(ArgSt,@np_str(SubjInd)).
 
 
@@ -914,7 +935,8 @@ subj_control_verb *>
 obj_control_verb *>
   (synsem:loc:cat:arg_st:(hd:loc:cat:head:subj:hd:loc:cont:ind:ObjInd,
                           append(_,[loc:cont:ind:ObjInd,_Subj])),
-   rels:[arg2:ObjInd]).
+   rels:[arg2:ObjInd],
+   @scopal_arg3_control).
 
   
 % versuchen, versprechen
@@ -925,16 +947,25 @@ np_v_subj_zu_inf_control_verb *>
 
 np_v_subj_control_verb(Relation) :=
   (np_v_subj_zu_inf_control_verb,
-   rels:hd:Relation).
+   rels:hd:Relation,
+   @scopal_arg2_control).
 
 np_v_subj_control_verb(Relation,Sort) :=
  (@np_v_subj_control_verb(Relation),
   rels:hd:(arg1:sort:Sort)).
 
+% versprechen ohne Dativobjekt
+np_v_subj_ditrans_control_verb(Relation,Sort) :=
+ (np_v_subj_zu_inf_control_verb,
+  rels:hd:(Relation,
+           arg1:sort:Sort),
+  @scopal_arg3_control).
+
 np_np_v_subj_zu_inf_control_verb *>
   (%zu_inf_control_verb,
    synsem:loc:cat:arg_st:[loc:cat:comps:Comps|append_known_prefix(Comps,[@np(ObjInd),@np_str])],
-   rels:hd:arg2:ObjInd).
+   rels:hd:arg2:ObjInd,
+   @scopal_arg3_control).
 
 
 % ihm versprechen

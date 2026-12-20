@@ -129,7 +129,7 @@ fin_verb_infl_lr *>
   rels:[(%temo,
          lbl:TenseLTop,
          arg0:Event,
-         arg3:LTop)|Rels],
+         arg1:LTop)|Rels],
   hcons:HCons,
   inf_marking:minus,
   dtr:( stem,

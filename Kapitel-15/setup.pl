@@ -278,7 +278,7 @@ generator_lexical_parent_required(
 
 % Distributive Tempus-/Modussemantik bei verbaler Koordination.
 generator_distributive_relation(temo,conjunction_rel).
-generator_distributive_operator(temo,[lbl],[arg0],[arg3]).
+generator_distributive_operator(temo,[lbl],[arg0],[arg1]).
 generator_distributive_conjunction(conjunction_rel,[lbl],[arg0],[[lhandle],[rhandle]],[[lindex],[rindex]]).
 
 % Semantisch leeres Präpositions-zu braucht eine passende PFORM-Selektion.

@@ -705,7 +705,7 @@ woll   ---> @modal_verb(wollen_rel),
            @vflex_bet1(plus).
 
 
-versprech --->  ( @np_v_subj_control_verb(versprechen_rel,human)
+versprech --->  ( @np_v_subj_ditrans_control_verb(versprechen_rel,human)
                ; @np_np_v_subj_control_verb(dat,versprechen_rel,human,agentive)
                ),
               @pres2_stem(a_ versprich),
