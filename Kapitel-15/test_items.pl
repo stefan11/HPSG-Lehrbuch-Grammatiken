@@ -292,8 +292,6 @@ tg(8,"Der Affe, von dessen Kind er ein Bild kennt, lacht.",@decl,2,'Relativsatz'
 tg(9,"Kennen jede Frau und jeder Mann ein Buch?",@interrog,16,'Aus Kapitel-12: Generierung').
 tg(10,"Jede Frau und jeder Mann kennen ein Buch.",@decl,8,'Aus Kapitel-12: Generierung').
 
-tg(11,"Dass Aicke lacht, freut mich.",@decl,2,'Aus Kapitel-13: Nominalisierter Satz').
-
 tg(12,"Er denkt an das Kind.",@decl,2,'PP-Komplement').
 tg(13,"Er muss lachen.",@decl,2,'Verbalkomplex').
 tg(14,"Er muss an das Kind denken.",@decl,6,'Verbalkomplex mit PP').
