@@ -54,12 +54,13 @@ lp_rule('PP < dass-CP',
         loc:cat:head:(comp,cform:dass),
         [apply(generation),penalty(hard)]).
 
-% NP[expl] < XP
+% Expletives es vor verbalen Projektionen. Andere NPen können vor es stehen:
+% dass er es regnen sieht
 % * dass zu regnen es beginnt
-lp_rule('NP[expl] < XP',
+lp_rule('NP[expl] < VP',
         loc:(cat:head:noun,
              cont:ind:expl),
-        loc:cat:head:head,
+        loc:cat:head:verb,
         [apply(both),penalty(hard)]).
 
 % verletzbare LP-Regeln, Verletzungen werden aufsummiert.

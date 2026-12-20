@@ -600,6 +600,9 @@ ts(338,"Wurde gearbeitet und gelacht?", @interrog,1,[1],[42],[42],'Kapitel 16: K
 
 % es-expl < XP
 ts(339,"dass zu regnen es beginnt",@root,0,[],[],[],'Kapitel 15: Anhebung und Kontrolle').
+ts(405,"dass er es regnen sieht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
+% Das Objekt von kennen ist referentiell, also nur eine Lesart
+ts(406,"dass es er kennt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
 
 
 ts(340,"Er schlägt die Frau vor.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').

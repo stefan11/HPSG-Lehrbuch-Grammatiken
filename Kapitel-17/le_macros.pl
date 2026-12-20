@@ -776,7 +776,7 @@ intrans_unacc_verb(Relation,Aktionsart,Sort) :=
 np_pp_verb *> 
  (%non_scopal_intrans_verb,
   %bi_or_more_val_verb, 
-  synsem:loc:cat:arg_st:[ @pp, _ ]).
+  synsem:loc:cat:arg_st:[ @pp(ref), _ ]).
 
 np_pp_verb(PForm,Case,Relation,Aktionsart) :=
  (np_pp_verb,
@@ -826,7 +826,7 @@ bi_or_more_val_verb *>
 % kennen
 strict_trans_verb *>
  (%trans_verb = bi_or_more_val_verb
-  synsem:loc:cat:arg_st:[ @np_str, _ ]).
+  synsem:loc:cat:arg_st:[ @np_str(_Ind), _ ]).
 
 trans_verb(Relation,Aktionsart) :=
  (strict_trans_verb,
