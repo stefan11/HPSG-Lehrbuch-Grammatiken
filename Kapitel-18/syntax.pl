@@ -148,17 +148,34 @@ head_adjunct_phrase *>
                                      comps:Comps,
                                      arg_st:argument_realization(Comps,Spr,Subj)).
 
-% Ohne Subjekt ist die ARG-ST die Verkettung von COMPS und SPR. Mit Subjekt ist das Subjekt die letzte
-% NP mit strukturellem Kasus. Es muss nicht am Ende der ARG-ST stehen: das ihm geschenkte Buch.
+% Das ARP verteilt die Elemente der ARG-ST auf COMPS, SPR und SUBJ. Die einfache Verkettung
+% COMPS + SPR + SUBJ reicht dafür nicht, denn das Subjekt ist die letzte NP mit strukturellem Kasus
+% und die muss nicht am Ende der ARG-ST stehen:
+%
+% das ihm geschenkte Buch   ARG-ST = [NP_str, NP_ldat], SUBJ = [NP_str], COMPS = [NP_ldat]
+%
+% Es gibt drei Fälle:
+%
+% SUBJ = []                 ARG-ST = COMPS + SPR           Er schläft. (finites Verb, Subjekt unter COMPS)
+% SUBJ = [NP], SPR = []     SUBJ in COMPS eingefügt        zu schlafen, das ihm geschenkte Buch
+% SUBJ = [NP], SPR = [_]    ARG-ST = COMPS + SPR + SUBJ
+%
+% Die beiden when/2 warten nacheinander auf die Information, ob SUBJ und SPR leer sind. Erst dann
+% steht fest, welcher der drei Fälle vorliegt. Es wird also nichts geraten.
 fun argument_realization(+,+,+,-).
 argument_realization(Comps,Spr,Subj,ArgSt) if
   when(Subj=(e_list;ne_list),argument_realization_subj(Subj,Comps,Spr,ArgSt)).
 
+% Kein Subjekt: ARG-ST = COMPS + SPR
 argument_realization_subj([],Comps,Spr,append(Comps,Spr)) if true.
+% Es gibt ein Subjekt: Jetzt kommt es auf SPR an.
 argument_realization_subj((Subj,ne_list),Comps,Spr,ArgSt) if
   when(Spr=(e_list;ne_list),argument_realization_spr(Spr,Comps,Subj,ArgSt)).
 
+% Subjekt, aber kein Spezifikator: block_subject (constraints.pl) sucht in der ARG-ST die letzte NP mit
+% strukturellem Kasus. Das ist SUBJ, alle anderen Elemente stehen in unveränderter Reihenfolge in COMPS.
 argument_realization_spr([],Comps,Subj,ArgSt) if block_subject(ArgSt,Comps,Subj).
+% Subjekt und Spezifikator: einfache Verkettung
 argument_realization_spr((Spr,ne_list),Comps,Subj,append(Comps,append(Spr,Subj))) if true.
 
 
