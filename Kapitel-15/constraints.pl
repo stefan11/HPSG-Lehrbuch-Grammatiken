@@ -202,6 +202,10 @@ block_subject(Subcat,RestSubcat,Subj) if
 undelayed_block_subject([(SubjNP,
                           @np_str)],[],[SubjNP]) if true.
 
+% the same is true for a CP: Dass Aicke lacht, scheint mich zu freuen.
+undelayed_block_subject([(SubjCP,
+                          loc:cat:head:comp)],[],[SubjCP]) if true.
+
 % or we are at the end of the list and the NP has lexical case,
 % then there is no subject,
 undelayed_block_subject([(Other,
@@ -211,10 +215,10 @@ undelayed_block_subject([(Other,
 
 
 undelayed_block_subject([X|T1],[X|T2],Subj) if
-% or we are at the end of the list (T1=e_list) and the last element is not a noun
+% or we are at the end of the list (T1=e_list) and the last element is neither a noun nor a CP
 % then it is not a subject,
   when(T1=e_list,
-       (T2=e_list,X= @no_noun,Subj=e_list)),
+       (T2=e_list,X=loc:cat:head: @not(noun_or_comp),Subj=e_list)),
 % or we are not at the end of the list, then we do recursion.
   when(T1=ne_list,
        block_subject(T1,T2,Subj)).

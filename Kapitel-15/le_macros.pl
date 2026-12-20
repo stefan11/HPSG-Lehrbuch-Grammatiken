@@ -888,9 +888,11 @@ ppp_inf_verb_le *>
    %coherent_le
    synsem:loc:cat:arg_st:hd:loc:cat:head:vform:ppp).
 
-% not really needed
+% Das nicht ausgedrückte Subjekt von Kontrollverben ist immer eine NP, nie eine CP:
+% * Er versucht, den Mann zu freuen.
 pro :=
- loc:cont:ind:index.
+ loc:(cat:head:noun,
+      cont:ind:index).
 
 % Kontrollverben betten den Infinitiv semantisch ein
 % und haben ein Subjekt.

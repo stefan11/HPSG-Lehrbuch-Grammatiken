@@ -263,6 +263,9 @@ ts(150,"Dass Aicke lacht, freut mich.",@decl,1,_Scopes,_Generated,_GeneratedSoft
 ts(151,"Dass Aicke lacht, freut er.",@decl,0,[],_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
 ts(414,"Dass Aicke lacht, hat mich gefreut.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
 ts(415,"Dass Aicke lacht, wird mich freuen.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
+% Die CP ist das Subjekt und darf nicht zusammen mit dem Infinitiv im Vorfeld stehen.
+ts(416,"Dass Aicke lacht, freuen werde ich.",@decl,0,[],_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
+ts(417,"Dass Aicke lacht, freuen wird mich.",@decl,0,[],_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
 
 
 

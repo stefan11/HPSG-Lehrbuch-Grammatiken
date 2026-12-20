@@ -208,15 +208,16 @@ undelayed_block_subject([(Other,
 undelayed_block_subject([X|T1],[X|T2],Subj) if block_subject(T1,T2,Subj).
 */
 
-% Das Subjekt ist die letzte NP mit strukturellem Kasus. Dahinter dürfen nur NPen mit lexikalischem
-% Kasus stehen. Diese bleiben in der Restliste:
+% Das Subjekt ist die letzte NP mit strukturellem Kasus oder eine CP, die dahinter steht. Nach dem
+% Subjekt dürfen nur NPen mit lexikalischem Kasus kommen. Diese bleiben in der Restliste:
 %
 % [NP_str]                   schlafen               -> Subj = [NP_str], Rest = []
 % [NP_str, NP_ldat, NP_str]  schenken               -> Subj = [NP_str], Rest = [NP_str, NP_ldat]
 % [NP_str, NP_ldat]          geschenkt (zu werden)  -> Subj = [NP_str], Rest = [NP_ldat]
+% [NP_str, CP]               (mich) zu freuen       -> Subj = [CP],     Rest = [NP_str]
+% [CP]                       geglaubt (zu werden)   -> Subj = [CP],     Rest = []
 % [NP_ldat]                  geholfen (zu werden)   -> Subj = [],       Rest = [NP_ldat]
 % [V]                        gelacht zu werden      -> Subj = [],       Rest = [V]
-% [NP_str, CP]               (mich) zu freuen       -> Subj = [],       Rest = [NP_str, CP]
 %
 % Kopf und Kasus werden nur beobachtet, nicht festgelegt.
 fun block_subject(+,-,+).
@@ -227,7 +228,8 @@ block_subject(Subcat,RestSubcat,Subj) if
 undelayed_block_subject([],[],[]) if true.
 undelayed_block_subject([(H,arg:loc:cat:head:Head)|T],Rest,Subj) if
   (when(Head=noun,block_subject_case(H,T,Rest,Subj)),
-   when(disjoint(Head,noun),block_subject_next(H,T,Rest,Subj))).
+   when(Head=comp,block_subject_str(T,H,T,Rest,Subj)),
+   when(disjoint(Head,noun_or_comp),block_subject_next(H,T,Rest,Subj))).
 
 block_subject_case((H,arg:loc:cat:head:case:case_type:Case),T,Rest,Subj) if
   (when(Case=lex,block_subject_next(H,T,Rest,Subj)),
@@ -237,7 +239,7 @@ block_subject_case((H,arg:loc:cat:head:case:case_type:Case),T,Rest,Subj) if
 % wenn die folgenden Argumente noch unbekannt sind.
 block_subject_next(H,T,[H|Rest],Subj) if block_subject(T,Rest,Subj).
 
-% H hat strukturellen Kasus: Folgen nur noch NPen mit lexikalischem Kasus, ist H das Subjekt.
+% H hat strukturellen Kasus oder ist eine CP: Folgen nur noch NPen mit lexikalischem Kasus, ist H das Subjekt.
 block_subject_str(Following,H,T,Rest,Subj) if
   when(Following=(e_list;ne_list),undelayed_block_subject_str(Following,H,T,Rest,Subj)).
 

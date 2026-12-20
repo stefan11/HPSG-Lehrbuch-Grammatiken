@@ -206,6 +206,9 @@ ts(204,"Jede Frau und jeder Mann kennen ein Buch.",@decl,1,_Scopes,_Generated,_G
 ts(146,"Dass Aicke lacht, freut mich.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
 ts(147,"Dass Aicke lacht, freut er.",@decl,0,[],_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
 ts(205,"Dass Aicke lacht, wird mich freuen.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
+% Die CP ist das Subjekt und darf nicht zusammen mit dem Infinitiv im Vorfeld stehen.
+ts(206,"Dass Aicke lacht, freuen werde ich.",@decl,0,[],_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
+ts(207,"Dass Aicke lacht, freuen wird mich.",@decl,0,[],_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
 
 
 
