@@ -223,7 +223,7 @@ relational_noun *>
                                 spr:[],
                                 comps:[]),
                            cont:ind:Ind2) ],
-       cont:rels:hd:arg2:Ind2)).
+       cont:rels:hd:arg1:Ind2)).
 
 
 relational_noun(Case,Genus,Numerus,Relation) :=
