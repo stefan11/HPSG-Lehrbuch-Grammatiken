@@ -56,6 +56,14 @@ gtop_path(none).
 cont_path([cont]).
 liszt_path([cont,rels]).
 hcons_path([cont,hcons]).
+
+% Warnungen für Lexikoneinträge, siehe Kapitel 16.
+:- ale_flag(lexical_valence_checks,_,on).
+
+% RELS und HCONS müssen geschlossen sein, sonst scheitert die Generierung. rels:hd:R legt nur das
+% erste Element fest, rels:[R] die ganze Liste.
+lexical_valence_check([],bot,[cont,rels],closed).
+lexical_valence_check([],bot,[cont,hcons],closed).
 %pos_path([cat,head]).
 
 outscoped_feat(larg).
