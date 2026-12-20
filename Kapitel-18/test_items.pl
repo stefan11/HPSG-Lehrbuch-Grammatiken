@@ -612,8 +612,8 @@ ts(405,"dass er es regnen sieht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 1
 ts(406,"dass es er kennt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
 
 
-% vorschlagen bzw. vor (= im Voraus) + schlagen
-ts(341,"Er schlägt die Frau vor.",@decl,2,[1,1],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+% Die Frau wäre mehrdeutig: vorschlagen bzw. vor (= im Voraus) + schlagen. Einen Roman kann man nicht schlagen.
+ts(341,"Aicke schlägt den Roman vor.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
 ts(342,"Er lacht los.",@decl,1,[1],[5],[3],'Kapitel 18: Partikelverben').
 ts(343,"Er lacht ihn los.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
 ts(344,"Er lacht ihn an.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').
