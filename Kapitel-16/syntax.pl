@@ -145,7 +145,20 @@ head_adjunct_phrase *>
  cannonical:plus) *> synsem:loc:cat:(head:subj:Subj, %is_subj_list(Subj),
                                      spr:Spr,
                                      comps:Comps,
-                                     arg_st:append(Comps,append(Spr,Subj))).
+                                     arg_st:argument_realization(Comps,Spr,Subj)).
+
+% Ohne Subjekt ist die ARG-ST die Verkettung von COMPS und SPR. Mit Subjekt ist das Subjekt die letzte
+% NP mit strukturellem Kasus. Es muss nicht am Ende der ARG-ST stehen: das ihm geschenkte Buch.
+fun argument_realization(+,+,+,-).
+argument_realization(Comps,Spr,Subj,ArgSt) if
+  when(Subj=(e_list;ne_list),argument_realization_subj(Subj,Comps,Spr,ArgSt)).
+
+argument_realization_subj([],Comps,Spr,append(Comps,Spr)) if true.
+argument_realization_subj((Subj,ne_list),Comps,Spr,ArgSt) if
+  when(Spr=(e_list;ne_list),argument_realization_spr(Spr,Comps,Subj,ArgSt)).
+
+argument_realization_spr([],Comps,Subj,ArgSt) if block_subject(ArgSt,Comps,Subj).
+argument_realization_spr((Spr,ne_list),Comps,Subj,append(Comps,append(Spr,Subj))) if true.
 
 
 % Entweder es gibt kein Subjekt, oder es ist eine NP mit strukturellem Kasus.
@@ -707,38 +720,28 @@ subj_verb_agreement(X,Per,Num) if
 % [np_lex, cp]      auffallen
 
 
-% there is no argument at all
-subj_verb_agreement1([],third,sg) if true.
+% [np_str, np_lex]  geschenkt werden: dass ihm die Aufsätze geschenkt wurden
+% [v,np_str,np_lex] zu lesen erlaubt werden
 
-% there is a list of arguments
-% the last one may be a subject. If it is a subject, i.e. np_str_nom
-% it has to agree with the verb.
-% If the last element is not a noun or has lexical case, the verb
-% has to be third sg.
-% As a side effect the constraint assigns accusative to all nouns
-% that are not initial
-subj_verb_agreement1([H|T],Per,Num) if
-  when( T=(e_list;ne_list)
-      , undelayed_subj_verb_agreement_([H|T],Per,Num)
-      ).
+
+% Die Liste wird bis zum Ende durchlaufen, die Elemente werden dabei in umgekehrter Reihenfolge gesammelt.
+% Das Subjekt ist die letzte NP mit strukturellem Kasus, wenn dahinter nur noch NPen
+% mit lexikalischem Kasus stehen. Gibt es keins, steht das Verb in der dritten Person Singular.
+subj_verb_agreement1(List,Per,Num) if subject_agreement_collect(List,[],Per,Num).
+
+subject_agreement_collect([],Reversed,Per,Num) if subject_agreement_last(Reversed,Per,Num).
+subject_agreement_collect([H|T],Reversed,Per,Num) if
+  when(T=(e_list;ne_list),subject_agreement_collect(T,[H|Reversed],Per,Num)).
 
 % Wait for head and case information; do not choose an argument category.
-undelayed_subj_verb_agreement_([H|T],Per,Num) if
-  when(T=(e_list;ne_list),subject_agreement_tail(T,H,Per,Num)).
-subject_agreement_tail([],(H,arg:loc:cat:head:Head),Per,Num) if
-  (when(Head=noun,subject_agreement_case(H,Per,Num)),
+subject_agreement_last([],third,sg) if true.
+subject_agreement_last([(H,arg:loc:cat:head:Head)|Rest],Per,Num) if
+  (when(Head=noun,subject_agreement_case(H,Rest,Per,Num)),
    when(disjoint(Head,noun),(Per=third,Num=sg))).
-subject_agreement_tail((T,ne_list),_,Per,Num) if subj_verb_agreement2(T,Per,Num).
-subject_agreement_case((H,arg:loc:cat:head:case:case_type:Case),Per,Num) if
+subject_agreement_case((H,arg:loc:cat:head:case:case_type:Case),Rest,Per,Num) if
   (when(Case=str,subject_agreement_structural(H,Per,Num)),
-   when(Case=lex,subject_agreement_lexical(H,Per,Num))).
+   when(Case=lex,subject_agreement_last(Rest,Per,Num))).
 subject_agreement_structural(@np_str(Per,Num),Per,Num) if true.
-subject_agreement_lexical(@np_lex,third,sg) if true.
-
-subj_verb_agreement2(L,Per,Num) if
-  when( L=(e_list;ne_list)
-      , undelayed_subj_verb_agreement_(L,Per,Num)
-      ).
 
 
 

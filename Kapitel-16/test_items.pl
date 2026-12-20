@@ -605,6 +605,21 @@ ts(339,"dass zu regnen es beginnt",@root,0,[],[],[],'Kapitel 15: Anhebung und Ko
 
 
 
+% Im Passiv von ditransitiven Verben steht die Dativ-NP am Ende der ARG-ST. Das Subjekt ist die NP mit
+% strukturellem Kasus davor. Pluralsubjekte zeigen, dass das Verb wirklich mit dem Subjekt kongruiert.
+ts(395,"das ihm geschenkte Buch",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(396,"das ihm zu schenkende Buch",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(397,"der ihm zu lesen erlaubte Aufsatz",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(398,"dass ihm die Aufsätze geschenkt wurden",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(399,"dass ihm die Aufsätze geschenkt wurde",@root,0,[],[],[],'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(400,"dass ihm die Aufsätze geschenkt werden müssen",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(401,"dass ihm die Aufsätze geschenkt werden muss",@root,0,[],[],[],'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(402,"dass ihm die Aufsätze zu lesen erlaubt wurden",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+% Nur inkohärent, die Aufsätze ist Akkusativ:
+ts(403,"dass ihm die Aufsätze zu lesen erlaubt wurde",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+ts(404,"Er versucht, ihm geschenkt zu werden.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
+
+
 tg(1,"Der Affe schläft.",@decl,1,'Aus Kapitel-09: Grundfall').
 
 tg(2,"Lacht der Affe?",@interrog,2,'Aus Kapitel-12: Generierung').

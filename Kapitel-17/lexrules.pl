@@ -98,21 +98,17 @@ morphs
 */
 
 infl_lr *>
-  (affix:fk:FK,
-   dtr:infl:fk:FK).
+  (dtr:infl:fk:FK,
+   affix:fk:FK).
 
 
 % Nomina und Verben haben morphophonologische Merkmale,
 % die mit dem Affix übereinstimmen müssen.
 n_v_infl_lr *>
   (%infl_lr,
-   affix:(Affix,
-          morphophon:Morphophon),
-   dtr:infl:(morphophon:Morphophon,
-               affix_:Affix)).           % Das wird theoretisch nicht gebraucht.
-                                          % Es ist nur hier, da die relationalen Beschränkungen an LRen
-                                          % nur auf den Input der Regel zugreifen können.
-                                          % Deshalb reicht es nicht, Information im Output zu haben.
+   dtr:infl:morphophon:Morphophon,
+   affix:morphophon:Morphophon).
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Flexionsregel für finite Verben
@@ -209,18 +205,16 @@ irreg_infl_lr *>
 
 fin_verb_infl_lr lex_rule
 ( stem,
-  infl:(v_stems:VStems,
-        affix_:(Affix,
-                fin_verb_i_suffix, % Das muß hier auch maximal spezifisch sein, da die Typinferenz, die
-                                              % aus dem Vorhandensein von NUM und PER auf die Finitheit schließt,
-                                              % erst angewendet wird, wenn die linke Regelseite angeguckt wird.
-                phon:[(a_ AffixPhon)])),
+  infl:v_stems:VStems,
   Dtr
 ) 
  **>
 ( reg_fin_verb_infl_lr,
 %  phon:[a_ lacht],
-  dtr:Dtr)
+  dtr:Dtr,
+  affix:(Affix,
+         fin_verb_i_suffix,
+         phon:[(a_ AffixPhon)]))
 if get_irreg_v_stem(Affix,VStems,a_ IStem) 
 morphs
   X becomes (X,AffixPhon) when IStem = none,
@@ -318,29 +312,20 @@ ppp_verb_infl_lr *>
   inf_marking:minus).
 
 bse_verb_infl_lr lex_rule
- (infl:affix_:(verb_i_suffix,             % Muß hier alles noch mal erwähnt werden, da nur der LR-Input berücksichtigt wird.
-               phon:[(a_ AffixPhon)],
-               per:first,
-               num:pl,
-               temo:pres_ind),
-  Dtr)
+  Dtr
  **>
 ( reg_bse_verb_infl_lr,
-  dtr:Dtr
-  )
+  dtr:Dtr,
+  affix:phon:[(a_ AffixPhon)])
 morphs
   X becomes (X,AffixPhon).
 
 inf_verb_infl_lr lex_rule
- (infl:affix_:(verb_i_suffix,
-               phon:[(a_ AffixPhon)],
-               per:first,
-               num:pl,
-               temo:pres_ind),
-  Dtr)
+  Dtr
  **>
 ( reg_inf_verb_infl_lr,
-  dtr:Dtr)
+  dtr:Dtr,
+  affix:phon:[(a_ AffixPhon)])
 morphs
   X becomes (X,AffixPhon).
 
@@ -441,9 +426,9 @@ ppp_verb_infl_lr lex_rule
    Dtr)
   **>
 ( reg_ppp_verb_infl_lr,
+  dtr:Dtr,
   affix:(ppp_verb_i_suffix,
-         phon:[(a_ Suff)]),
-  dtr:Dtr)
+         phon:[(a_ Suff)]))
 if
    (get_prefix(Bet,Ge),
     Ge=(a_ GeP))
@@ -720,8 +705,8 @@ attr_adj_infl_lr lex_rule
  Dtr
 **>
 (attr_adj_infl_lr,
- affix:phon:[(a_ Suffix)],
- dtr:Dtr)
+ dtr:Dtr,
+ affix:phon:[(a_ Suffix)])
 morphs
   X becomes (X,Suffix).
 
@@ -852,48 +837,48 @@ get_irreg_v_stem((Affix,
        ,undelayed_get_irreg_v_stem(Affix,VStems,IrregStem)).
 
 
-%netter_get_irreg_v_stem(_Affix,VStems,_)  if prolog((write(VStems),nl)),fail.
+%verb_get_irreg_stem(_Affix,VStems,_)  if prolog((write(VStems),nl)),fail.
 
-netter_get_irreg_v_stem((temo:pres_ind_conj),                (pres2:(a_ none)),     (a_ none    ))  if !,true.
+verb_get_irreg_stem((temo:pres_ind_conj),                (pres2:(a_ none)),     (a_ none    ))  if !,true.
 
 % ich fange, du fängst, er fängt
 % ich habe, du hast, er hat
-netter_get_irreg_v_stem((fk:(v_strong;mixed;v_weak),
-                            temo:pres_ind, per:second_or_third,num:sg),(pres2:(a_ Pres2Stem)),(a_ Pres2Stem)) if !,true.
+verb_get_irreg_stem((fk:(v_strong;mixed;v_weak),
+                     temo:pres_ind, per:second_or_third,num:sg),(pres2:(a_ Pres2Stem)),(a_ Pres2Stem)) if !,true.
 
 
-netter_get_irreg_v_stem((fk:(v_strong;mixed;v_weak),
-                            temo:pres_imp),                     (imp_st:(a_ Pres2Stem)),(a_ Pres2Stem)) if !,true.
+verb_get_irreg_stem((fk:(v_strong;mixed;v_weak),
+                     temo:pres_imp),                     (imp_st:(a_ Pres2Stem)),(a_ Pres2Stem)) if !,true.
 
 % Ich darf, du darfst, er darf, wir dürfen, ihr dürft, sie dürfen
 % the irregular stem in sg:
-netter_get_irreg_v_stem((fk:modal,
-                            temo:pres_ind,
-                            num:sg),                            (pres2:(a_ Pres2Stem)),(a_ Pres2Stem)) if !,true.
+verb_get_irreg_stem((fk:modal,
+                     temo:pres_ind,
+                     num:sg),                            (pres2:(a_ Pres2Stem)),(a_ Pres2Stem)) if !,true.
 
 
-netter_get_irreg_v_stem((temo:pres_conj,per:second_or_third,num:sg),_,     (a_ none    ))  if !,true.
+verb_get_irreg_stem((temo:pres_conj,per:second_or_third,num:sg),_,     (a_ none    ))  if !,true.
 
 % ich fange, ich habe
-netter_get_irreg_v_stem((fk:(v_strong;mixed),
-                            temo:pres_ind_conj,per:first,num:sg),      _,                     (a_ none    ))  if !,true.
+verb_get_irreg_stem((fk:(v_strong;mixed),
+                     temo:pres_ind_conj,per:first,num:sg),      _,                     (a_ none    ))  if !,true.
 
 
 % versuchtest
-netter_get_irreg_v_stem((temo:past_ind_conj),                (past:(a_ none),
-                                                                 conj:(a_ none)),      (a_ none    ))  if !,true.
+verb_get_irreg_stem((temo:past_ind_conj),                (past:(a_ none),
+                                                          conj:(a_ none)),      (a_ none    ))  if !,true.
 
 % ich fing, ..., ich durfte, ...
-netter_get_irreg_v_stem((temo:past_ind),                     (past:(a_ PastStem)),  (a_ PastStem))  if !,true.
+verb_get_irreg_stem((temo:past_ind),                     (past:(a_ PastStem)),  (a_ PastStem))  if !,true.
 
 % If a conj stem is definied, take it, otherwise return the past stem.
 % kommen, kam, käme
 % fangen, fing, finge
-netter_get_irreg_v_stem((temo:past_conj),                    (conj:(a_ ConjStem)),  (a_ ConjStem))  if !,prolog(ConjStem\=none).
-netter_get_irreg_v_stem((temo:past_conj),                    (past:(a_ ConjStem)),  (a_ ConjStem))  if !,prolog(ConjStem=none).
+verb_get_irreg_stem((temo:past_conj),                    (conj:(a_ ConjStem)),  (a_ ConjStem))  if !,prolog(ConjStem\=none).
+verb_get_irreg_stem((temo:past_conj),                    (past:(a_ ConjStem)),  (a_ ConjStem))  if !,prolog(ConjStem=none).
 
 
-netter_get_irreg_v_stem(_,          _,                     (a_ none    ))  if true.
+verb_get_irreg_stem(_,          _,                     (a_ none    ))  if true.
 
 
 
@@ -905,7 +890,7 @@ undelayed_get_irreg_v_stem(Affix,VStems,Stem) if
 % Grammar-specific ordered stem rules used by the generic morphology helper.
 :- multifile morphology_stem/3.
 morphology_stem(Affix,Stems,Selected) :-
-  fs_netter_get_irreg_v_stem(Affix,Stems,Selected),
+  fs_verb_get_irreg_stem(Affix,Stems,Selected),
   % An unspecified alternative stem permits the regular stem (none).
   % This callback is evaluated on a private copy by morphology.pl.
   get_type(Selected,a_ Value),(var(Value) -> Value=none ; true).

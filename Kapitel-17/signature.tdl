@@ -1367,10 +1367,7 @@ v_strong := non_weak.
 
 
 
-; affix_ ist ein technisches Merkmal, das gebraucht wird, weil
-; für relationale Beschränkungen in LRs nur der Input berücksichtigt wird.
-infl := bot & [
-  affix_ affix ].
+infl := bot.
 
 noun_infl := infl & intro_fk & [
   umlaut string,

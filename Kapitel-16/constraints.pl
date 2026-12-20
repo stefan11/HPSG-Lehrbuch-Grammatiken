@@ -208,43 +208,43 @@ undelayed_block_subject([(Other,
 undelayed_block_subject([X|T1],[X|T2],Subj) if block_subject(T1,T2,Subj).
 */
 
+% Das Subjekt ist die letzte NP mit strukturellem Kasus. Dahinter dürfen nur NPen mit lexikalischem
+% Kasus stehen. Diese bleiben in der Restliste:
+%
+% [NP_str]                   schlafen               -> Subj = [NP_str], Rest = []
+% [NP_str, NP_ldat, NP_str]  schenken               -> Subj = [NP_str], Rest = [NP_str, NP_ldat]
+% [NP_str, NP_ldat]          geschenkt (zu werden)  -> Subj = [NP_str], Rest = [NP_ldat]
+% [NP_ldat]                  geholfen (zu werden)   -> Subj = [],       Rest = [NP_ldat]
+% [V]                        gelacht zu werden      -> Subj = [],       Rest = [V]
+%
+% Kopf und Kasus werden nur beobachtet, nicht festgelegt.
 fun block_subject(+,-,+).
 block_subject(Subcat,RestSubcat,Subj) if
    when( Subcat=(e_list;ne_list)
        , undelayed_block_subject(Subcat,RestSubcat,Subj)).
 
+undelayed_block_subject([],[],[]) if true.
+undelayed_block_subject([(H,arg:loc:cat:head:Head)|T],Rest,Subj) if
+  (when(Head=noun,block_subject_case(H,T,Rest,Subj)),
+   when(disjoint(Head,noun),block_subject_next(H,T,Rest,Subj))).
 
-% this case does not arise, since all verbs have at least
-% one element in their SUBCAT list. For raising verbs this is
-% the embedded verb.
-%undelayed_block_subject([],[],[]) if true.
-% the list may contain only the embedded verb/verbal complex:
-% daß gelacht werden (dürfen) kann
+block_subject_case((H,arg:loc:cat:head:case:case_type:Case),T,Rest,Subj) if
+  (when(Case=lex,block_subject_next(H,T,Rest,Subj)),
+   when(Case=str,block_subject_str(T,H,T,Rest,Subj))).
 
+% Das Element H kann nicht das Subjekt sein und steht auch dann schon auf der Restliste,
+% wenn die folgenden Argumente noch unbekannt sind.
+block_subject_next(H,T,[H|Rest],Subj) if block_subject(T,Rest,Subj).
 
-% If we are at the end of the list and have an NP with structural case
-% then it is the subject,
-undelayed_block_subject([(SubjNP,
-                          @np_str)],[],[SubjNP]) if true.
+% H hat strukturellen Kasus: Folgen nur noch NPen mit lexikalischem Kasus, ist H das Subjekt.
+block_subject_str(Following,H,T,Rest,Subj) if
+  when(Following=(e_list;ne_list),undelayed_block_subject_str(Following,H,T,Rest,Subj)).
 
-% or we are at the end of the list and the NP has lexical case,
-% then there is no subject,
-undelayed_block_subject([(Other,
-                         @np_lex)],[Other],[]) if true. % Gerald suggests: !.
-% undelayed_block_subject([(Other,
-%                          @no_noun)],[Other],[]) if true.
-
-
-undelayed_block_subject([X|T1],[X|T2],Subj) if
-% or we are at the end of the list (T1=e_list) and the last element is not a noun
-% then it is not a subject,
-  when(T1=e_list,
-       (T2=e_list,X= @no_noun,Subj=e_list)),
-% or we are not at the end of the list, then we do recursion.
-  when(T1=ne_list,
-       block_subject(T1,T2,Subj)).
-
-
+undelayed_block_subject_str([],H,T,T,[H]) if true.
+undelayed_block_subject_str([arg:loc:cat:head:Head|Following],H,T,Rest,Subj) if
+  (when(Head=(noun,case:case_type:lex),block_subject_str(Following,H,T,Rest,Subj)),
+   when(Head=(noun,case:case_type:str),block_subject_next(H,T,Rest,Subj)),
+   when(disjoint(Head,noun),block_subject_next(H,T,Rest,Subj))).
 
 
 fun block_da(+,+,-).

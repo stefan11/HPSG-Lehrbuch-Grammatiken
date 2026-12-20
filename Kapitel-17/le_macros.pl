@@ -646,7 +646,8 @@ proper_noun(Genus,Name,Sort) :=
 
 
 particle *>
- synsem:(loc:cat:head:part,
+ synsem:(loc:cat:(head:part,
+                  spr:[]),
          lex:plus % schließt direkte Verwendung als Adjunkt aus
         ).
 
@@ -677,12 +678,14 @@ subj_isect_modifying_particle *>
 % loslachen = beginnen_rel(arg1:h1), h1:lachen(x)
 subj_less_scopal_modifying_particle *>
  (%modifying_particle & scopal_v_modifier_word & saturated_word
-  synsem:loc:(cat:head:mod:loc:cat:arg_st:[@np_str],
+  synsem:loc:(cat:head:(subj:[],
+                        mod:loc:cat:arg_st:[@np_str]),
               cont:ind:Event),
   rels:hd:arg0:Event).
 
 non_trans_particle *>
   synsem:loc:(cat:head:(mod:none,
+                        subj:[],
                         prd:minus),
               cont:ind:expl).
 
