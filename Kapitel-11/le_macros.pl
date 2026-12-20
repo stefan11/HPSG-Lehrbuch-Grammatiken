@@ -378,7 +378,7 @@ proper_noun *>
 proper_noun(Genus,Name) :=
  (proper_noun,
   synsem:loc:cont:ind:gen:Genus,
-  rels:tl:hd:name:(a_ Name)).
+  rels:tl:hd:name:Name).
 
 proper_noun(Genus,Name,Sort) :=
  (@proper_noun(Genus,Name),

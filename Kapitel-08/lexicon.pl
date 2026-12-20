@@ -132,8 +132,8 @@ ihn ---> @pers_pronoun(acc,third,sg,mas).
 
 sie ---> @pers_pronoun(nom_or_acc,third,sg,fem).
 
-aicke ---> @proper_noun(fem_or_mas,'Aicke',human).
-conny ---> @proper_noun(fem_or_mas,'Conny',human).
+aicke ---> @proper_noun(fem_or_mas,(a_ 'Aicke'),human).
+conny ---> @proper_noun(fem_or_mas,(a_ 'Conny'),human).
 
 
 bellt   ---> @np_verb(bellen_rel,agentive).

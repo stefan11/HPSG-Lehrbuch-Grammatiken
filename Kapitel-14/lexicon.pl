@@ -327,9 +327,9 @@ seines ---> @possessive(gen,       third, sg,mas_or_neu,sg,mas_or_neu,strong).
 
 
 
-aicke ---> @proper_noun(fem_or_mas,'Aicke',human).
+aicke ---> @proper_noun(fem_or_mas,(a_ 'Aicke'),human).
 
-conny ---> @proper_noun(fem_or_mas,'Conny',human).
+conny ---> @proper_noun(fem_or_mas,(a_ 'Conny'),human).
 
 % Verben
 

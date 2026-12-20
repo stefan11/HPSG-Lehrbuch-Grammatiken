@@ -241,7 +241,7 @@ proper_noun *>
 proper_noun(Genus,Name) :=
  (proper_noun,
   cont:(ind:gen:Genus,
-        rels:tl:hd:name:(a_ Name))).
+        rels:tl:hd:name:Name)).
 
 
 verb_word *>
