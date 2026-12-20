@@ -1161,8 +1161,9 @@ complementizer_like_sign *>
 
 complementizer_word *>
  (%complementizer_like_sign
-  synsem:loc:cat:(head:comp,
-                  arg_st:[loc:cat:head:dsl:none])).
+  synsem:loc:(cat:(head:comp,
+                   arg_st:[loc:cat:head:dsl:none]),
+              cont:ind:mode:assertion)).
 
 complementizer(CForm) :=
  (complementizer_word,
