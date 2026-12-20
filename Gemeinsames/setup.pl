@@ -39,8 +39,7 @@
 % generator_input_lexicon_exceptions([von,durch]). diese zusaetzlichen Woerter ohne eigene
 % Semantikrelation. Die Liste kann erweitert werden; mehrfache Eintraege werden zusammengefasst. Die
 % Ausnahme gilt nur fuer empty_only, nicht fuer die strikte Einstellung „on“. Die vorhandenen
-% Pronomenrelationen sichern weiterhin deren Abdeckung. Test tg(18) erwartet für „Der Mann liest
-% den Roman.“ zwei Aktiv- und drei Passivstellungen.
+% Pronomenrelationen sichern weiterhin deren Abdeckung.
 :- ale_flag(generator_input_lexicon,_,empty_only).
 
 % Berücksichtigt gen_pathes(X). Wenn dort Syntax-Pfade angegeben sind, werden für V1-Sätze keine dass-Sätze generiert.

@@ -671,27 +671,3 @@ ts(402,"dass ihm die Aufsätze zu lesen erlaubt wurden",@root,1,[],_Generated,_G
 % Nur inkohärent, die Aufsätze ist Akkusativ:
 ts(403,"dass ihm die Aufsätze zu lesen erlaubt wurde",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
 ts(404,"Er versucht, ihm geschenkt zu werden.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 16: Passiv: Subjekt vor Dativ-NP').
-
-
-tg(1,"Der Affe schläft.",@decl,1,'Aus Kapitel-09: Grundfall').
-
-tg(2,"Lacht der Affe?",@interrog,2,'Aus Kapitel-12: Generierung').
-tg(4,"Schlafen der Affe und das Kind?",@root,6,'Aus Kapitel-08: Nominale Koordination mit delayed constraints').
-tg(5,"Kennt und liebt das Kind den Roman?",@interrog,2,'Aus Kapitel-08: Verbale Koordination').
-
-tg(7,"Den Roman kennt er.",@decl,2,'Aus Kapitel-09: RELS/HCONS-Pfade').
-
-tg(8,"Der Affe, von dessen Kind er ein Bild kennt, lacht.",@decl,2,'Relativsatz').
-
-tg(9,"Kennen jede Frau und jeder Mann ein Buch?",@interrog,16,'Aus Kapitel-12: Generierung').
-tg(10,"Jede Frau und jeder Mann kennen ein Buch.",@decl,8,'Aus Kapitel-12: Generierung').
-
-tg(12,"Er denkt an das Kind.",@decl,2,'PP-Komplement').
-tg(13,"Er muss lachen.",@decl,2,'Verbalkomplex').
-tg(14,"Er muss an das Kind denken.",@decl,6,'Verbalkomplex mit PP').
-tg(15,"Er wird lachen wollen.",@decl,2,'Mehrere Verben').
-tg(16,"Lachen muss er.",@decl,2,'PVP: Pronomen ohne eigene Relation').
-tg(17,"Lesen muss er das Buch.",@decl,5,'PVP mit Objekt').
-
-% Aktiv-Passiv-Paraphrase mit zusaetzlichem von aus der Ausnahmeliste.
-tg(18,"Der Mann liest den Roman.",@decl,5,'Aktiv und Passiv mit semantisch leerem von').

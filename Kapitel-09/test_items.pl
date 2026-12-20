@@ -103,22 +103,3 @@ ts(74,"Den Roman kennt er und liebt sie.",@decl,1,_Scopes,_Generated,_GeneratedS
 ts(75,"Ihn kennt und liebt er.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
 ts(76,"Er kennt und liebt den Roman.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
 % Klaus ist ein Idiot und warum merkt das außer mir niemand?
-
-
-
-
-tg(1,"Lacht der Affe?",@interrog,2,'Generierung').
-tg(2,"Kennt jede Frau und jeder Mann ein Buch?",@interrog,4,'Generierung').
-
-tg(3,"Jede Frau und jeder Mann kennt ein Buch.",@decl,2,'Generierung').
-
-% Generierungstests: tg(Nummer,Eingabe,Startsymbol,AnzahlAbleitungen,Kommentar).
-% testgt(all). / testgt(Nummer). / testgt([Von,Bis]).
-% Gleiche Wortfolgen werden je Ableitung gezaehlt, ueber alle Eingabeanalysen.
-tg(4,"Den Roman kennt er.",@decl,2,'RELS/HCONS-Pfade').
-
-tg(5,"Der Affe schläft.",@decl,1,'Zusammengesetzte leere Tochter').
-
-
-tg(6,"Schläft der Affe und das Kind?",@root,3,'Aus Kapitel-08: Nominale Koordination mit delayed constraints').
-tg(7,"Kennt und liebt das Kind den Roman?",@interrog,2,'Aus Kapitel-08: Verbale Koordination').

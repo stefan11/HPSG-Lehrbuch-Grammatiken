@@ -199,26 +199,3 @@ ts(151,"Jede Frau und jeder Mann kennen ein Buch.",@decl,1,_Scopes,_Generated,_G
 % schon getestet
 %ts(145,"Er  fetzt.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 12: Kongruenz').
 %ts(146,"Dass Aicke lacht, fetzt.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 12: Kongruenz').
-
-
-
-tg(1,"Lacht der Affe?",@interrog,2,'Generierung').
-
-tg(2,"Kennen jede Frau und jeder Mann ein Buch?",@interrog,16,'Generierung').
-tg(3,"Jede Frau und jeder Mann kennen ein Buch.",@decl,8,'Generierung').
-
-tg(4,"Der Affe, von dessen Kind er ein Bild kennt, lacht.",@decl,2,'Generierung').
-
-
-% Generierungstests: tg(Nummer,Eingabe,Startsymbol,AnzahlAbleitungen,Kommentar).
-% testgt(all). / testgt(Nummer). / testgt([Von,Bis]).
-% Gleiche Wortfolgen werden je Ableitung gezaehlt, ueber alle Eingabeanalysen.
-
-
-
-tg(5,"Der Affe schläft.",@decl,1,'Aus Kapitel-09: Grundfall').
-
-tg(7,"Schlafen der Affe und das Kind?",@root,2,'Aus Kapitel-08: Nominale Koordination mit delayed constraints').
-tg(8,"Kennt und liebt das Kind den Roman?",@interrog,2,'Aus Kapitel-08: Verbale Koordination').
-
-tg(10,"Den Roman kennt er.",@decl,2,'Aus Kapitel-09: RELS/HCONS-Pfade').

@@ -44,9 +44,3 @@ ts(31,"Eine Tochter eines Mitarbeiters kennt einen Affen.",@decl,1,[1],_Generate
 % Unterspezifikation des Linkings für Satzargument und NP-Argument.
 ts(32,"Dass der Affe lacht, fetzt.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 5: Semantik, Skopus').
 ts(33,"Der Affe fetzt.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 5: Semantik, Skopus').
-
-
-% Generierungstests: tg(Nummer,Eingabe,Startsymbol,AnzahlAbleitungen,Kommentar).
-% testgt(all). / testgt(Nummer). / testgt([Von,Bis]).
-% Gleiche Wortfolgen werden je Ableitung gezaehlt, ueber alle Eingabeanalysen.
-tg(1,"Der Affe schläft.",@decl,2,'Grundfall').

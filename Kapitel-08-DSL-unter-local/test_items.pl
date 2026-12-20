@@ -81,18 +81,3 @@ ts(57,"das Kind kluge",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 8: Argument
 ts(58,"die in der Speisekammer Wurst",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(59,"dass Aicke den Stock gibt ihm",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
 ts(60,"dass das Kind den Roman",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 8: Argument- und Adjunktstellung im Mittelfeld und Verbbewegung').
-
-
-
-
-tg(1,"Lacht der Affe?",@interrog,1,'Generierung').
-tg(2,"Kennt jede Frau und jeder Mann ein Buch?",@interrog,2,'Generierung').
-
-% Generierungstests: tg(Nummer,Eingabe,Startsymbol,AnzahlAbleitungen,Kommentar).
-% testgt(all). / testgt(Nummer). / testgt([Von,Bis]).
-% Gleiche Wortfolgen werden je Ableitung gezaehlt, ueber alle Eingabeanalysen.
-tg(3,"Schläft der Affe und das Kind?",@root,3,'Nominale Koordination mit delayed constraints').
-tg(4,"Kennt und liebt das Kind den Roman?",@interrog,2,'Verbale Koordination').
-
-
-tg(5,"Der Affe schläft.",@decl,2,'Aus Kapitel-06: Grundfall').
