@@ -73,7 +73,7 @@ generator_semantic_metadata(verbal_relation,passive).
 
 % Distributive Tempus-/Modussemantik bei verbaler Koordination.
 generator_distributive_relation(temo,conjunction_rel).
-generator_distributive_operator(temo,[lbl],[arg0],[arg3]).
+generator_distributive_operator(temo,[lbl],[arg0],[arg1]).
 generator_distributive_conjunction(conjunction_rel,[lbl],[arg0],[[lhandle],[rhandle]],[[lindex],[rindex]]).
 
 % Tote Konjunkte (TRALE gen_conjunct_dead/1): Eine Kante innerhalb eines
@@ -807,7 +807,7 @@ generator_candidate_filter(modal_participle_needs_perfect,initial,
     [type([synsem,loc,cat,head,vform],ppp),
      type([synsem,loc,cat,head,aux],plus),
      type([synsem,loc,cat,da],e_list),
-     covered_parent_link(temo,[arg3],modal_rel,[lbl]),
+     covered_parent_link(temo,[arg1],modal_rel,[lbl]),
      no_input_type(perfect_rel)]).
 
 % Future werden and AcI sehen select a bare infinitive in this grammar.
@@ -823,13 +823,13 @@ generator_candidate_filter(modal_participle_under_future_needs_perfect,initial,
     [type([synsem,loc,cat,head,vform],ppp),
      type([synsem,loc,cat,head,aux],plus),
      type([synsem,loc,cat,da],e_list),
-     covered_parent_link(futur_rel,[arg3],modal_rel,[lbl]),
+     covered_parent_link(futur_rel,[arg1],modal_rel,[lbl]),
      no_input_type(perfect_rel)]).
 generator_candidate_filter(modal_participle_under_seeing_needs_perfect,initial,
     [type([synsem,loc,cat,head,vform],ppp),
      type([synsem,loc,cat,head,aux],plus),
      type([synsem,loc,cat,da],e_list),
-     covered_parent_link(sehen_rel,[arg3],modal_rel,[lbl]),
+     covered_parent_link(sehen_rel,[arg2],modal_rel,[lbl]),
      no_input_type(perfect_rel)]).
 
 % Active finite stems link their own primary ARG1 to the subject index.
@@ -896,14 +896,14 @@ generator_candidate_filter(unconsumed_directed_particle,initial,
 % Separate "an" requires V2 here; this grammar excludes its extraction.
 % The particle's MOD LTOP reaches the intersective nominal label through
 % müssen_sollen_rel -> pres_ind -> affe_rel in the motivating input. Follow
-% only modal_rel/temo ARG3 links: an arbitrary embedding could license V2.
+% only modal_rel/temo ARG1 links: an arbitrary embedding could license V2.
 % Shared labels and links must ALREADY be identical, not merely unifiable.
 % Matrix "fetzt" and ordinary matrix particle constructions remain possible.
 generator_candidate_filter(particle_in_nominal_context,initial,
     [type([],subj_isect_modifying_particle),
      shared_label_context([synsem,loc,cat,head,mod,loc,cont,ltop],
         ep([arg0],ref,[lbl]),
-        [scope(modal_rel,[arg3],[lbl]),scope(temo,[arg3],[lbl])])]).
+        [scope(modal_rel,[arg1],[lbl]),scope(temo,[arg1],[lbl])])]).
 %
 % After removing the impossible "an", finite/attributive variants still
 % selecting a separate particle also lack a partner. Check all surviving
@@ -1152,13 +1152,19 @@ generator_nominal_context_graph_start(Input,Tag,Nodes) :-
   ->assertz(generator_nominal_context_label_links(Links));true).
 generator_nominal_context_ep_links([],_,[]).
 generator_nominal_context_ep_links([bitPos(EP-_,_)|Rest],Nodes,Links) :-
- (gen_cf_has_type(EP,[],arg3_relation)
-  ->generator_nominal_context_handle_positions([lbl:handle,arg3:handle],EP,Nodes,Positions)
-  ;gen_cf_has_type(EP,[],conjunction_v_rel)
+ (gen_cf_has_type(EP,[],conjunction_v_rel)
   ->generator_nominal_context_handle_positions([lbl:handle,lhandle:handle,rhandle:handle],EP,Nodes,Positions)
+  ;generator_nominal_context_handle_arguments([arg1,arg2,arg3],EP,Handles),Handles=[_|_]
+  ->generator_nominal_context_handle_positions([lbl:handle|Handles],EP,Nodes,Positions)
   ;Positions=[]),
  generator_nominal_context_position_links(Positions,Here),
  generator_nominal_context_ep_links(Rest,Nodes,Tail),append(Here,Tail,Links).
+% Skopale Argumente erkennt man am Wert, nicht an der Nummer: nicht_rel(arg1:h), sehen_rel(arg1:x,arg2:h),
+% zwingen_rel(arg1:x,arg2:y,arg3:h).
+generator_nominal_context_handle_arguments([],_,[]).
+generator_nominal_context_handle_arguments([F|Rest],EP,Handles) :-
+ (gen_cf_has_type(EP,[F],handle)->Handles=[F:handle|Tail];Handles=Tail),
+ generator_nominal_context_handle_arguments(Rest,EP,Tail).
 generator_nominal_context_handle_positions([],_,_,[]).
 generator_nominal_context_handle_positions([F:Declared|Rest],EP,Nodes,Positions) :-
  (sub_type(handle,Declared)

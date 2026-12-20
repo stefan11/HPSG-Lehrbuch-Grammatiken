@@ -884,7 +884,7 @@ woll  ---> @modal_verb(wollen_rel),
            @vflex_bet1(plus).
 
 % Kann man Affen etwas versprechen?
-versprech ---> ( @np_v_subj_control_verb(versprechen_rel,achievement,human)
+versprech ---> ( @np_v_subj_ditrans_control_verb(versprechen_rel,achievement,human)
                ; @np_np_v_subj_control_verb(dat,versprechen_rel,achievement,human,agentive)
                ),
               @pres2_stem(a_ versprich),

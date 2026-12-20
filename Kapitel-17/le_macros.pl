@@ -523,7 +523,7 @@ relational_noun *>
                            arg:(loc:cat:head:case:morph_case:gen,
                                 nonloc:slash:[]))
                          ;@pp(von_pform,dat,Ind2)),_],
-   rels:hd:arg2:Ind2).
+   rels:hd:arg1:Ind2).
 
 % * Der Affe, ein Bild von dessen Kind er kennt lacht.
 % * Der Affe, ein Bild dessen Kindes er kennt lacht.
@@ -683,7 +683,7 @@ subj_less_scopal_modifying_particle *>
               cont:ind:Event),
   rels:hd:arg0:Event).
 
-% vorvorschlafen = vor_rel(arg3:h1), h1:vor_rel(arg3:h2), h2:schlafen(x)
+% vorvorschlafen = vor_rel(arg1:h1), h1:vor_rel(arg1:h2), h2:schlafen(x)
 % Anders als los und herum verbindet sich vor auch mit mehrstelligen Verben.
 unrestricted_scopal_modifying_particle *>
  (%modifying_particle & scopal_v_modifier_word & saturated_word
@@ -817,14 +817,14 @@ subjlos_verb *>
   synsem:loc:cat:(head:auxf:haben,
                   da:[],
                   arg_st:[ @np(Ind) ]),
-  rels:[arg2:Ind]).
+  rels:[arg1:Ind]).
 
 subjlos_verb(Case,Relation,Aktionsart,Sort) :=
  (subjlos_verb,
   synsem:loc:cont:aktionsart:Aktionsart,
   synsem:loc:cat:arg_st:[ @np(Case,_Ind) ],
   rels:hd:(Relation,
-           arg2:sort:Sort)).
+           arg1:sort:Sort)).
 
 % kennen, helfen verbs with at least two arguments and a nominative
 bi_or_more_val_verb *>
@@ -1051,10 +1051,20 @@ optionally_cluster_forming_le *>
 % Alle Anhebungsverben außer Passiv-Hilfsverben, Zustandspassiv auch.
 relational_raising_verb *>
  (%raising_verb & relational_verb_stem
-  synsem:loc:cat:arg_st:hd:arg:loc:(cat:head:dsl:none, % the embedded verb is a real verb not a verb trace. 
-                                    cont:ltop:VCont),
-  rels:[arg3:VCont],
+  synsem:loc:cat:arg_st:hd:arg:loc:cat:head:dsl:none, % the embedded verb is a real verb not a verb trace. 
+  rels:[_],
   hcons:[]).
+
+% Anhebungsverben ohne eigenes referentielles Argument: Die eingebettete Proposition ist das erste
+% Argument: scheinen, beginnen, Modalverben, Futur, Perfekt
+scopal_arg1_raising_verb *>
+ (synsem:loc:cat:arg_st:hd:arg:loc:cont:ltop:VCont,
+  rels:[arg1:VCont]).
+
+% AcI-Verben: Das Subjekt ist das erste, die eingebettete Proposition das zweite Argument: sehen, lassen
+scopal_arg2_raising_verb *>
+ (synsem:loc:cat:arg_st:hd:arg:loc:cont:ltop:VCont,
+  rels:[arg2:VCont]).
 
 
 
@@ -1548,14 +1558,25 @@ sein(VForm) :=
   ; @sein_modal(VForm)).
 
 
+% Position der eingebetteten Proposition in der Relation: Die Argumente sind durchnummeriert.
+% Aicke versucht zu lachen.             versuchen_rel(arg1:Aicke, arg2:lachen)
+% Aicke zwingt Conny zu lachen.         zwingen_rel(arg1:Aicke, arg2:Conny, arg3:lachen)
+% Aicke verspricht (Conny), zu lachen.  versprechen_rel(arg1:Aicke, arg2:(Conny), arg3:lachen)
+% Auch wenn das Dativobjekt von versprechen nicht ausgedrückt wird, ist die Proposition ARG3.
+scopal_arg2_control :=
+ (synsem:loc:cat:arg_st:hd:arg:loc:cont:ltop:LTop,
+  rels:hd:arg2:LTop).
+
+scopal_arg3_control :=
+ (synsem:loc:cat:arg_st:hd:arg:loc:cont:ltop:LTop,
+  rels:hd:arg3:LTop).
+
 % Kontrollverben betten den Infinitiv semantisch ein
 % und haben ein Subjekt.
 control_verb *>
   (synsem:loc:cat:arg_st:(%ArgSt,
-                          hd:arg:loc:(cat:head:subj:hd: @pro_np,
-                                      cont:ltop:VLTop)),
-   rels:[(%arg1:SubjInd,
-          arg3:VLTop)]).
+                          hd:arg:loc:cat:head:subj:hd: @pro_np),
+   rels:[_]). %arg1:SubjInd
 %  goal last(ArgSt,@np_str(SubjInd)). Aus Effizienzgründen wird das in den Macros unten gemacht.
 
 
@@ -1567,7 +1588,8 @@ subj_control_verb *>
 % Das Objekt des eingebetteten Verbs ist identisch mit dem zweiten Argument der Relation (= Objekt)
 obj_control_verb *>
   (synsem:loc:cat:arg_st:hd:arg:loc:cat:head:subj:hd:arg:loc:cont:ind:ObjInd,
-   rels:hd:arg2:ObjInd).
+   rels:hd:arg2:ObjInd,
+   @scopal_arg3_control).
 
   
 % versuchen, versprechen
@@ -1595,7 +1617,16 @@ np_v_subj_control_verb(Relation,Aktionsart,Sort) :=
   (np_v_subj_zu_inf_control_verb,
    synsem:loc:cont:aktionsart:Aktionsart,
    rels:hd:(Relation,
-            arg1:sort:Sort)).
+            arg1:sort:Sort),
+   @scopal_arg2_control).
+
+% versprechen ohne Dativobjekt
+np_v_subj_ditrans_control_verb(Relation,Aktionsart,Sort) :=
+  (np_v_subj_zu_inf_control_verb,
+   synsem:loc:cont:aktionsart:Aktionsart,
+   rels:hd:(Relation,
+            arg1:sort:Sort),
+   @scopal_arg3_control).
 
 /*
 % Das wäre die Generalisierung, aber da wir ohnehin noch etwas über den Kasus sagen müssen, erfolgt das nur in den jeweiligen Verben
@@ -1604,6 +1635,9 @@ np_np_v_subj_zu_inf_control_verb *>
    synsem:loc:cat:arg_st:[arg:loc:cat:(da:DA,comps:Comps)|append(attract_unrealized(without_own_passive_pp(DA,Comps)),[@np(ObjInd),@np_str])],
    rels:hd:arg2:ObjInd).
 */
+
+np_np_v_subj_zu_inf_control_verb *>
+  @scopal_arg3_control.
 
 % ihm versprechen
 np_np_v_subj_control_verb(Case,Relation,Aktionsart,Sort1,Sort2) :=
@@ -1828,7 +1862,7 @@ scopal_modifier_le *>
   (%ltop_lbl_le
    synsem:loc:cat:head:(mod:loc:cont:ltop:VLTop,
                         scopal:plus),
-   rels:[arg3:Arg1],
+   rels:[arg1:Arg1],
    hcons:[(qeq,
            harg:Arg1,
            larg:VLTop)]).
