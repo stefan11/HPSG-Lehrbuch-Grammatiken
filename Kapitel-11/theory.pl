@@ -78,9 +78,6 @@ signature(tdl(['signature.tdl','../Gemeinsames/verbmobil-ontology.tdl'])).
 % load a sequence that is executed after the grammar is loaded
 :- ['../Gemeinsames/common.pl'].
 
-% load a sequence that is executed after the grammar is loaded
-:- ['../Gemeinsames/common.pl'].
-
 
 % p_and_g("Der Affe schläft.",@decl).
 % p_and_g("Jede Frau und jeder Mann kennt ein Buch.",@decl).
