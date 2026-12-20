@@ -15,7 +15,6 @@
 % Wegen fehlender Typen oder Merkmale in Kapitel 12 nicht übernommen:
 %   'PP < VP[inf]' (Typ inf)
 %   'pronoun < VP[inf]' (Typ inf)
-%   'von-PP < nicht' (Typ von_pform)
 
 % Beim Parsen: Ein Pronomen steht vor einem dass-Satz.
 % * Glaubt, dass der Affe schläft, er?
@@ -143,6 +142,13 @@ lp_rule('definite NP < nicht',
          wclass:nonshort),
         loc:cont:key:nicht_rel,
         [apply(generation),penalty(101)]).
+
+% Die Agens-von-PP verhält sich wie ein Subjekt.
+%   ?* den Stock gegeben bekommt der Affe nicht von ihm oft
+lp_rule('von-PP < nicht',
+        loc:cat:head:(prep,pform:von_pform),
+        loc:cont:key:nicht_rel,
+        [apply(generation),penalty(35)]).
 
 % Schwache Pronomen stehen vor Frequenzadverbien (Wackernagel).
 %   ?* den Stock gibt dem Affen nicht oft er
