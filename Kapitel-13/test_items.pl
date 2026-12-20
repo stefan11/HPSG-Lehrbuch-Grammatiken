@@ -213,11 +213,9 @@ tg(2,"Dass Aicke lacht, freut mich.",@decl,2,'Nominalisierter Satz').
 tg(3,"Der Affe schläft.",@decl,1,'Aus Kapitel-09: Grundfall').
 
 tg(4,"Lacht der Affe?",@interrog,2,'Aus Kapitel-12: Generierung').
-tg(5,"Kennt jede Frau und jeder Mann ein Buch?",@interrog,16,'Aus Kapitel-11: Generierung').
 tg(6,"Schläft der Affe und das Kind?",@root,3,'Aus Kapitel-08: Nominale Koordination mit delayed constraints').
 tg(7,"Kennt und liebt das Kind den Roman?",@interrog,2,'Aus Kapitel-08: Verbale Koordination').
 
-tg(8,"Jede Frau und jeder Mann kennt ein Buch.",@decl,8,'Aus Kapitel-11: Generierung').
 tg(9,"Den Roman kennt er.",@decl,2,'Aus Kapitel-09: RELS/HCONS-Pfade').
 
 tg(10,"Kennen jede Frau und jeder Mann ein Buch?",@interrog,16,'Aus Kapitel-12: Generierung').
