@@ -216,6 +216,7 @@ undelayed_block_subject([X|T1],[X|T2],Subj) if block_subject(T1,T2,Subj).
 % [NP_str, NP_ldat]          geschenkt (zu werden)  -> Subj = [NP_str], Rest = [NP_ldat]
 % [NP_ldat]                  geholfen (zu werden)   -> Subj = [],       Rest = [NP_ldat]
 % [V]                        gelacht zu werden      -> Subj = [],       Rest = [V]
+% [NP_str, CP]               (mich) zu freuen       -> Subj = [],       Rest = [NP_str, CP]
 %
 % Kopf und Kasus werden nur beobachtet, nicht festgelegt.
 fun block_subject(+,-,+).

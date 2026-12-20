@@ -826,6 +826,16 @@ undelayed_assign_case_verb([(raised:minus,
                              @np_str,
                              arg:loc:cat:head:case:morph_case:acc),(Nom,
                                                                     @np_str)|Rest])  if assign_case_verb([Nom|Rest]).
+% Eine CP am Ende der ARG-ST kann das Subjekt sein. Dann bekommt auch die letzte NP mit
+% strukturellem Kasus Akkusativ: Dass Aicke lacht, freut mich.
+undelayed_assign_case_verb([(raised:minus,
+                             @np_str,
+                             arg:loc:cat:head:case:morph_case:acc),arg:loc:cat:head:comp])  if true.
+undelayed_assign_case_verb([(raised:minus,
+                             @np_str,
+                             arg:loc:cat:head:case:morph_case:acc),@np_lex,
+                                                                   arg:loc:cat:head:comp])  if true.
+
 % Er verspricht ihm das lied zu singen.
 undelayed_assign_case_verb([(raised:minus,
                              @np_str,
