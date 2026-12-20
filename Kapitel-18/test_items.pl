@@ -253,6 +253,10 @@ ts(147,"Kleinen Kinder schlafen.",@decl,0,[],[],[],'Kapitel 12: Kongruenz').
 ts(148,"Ich fetze.",@decl,1,[1],[1],[1],'Kapitel 12: Kongruenz').
 ts(149,"Du  fetzt.",@decl,1,[1],[1],[1],'Kapitel 12: Kongruenz').
 
+% Koordinierte Subjekte verlangen den Plural.
+ts(412,"Schlafen der Affe und das Kind?",@interrog,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 12: Kongruenz').
+ts(413,"Jede Frau und jeder Mann kennen ein Buch.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 12: Kongruenz').
+
 %t(125,"Er arbeitet der ganze Tag.", @decl,0,'Kapitel 13: Kasus').
 %t(126,"weil der ganze Tag gearbeitet wurde."@decl,0,'Kapitel 13: Kasus').
 

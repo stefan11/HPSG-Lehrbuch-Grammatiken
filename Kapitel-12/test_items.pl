@@ -192,6 +192,10 @@ ts(142,"Kleinen Kinder schlafen.",@decl,0,[],_Generated,_GeneratedSoft,'Kapitel 
 
 ts(143,"Ich fetze.",@decl,1,[1],[1],[1],'Kapitel 12: Kongruenz').
 ts(144,"Du  fetzt.",@decl,1,[1],[1],[1],'Kapitel 12: Kongruenz').
+
+% Koordinierte Subjekte verlangen den Plural.
+ts(150,"Schlafen der Affe und das Kind?",@interrog,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 12: Kongruenz').
+ts(151,"Jede Frau und jeder Mann kennen ein Buch.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 12: Kongruenz').
 % schon getestet
 %ts(145,"Er  fetzt.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 12: Kongruenz').
 %ts(146,"Dass Aicke lacht, fetzt.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 12: Kongruenz').
