@@ -946,7 +946,7 @@ np_or_cp_verb *>
 np_or_cp_verb(Relation,Aktionsart,_Sort) :=
  (np_or_cp_verb,
   synsem:loc:cont:aktionsart:Aktionsart,
-  rels:hd:Relation).
+  rels:[Relation]).
 
 % Dass Aicke lacht, freut mich.
 % Das Subjekt ist eine CP und steht wie alle Subjekte am Ende der ARG-ST.
