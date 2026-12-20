@@ -263,7 +263,7 @@ relational_noun *>
                        loc:cat:head:case:gen,
                        nonloc:slash:[])
                      ;@pp(von_pform,dat,Ind2))],
-  rels:hd:arg2:Ind2).
+  rels:hd:arg1:Ind2).
 
 % * Der Affe, ein Bild von dessen Kind er kennt lacht.
 % * Der Affe, ein Bild dessen Kindes er kennt lacht.
