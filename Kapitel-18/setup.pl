@@ -538,6 +538,16 @@ lexical_valence_check([synsem,loc,cat,head],verb,
 lexical_valence_check([synsem,loc,cat,head],verb,
                      [synsem,loc,cat,arg_st],first([arg,loc,cat,head],head)).
 
+% RELS und HCONS müssen geschlossen sein, sonst scheitert die Generierung. rels:hd:R legt nur das
+% erste Element fest, rels:[R] die ganze Liste.
+lexical_valence_check([],bot,[rels],closed).
+lexical_valence_check([],bot,[hcons],closed).
+
+% Koordination: Ob es einen Quantor und eine qeq-Beschränkung gibt (NPen) oder nicht (Verben), steht
+% erst fest, wenn die Konjunkte bekannt sind (coord_sem).
+lexical_valence_exception(conj_word,[rels]).
+lexical_valence_exception(conj_word,[hcons]).
+
 % Semantisch leeres Präpositions-zu braucht eine passende PFORM-Selektion.
 % Infinitiv-zu wird direkt von inf_zu über token> zu bereitgestellt.
 :- ale_flag(generator_lexical_selection,_,on).
