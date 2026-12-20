@@ -131,9 +131,15 @@ ts(70,"Ein Affe nimmt einen Stock und lacht das Kind",@root,0,[],[],[],'Kapitel 
 
 
 % Extraktion ist nicht Across-the-board (ATB)
-ts(71,"Dem Mann glaubt Aicke, dass er ein Buch gibt und ein Märchen erzählt.",@decl,1,[8],[176], [14],'Kapitel 9: Vorfeldbesetzung').
+ts(71,"Den Roman glaubt Aicke, dass er kennt und liebt.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
 % Extraktion ist ATB
-ts(72,"Dem Mann glaubt Aicke, dass er ein Buch gibt und dass er ein Märchen erzählt.",@decl,1,[8],[520], [13],'Kapitel 9: Vorfeldbesetzung').
+ts(72,"Den Roman glaubt Aicke, dass er kennt und dass er liebt.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+% Argumentspuren in koordinierten Verbletztprojektionen sind ausgeschlossen, alle Sätze sind eindeutig.
+ts(407,"dass er ihn kennt und liebt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(408,"dass er den Roman kennt und den Mann liebt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(409,"Den Roman kennt er und liebt sie.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(410,"Ihn kennt und liebt er.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(411,"Er kennt und liebt den Roman.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
 % Reflexiv in Koordination, noch ohne "sich" im Lexikon. Beim Einbau prüfen:
 % Der Generatorfilter für tote Konjunkte (setup.pl, generator_conjunct_index_path)
 % nimmt an, dass geteilte Argumente nur über eigene EPs realisiert werden.
