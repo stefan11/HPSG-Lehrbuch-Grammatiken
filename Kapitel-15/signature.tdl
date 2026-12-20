@@ -124,7 +124,7 @@ head_specifier_phrase  := headed_flexible_order_phrase & head_non_adjunct_phrase
 
 coord_phrase := phrase.
 
-verb_movement_rule := optionally_coherent_le & complex_word_dtrs.
+verb_movement_rule := optionally_cluster_forming_le & complex_word_dtrs.
 verb_initial_rule  := verb_movement_rule & complementizer_like_sign.
 mvf_rule           := verb_movement_rule.
 
@@ -289,9 +289,15 @@ verb_stem    := spr_saturated_le & underived_stem &
                 relational_arg0_le & empty_rel_sign.
 
 
-optionally_coherent_le := spr_saturated_le.
+; Das sind sowohl kohärent als auch optional kohärent konstruierende Verben.
+optionally_cluster_forming_le := spr_saturated_le.
 
-raising_verb := optionally_coherent_le & verb_stem.
+; Die optional kohärenten müssen von den obligatorisch kohärent konstruierenden unterscheidbar
+; bleiben, damit man unechte Mehrdeutigkeiten ausschließen kann (OPTIONALLY_COHERENT, siehe speed.pl).
+optionally_coherent_le :< optionally_cluster_forming_le.
+coherent_le :< optionally_cluster_forming_le.
+
+raising_verb := optionally_cluster_forming_le & verb_stem.
 
 modal_verb := bse_inf_verb_le & subj_raising_verb.
 aux_verb := coherent_le & verb_stem.
@@ -310,7 +316,8 @@ perfect_aux_verb := aux_verb & ppp_inf_verb_le & subj_raising_verb.
 
 non_flip_coherent_zu_inf_subj_raising_verb := coherent_le & subj_raising_verb & zu_inf_verb_le.
 
-phase_verb := subj_raising_verb & zu_inf_verb_le.
+; Phasenverben sind optional kohärent, scheinen ist obligatorisch kohärent.
+phase_verb := subj_raising_verb & zu_inf_verb_le & optionally_coherent_le.
 
 haben_perfect := perfect_aux_verb.
 
@@ -328,7 +335,6 @@ np_v_subj_zu_inf_control_verb := subj_control_verb & zu_inf_verb_le.
 
 np_np_v_obj_zu_inf_control_verb := obj_control_verb.
 
-coherent_le := optionally_coherent_le.
 
 non_flip_raising_verb := non_flip_verb_le & raising_verb.
 
@@ -483,7 +489,8 @@ adj_or_verb := non_spec_head.
 
 verb := non_modifier_head & adj_or_verb &
  [ vform vform,
-   flip  bool ].
+   flip  bool,
+   optionally_coherent bool ].
 
 adj := adj_or_verb & non_dsl_head & non_subj_head.
 attr_adj := intro_case_head & adj & pre_modifier_head.

@@ -248,9 +248,9 @@ ts(183,"dass der Mann den Aufsatz zu lesen morgen beginnt",@root,1,[],_Generated
 % Er sieht das Buch gelesen werden.
 ts(184,"Er sieht den Affen schlafen.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
 ts(185,"Er sieht es schlafen.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
-ts(186,"Er versucht, den Aufsatz zu lesen.",@decl,2,[1,1],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
-ts(187,"Er verspricht ihm, den Aufsatz zu lesen.",@decl,2,[1,1],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
-ts(188,"Er zwingt ihn, den Aufsatz zu lesen.",@decl,2,[1,1],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
+ts(186,"Er versucht, den Aufsatz zu lesen.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
+ts(187,"Er verspricht ihm, den Aufsatz zu lesen.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
+ts(188,"Er zwingt ihn, den Aufsatz zu lesen.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
 ts(189,"dass ihn der Mann zu lesen versucht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
 ts(190,"dass ihn zu lesen der Mann versucht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
 ts(191,"dass er ihn den Aufsatz lesen sah",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
@@ -258,6 +258,11 @@ ts(192,"Zu lachen beginnt er.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 15
 ts(193,"Den Aufsatz zu lesen beginnt er.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
 % es-expl < XP
 ts(194,"dass zu regnen es beginnt",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
+ts(195,"dass er es regnen sieht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
+% Das Objekt von kennen ist referentiell, also nur eine Lesart
+ts(196,"dass es er kennt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
+% optional kohärentes Verb im Vorfeld: nur eine Analyse
+ts(197,"Zu lachen beginnen wird er.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
 
 
 % Langer Satz

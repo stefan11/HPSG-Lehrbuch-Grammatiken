@@ -38,8 +38,13 @@ coord_phrase *>
 % Akkusativ. Diese notwendige Bedingung gilt schon vor der positionsabhängigen
 % Kasuszuweisung, nom/acc wird hier nicht entschieden. Lexikalischer Kasus
 % und Genitivzuweisung in nominalen Umgebungen bleiben frei.
+%
+% Gilt nicht für Extraktionsspuren: Ist der Füller eine Phrase (Zu lachen beginnen wird er.),
+% bleibt ARG-ST offen und die Beschränkung würde für immer verzögert. Die Normalform für optional
+% kohärente Verben (parser_coherence.pl) behält dann sicherheitshalber beide Analysen.
 (word,
- synsem:loc:cat:head:verb) *>
+ synsem:(loc:cat:head:verb,
+         trace:minus_or_vm)) *>
   synsem:loc:cat:arg_st:ArgSt goal generator_verbal_cases(ArgSt).
 
 fun generator_verbal_cases(-).

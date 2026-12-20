@@ -309,3 +309,29 @@ head_cluster_phrase *> (synsem:loc:cat:comps:(list_of_argument_synsems,
 % [Zum zweiten Mal die Weltmeisterschaft]_i errang_j Clarc 1965 _i _j.
 (head_cluster_phrase,
  non_head_dtrs:hd:synsem:loc:cat:head:vform:fin) *> non_head_dtrs:hd:synsem:loc:cat:head:dsl:local.
+
+
+% Optional kohärente Verben (versuchen, beginnen) können mit einer VP oder kohärent im
+% Verbalkomplex konstruieren. Ist die Semantik gleich, soll es nur eine Analyse geben.
+% OPTIONALLY_COHERENT unterscheidet diese Verben von den obligatorisch kohärenten. Das Merkmal
+% wird in syntax.pl und von TRALE (parser_coherence.pl) ausgewertet.
+optionally_coherent_le *>
+  synsem:loc:cat:head:optionally_coherent:plus.
+
+coherent_le *>
+  synsem:loc:cat:head:optionally_coherent:minus.
+
+verb_initial_rule *>
+  synsem:loc:cat:head:optionally_coherent:minus.
+
+fin_verb_infl_lr *>
+  (synsem:loc:cat:head:optionally_coherent:OC,
+   dtr:synsem:loc:cat:head:optionally_coherent:OC).
+
+bse_or_inf_verb_infl_lr *>
+  (synsem:loc:cat:head:optionally_coherent:OC,
+   dtr:synsem:loc:cat:head:optionally_coherent:OC).
+
+v_trace *>
+  synsem:loc:cat:head:(dsl:cat:head:optionally_coherent:OC,
+                       optionally_coherent:OC).

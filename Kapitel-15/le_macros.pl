@@ -737,7 +737,7 @@ undelayed_list_of_non_complex_forming_synsems([(@non_complex_forming_synsem)|T])
 % Anhebungsverben aber auch die Verbbewegungsregel
 % optional kohärente Verben zeihen alle Elemente von COMPS an.
 % Es können weitere Argumente hinzukommen. Das Subjekt bei Hilfsverben und dann zusätzlich noch das Subjekt bei ACI-Verben.
-optionally_coherent_le *>
+optionally_cluster_forming_le *>
   synsem:loc:cat:arg_st:[loc:cat:comps:Comps|(list_of_non_complex_forming_synsems,
                                               append_known_prefix(Comps,_))].
 

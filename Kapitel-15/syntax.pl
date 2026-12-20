@@ -554,6 +554,16 @@ head_specifier_phrase  *> synsem:lex:minus.
 
 head_cluster_phrase *> head_dtr:synsem:trace:minus_or_vm.
 
+% Wenn eine vorangestellte Phrase über das Cluster-Schema kombiniert wird, darf sie nicht
+% vollständig sein, denn vollständige Phrasen werden über das Kopf-Argument-Schema abgebunden.
+%
+% Den Aufsatz zu lesen versucht er.
+%
+% Das gilt nur für optional kohärente Verben. Die anderen brauchen immer das Verbalkomplexschema.
+(head_cluster_phrase,
+ synsem:loc:cat:head:optionally_coherent:plus,
+ non_head_dtrs:hd:e_trace) *> non_head_dtrs:hd:synsem:loc:cat:comps:ne_list.
+
 
 % Geht durch eine Liste und gibt dem letzten Element die
 % Person und Numerus-Merkmale, wenn die Liste mit einer NP_str
