@@ -280,7 +280,7 @@ ts(197,"Zu lachen beginnen wird er.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapi
 tg(1,"Der Affe schläft.",@decl,1,'Aus Kapitel-09: Grundfall').
 
 tg(2,"Lacht der Affe?",@interrog,2,'Aus Kapitel-12: Generierung').
-tg(4,"Schläft der Affe und das Kind?",@root,3,'Aus Kapitel-08: Nominale Koordination mit delayed constraints').
+tg(4,"Schlafen der Affe und das Kind?",@root,2,'Aus Kapitel-08: Nominale Koordination mit delayed constraints').
 tg(5,"Kennt und liebt das Kind den Roman?",@interrog,2,'Aus Kapitel-08: Verbale Koordination').
 
 tg(7,"Den Roman kennt er.",@decl,2,'Aus Kapitel-09: RELS/HCONS-Pfade').

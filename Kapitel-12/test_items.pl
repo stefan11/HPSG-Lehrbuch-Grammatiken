@@ -214,7 +214,7 @@ tg(4,"Der Affe, von dessen Kind er ein Bild kennt, lacht.",@decl,2,'Generierung'
 
 tg(5,"Der Affe schläft.",@decl,1,'Aus Kapitel-09: Grundfall').
 
-tg(7,"Schläft der Affe und das Kind?",@root,3,'Aus Kapitel-08: Nominale Koordination mit delayed constraints').
+tg(7,"Schlafen der Affe und das Kind?",@root,2,'Aus Kapitel-08: Nominale Koordination mit delayed constraints').
 tg(8,"Kennt und liebt das Kind den Roman?",@interrog,2,'Aus Kapitel-08: Verbale Koordination').
 
 tg(10,"Den Roman kennt er.",@decl,2,'Aus Kapitel-09: RELS/HCONS-Pfade').

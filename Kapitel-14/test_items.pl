@@ -258,7 +258,7 @@ tg(7,"Der Affe, von dessen Kind er ein Bild kennt, lacht.",@decl,2,'Relativsatz'
 tg(8,"Der Affe schläft.",@decl,1,'Aus Kapitel-09: Grundfall').
 
 tg(9,"Lacht der Affe?",@interrog,2,'Aus Kapitel-12: Generierung').
-tg(11,"Schläft der Affe und das Kind?",@root,3,'Aus Kapitel-08: Nominale Koordination mit delayed constraints').
+tg(11,"Schlafen der Affe und das Kind?",@root,2,'Aus Kapitel-08: Nominale Koordination mit delayed constraints').
 tg(12,"Kennt und liebt das Kind den Roman?",@interrog,2,'Aus Kapitel-08: Verbale Koordination').
 
 tg(14,"Den Roman kennt er.",@decl,2,'Aus Kapitel-09: RELS/HCONS-Pfade').
