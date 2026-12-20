@@ -84,6 +84,19 @@ cont_path([synsem,loc,cont]).
 liszt_path([rels]).
 hcons_path([hcons]).
 
+% Warnungen für Lexikoneinträge, siehe Kapitel 16.
+:- ale_flag(lexical_valence_checks,_,on).
+
+% RELS und HCONS müssen geschlossen sein, sonst scheitert die Generierung. rels:hd:R legt nur das
+% erste Element fest, rels:[R] die ganze Liste.
+lexical_valence_check([],bot,[rels],closed).
+lexical_valence_check([],bot,[hcons],closed).
+
+% Koordination: Ob es einen Quantor und eine qeq-Beschränkung gibt (NPen) oder nicht (Verben), steht
+% erst fest, wenn die Konjunkte bekannt sind (coord_sem).
+lexical_valence_exception(conj_word,[rels]).
+lexical_valence_exception(conj_word,[hcons]).
+
 % Generator: Die Verbspur bezieht Valenz und Semantik von einem ausgewaehlten
 % Verb (auch einer Wortkoordination). Sie verbraucht dessen Relationen nicht
 % ein zweites Mal. Die Quellbeschreibung entspricht der Tochter der V1-Regel.
