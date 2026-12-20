@@ -1148,6 +1148,11 @@ los --->
 
 vor ---> @non_trans_particle(a_ vor).
 
+% im Voraus: vor-schlafen, vor-vor-schenken
+vor --->
+(unrestricted_scopal_modifying_particle,
+ rels:[vor_rel]).
+
 
 
 % Das ist ein Trick, der gebraucht wird,
@@ -1174,7 +1179,11 @@ particle *>
    rels:hd:beginnen_rel)
  ;
    (phon:[a_ vor],
-    @non_trans_particle(a_ vor))).
+    @non_trans_particle(a_ vor))
+ ;
+   (phon:[a_ vor],
+    unrestricted_scopal_modifying_particle,
+    rels:hd:vor_rel)).
 
 an  ---> @comp_prep(an_pform, acc).
 auf ---> @comp_prep(auf_pform,acc).

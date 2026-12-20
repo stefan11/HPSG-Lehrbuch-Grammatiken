@@ -1060,7 +1060,7 @@ parser_argument_support(
     argument([arg],[loc,cat,head],part,[realized]),
     synsem:loc:cat:head:part,
     [synsem],
-    bypass(synsem:loc:cat:head:coord)).
+    no_bypass).
 
 
 % Zeige Verletzung von verletzbaren Beschränkungen.

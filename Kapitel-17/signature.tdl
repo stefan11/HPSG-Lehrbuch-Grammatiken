@@ -551,6 +551,8 @@ modifying_particle           :< particle.
 
 subj_less_scopal_modifying_particle := modifying_particle & scopal_v_modifier_word & saturated_word.
 subj_isect_modifying_particle       := modifying_particle & isect_v_modifier_le & ltop_lbl_le.
+; vor (= im Voraus): vor-schlafen, vor-vor-schenken
+unrestricted_scopal_modifying_particle := modifying_particle & scopal_v_modifier_word & saturated_word.
 
 non_trans_particle := particle & saturated_word & non_scopal_non_relational_le.
 
@@ -1009,6 +1011,7 @@ versuchen_rel := verbal_arg013_relation.
 ; Es beginnt zu lachen.
 ; Es lacht los.
 beginnen_rel := verbal_arg03_relation.
+vor_rel := verbal_arg03_relation.
 
 
 ; Kopula

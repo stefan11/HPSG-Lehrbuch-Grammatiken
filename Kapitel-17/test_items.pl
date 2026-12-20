@@ -611,7 +611,8 @@ ts(405,"dass er es regnen sieht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 1
 ts(406,"dass es er kennt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 15: Anhebung und Kontrolle').
 
 
-ts(340,"Er schlägt die Frau vor.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').
+% Die Frau wäre mehrdeutig: vorschlagen bzw. vor (= im Voraus) + schlagen. Einen Roman kann man nicht schlagen.
+ts(340,"Aicke schlägt den Roman vor.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
 ts(341,"Er lacht los.",@decl,1,[1],[5],[3],'Kapitel 18: Partikelverben').
 ts(342,"Er lacht ihn los.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
 ts(343,"Er lacht ihn an.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').
@@ -627,6 +628,29 @@ ts(351,"Das loslachende Kind fetzt.",@decl,1,[1],[3],[3],'Kapitel 18: Partikelve
 ts(352,"Das angelachte  Kind fetzt.",@decl,1,[1],[5],[5],'Kapitel 18: Partikelverben').
 ts(353,"Der das Kind anlachende Affe fetzt.",@decl,1,[1],[3],[3],'Kapitel 18: Partikelverben').
 ts(354,"Der anzulachende Affe fetzt.",@decl,1,[1],[7],[7],'Kapitel 18: Partikelverben').
+
+% Iteration von Partikeln: vor kann mit ein-, zwei- und dreistelligen Verben kombiniert werden.
+ts(377,"dass er vorschläft",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(378,"dass er vorvorschläft",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(379,"dass er das Buch vorliest",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(380,"dass er das Buch vorvorliest",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(381,"dass er ihm das Buch vorvorschenkt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(382,"dass das Buch vorvorgelesen wurde",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(383,"dass er vorvorgeschlafen hat",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(384,"Er versucht vorvorzuschlafen.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(385,"der vorschlafende Mann",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+
+% Verschiedene Partikeln: los, herum und an verlangen ein Verb mit genau einem Argument, das Partikeln enthalten kann.
+ts(387,"dass er vorloslacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(388,"dass er losvorlacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(389,"dass er ihn voranlacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(390,"dass er ihn loslacht",@root,0,[],[],[],'Kapitel 18: Partikelverben').
+
+% Mit einer Partikel ist Verberststellung möglich, mit mehreren nicht, weil die Verbspur nur eine Partikel aufnehmen kann.
+ts(391,"Er schläft vor.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(392,"Er schläft vor vor.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(393,"Heute lacht er vor los.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(394,"dass er vor los lacht",@root,0,[],[],[],'Kapitel 18: Partikelverben').
 
 
 

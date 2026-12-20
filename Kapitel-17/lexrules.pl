@@ -765,14 +765,17 @@ transparent_particle_verb_lr *>
  synsem:(loc:(cat:(head:Head,
                    da:DA,
                    spr:Spr,
-                   arg_st:[(@argument,
-                            arg:(loc:(cat:(head:(part,
-                                                 subj:ParticleSubj,
-                                                 mod:InputSynsem),
-                                           comps:ParticleComps),
-                                      cont:ParticleCont),
-                                 lex:plus))
-                          |append(append(ParticleComps,ParticleSubj),InputArgSt)]),
+                   % Die neue Partikel steht hinter den bereits vorhandenen, denn das erste
+                   % Element wird zuerst mit dem Verb kombiniert: [vor [los lachen]].
+                   arg_st:append(Particles,
+                                 [(@argument,
+                                   arg:(loc:(cat:(head:(part,
+                                                        subj:ParticleSubj,
+                                                        mod:InputSynsem),
+                                                  comps:ParticleComps),
+                                             cont:ParticleCont),
+                                        lex:plus))
+                                 |append(append(ParticleComps,ParticleSubj),Args)])),
               cont:ParticleCont),
                    % nucleus:non_psoa_rel\)\),        % Diese Beschränkung ist nur aus technischen Gründen hier.
                                        % Sie sorgt dafür, daß die Adjektivflexionsregel für skopale
@@ -797,11 +800,15 @@ transparent_particle_verb_lr *>
                              verb),
                        da:DA,
                        spr:Spr,
-                       arg_st:(InputArgSt,
-                              [arg:lex:minus]) % Das schränkt die Eingabe auf intransitive Verben ein.
-                                               % Diese Beschränkung ist linguistisch nicht nötig, da
-                                               % sie außerdem von den Partikeln (MOD) kommt. Ohne diese
-                                               % Beschränkung wird allerdings unnötig ein riesiges Lexikon erzeugt.
+                       arg_st:append((Particles,
+                                      list_of_complex_forming_arguments),
+                                     (Args,
+                                      ne_list,
+                                      list_of_nominal_arguments))
+                                               % Die Eingabe kann bereits Partikeln enthalten
+                                               % (vorvorschlafen, losvorlachen). Wie viele Argumente das
+                                               % Verb haben darf, legen die Partikeln über MOD fest.
+                                               % Die Iteration wird nur durch lex_rule_depth begrenzt.
                         ),
                 nonloc:Nonloc,
                 lex:Lex,
@@ -811,6 +818,32 @@ transparent_particle_verb_lr *>
         inf_marking:Zu,
         infl:Infl)
  ).
+
+
+% Schließt Hilfsverben, Modalverben, Kontrollverben usw. aus.
+fun list_of_nominal_arguments(-).
+list_of_nominal_arguments(L) if
+   when( (L=(e_list;ne_list)),
+         undelayed_list_of_nominal_arguments(L) ).
+
+undelayed_list_of_nominal_arguments([]) if true.
+undelayed_list_of_nominal_arguments([arg:loc:cat:head:noun|T]) if
+   list_of_nominal_arguments(T).
+
+
+% Im Prinzip ist das eine Liste von LEX+-Elementen, aber das
+% würde ein zu großes Lexikon erzeugen, das Lexikoneinträge enthält,
+% die wegen syntaktischer Prinzipien nie genutzt werden würden.
+% Für die hier interessierenden Fälle sind nur die Partikeln interessant,
+% also wird eine Einschränkung auf die Wortart vorgenommen.
+fun list_of_complex_forming_arguments(-).
+list_of_complex_forming_arguments(L) if
+   when( (L=(e_list;ne_list)),
+         undelayed_list_of_complex_forming_arguments(L) ).
+
+undelayed_list_of_complex_forming_arguments([]) if true.
+undelayed_list_of_complex_forming_arguments([arg:loc:cat:head:part|T]) if     %([arg:lex:plus|T]) if
+   list_of_complex_forming_arguments(T).
 
 
 transparent_particle_verb_lr lex_rule
