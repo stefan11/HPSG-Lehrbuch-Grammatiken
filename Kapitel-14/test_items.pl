@@ -10,6 +10,9 @@
 % Beispiele, die Permutationen voneinander sind, muss man nicht erneut testen.
 % skip_generator_test([36,52,53,54]).
 
+% Diese Wortform gibt es nicht: Ersatzinfinitiv.
+unknown_words([gedurft]).
+
 
 ts(1,"Der Affe schläft.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
 ts(2,"der Affe das Kind kennt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 4: Valenz, Kopfmerkmale, Kopfmerkmalsprinzip, Kopf-Komplement-Strukturen, Kopf-Spezifikator-Strukturen').
