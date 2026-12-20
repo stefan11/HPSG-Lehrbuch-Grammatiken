@@ -395,13 +395,9 @@ arg3_relation := relation & [
 
 arg01_relation := arg0_relation & arg1_relation.
 
-arg02_relation := arg0_relation & arg2_relation.
-
-arg012_relation := arg01_relation & arg02_relation.
+arg012_relation := arg01_relation & arg12_relation.
 
 arg0123_relation := arg012_relation & arg3_relation.
-
-arg023_relation := arg02_relation & arg3_relation.
 
 arg12_relation := arg1_relation & arg2_relation.
 
@@ -447,7 +443,7 @@ grauen_rel := arg01_relation.
 
 poss_rel := arg012_relation.
 
-tochter_rel := arg02_relation.
+tochter_rel := arg01_relation.
 
 
 conjunction_rel := arg0_relation & [
