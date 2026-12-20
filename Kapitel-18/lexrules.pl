@@ -149,7 +149,7 @@ fin_verb_infl_lr *>
   rels:[(%temo,
          lbl:TenseLTop,
          arg0:Event,
-         arg3:LTop)|Rels],
+         arg1:LTop)|Rels],
   hcons:HCons,
   inf_marking:minus,
   dtr:( stem,
@@ -488,7 +488,7 @@ part_derivation_lr *>
 bse_or_ppp_part_derivation_lr *>
  (%derived_stem & isect_modifier & relational_lr
   rels:hd:(arg0:Ind,
-           arg3:VLTop),
+           arg1:VLTop),
   dtr:synsem:loc:cont:(ltop:VLTop,
                        ind:Ind)).
 
@@ -561,12 +561,11 @@ inf_part_derivation_lr *>
 inf_part_derivation_lr *>
  (rels:[(pres_ind,
          arg0:Ind,
-         arg3:ModalLTop),
+         arg1:ModalLTop),
         (dürfen_können_müssen_sollen_rel,
          lbl:ModalLTop,
          arg0:Ind,
-         %arg1:SubjInd,
-         arg3:VLTop)|Rels],
+         arg1:VLTop)|Rels],
   dtr:(synsem:loc:(%cat:head:subj:hd:arg:loc:cont:ind:SubjInd,
                    cont:ltop:VLTop),
        rels:Rels)).
@@ -977,12 +976,11 @@ bar_derivation_lr *>
  inf_marking:minus,
  rels:[(pres_ind,
          arg0:Ind,
-         arg3:ModalLTop),
+         arg1:ModalLTop),
         (können_rel, % dürfen_können_müssen_sollen_rel,
          lbl:ModalLTop,
          arg0:Ind,
-         %arg1:SubjInd,
-         arg3:VLTop)|Rels],
+         arg1:VLTop)|Rels],
  dtr:(stem,
       synsem:(loc:(cat:(head:(verb,
                               aux:minus),
@@ -1034,7 +1032,7 @@ ge_e_nominalization_lr *>
        fk:nfk_1,
        morphophon:gen_e:minus),
  rels:hd:(repeated_event_rel,
-          arg3:VLTop),
+          arg1:VLTop),
  dtr:(stem,
       synsem:loc:(cat:head:(verb,
                             aux:minus),

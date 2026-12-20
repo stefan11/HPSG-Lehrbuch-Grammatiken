@@ -432,7 +432,7 @@ simple_ppp_passive_aux_verb := simple_non_relational_passive_aux_verb & ppp_pass
 agentive_passive_aux_verb :< simple_ppp_passive_aux_verb.
 
 ; this mentions the result state.
-stative_passive_aux_verb  := simple_passive_aux_verb & ppp_inf_verb_le & relational_raising_verb.
+stative_passive_aux_verb  := simple_passive_aux_verb & ppp_inf_verb_le & scopal_arg1_raising_verb.
 
 
 modal_verb_or_modal_zu_inf := verb_stem.
@@ -443,7 +443,7 @@ modal_verb_or_modal_zu_inf := verb_stem.
 ; Das Buch ist zu lesen.
 ; * das zu lesen seiende Buch
 ; ?? das zu lesen gewesene Buch
-modal_zu_inf := zu_inf_verb_le & relational_raising_verb & aux_verb & modal_verb_or_modal_zu_inf.
+modal_zu_inf := zu_inf_verb_le & scopal_arg1_raising_verb & aux_verb & modal_verb_or_modal_zu_inf.
 
 modal_sein  := simple_passive_aux_verb  & modal_zu_inf. 
 modal_haben := subj_raising_verb & modal_zu_inf. 
@@ -464,6 +464,10 @@ raising_verb := optionally_cluster_forming_le & verb_stem.
 
 relational_raising_verb := raising_verb & relational_verb_stem.
 
+; Die eingebettete Proposition ist ARG1 (scheinen) bzw. ARG2 (sehen).
+scopal_arg1_raising_verb := relational_raising_verb.
+scopal_arg2_raising_verb := relational_raising_verb.
+
 dative_passive_aux_verb   := ppp_passive_aux_verb & non_scopal_non_relational_le.
 
 ; todo: nicht raising sondern control_verb
@@ -479,11 +483,11 @@ ppp_inf_verb_le := raising_verb & coherent_le.
 zu_inf_verb_le := non_flip_verb_stem.
 
 
-subj_raising_verb := relational_raising_verb.
+subj_raising_verb := scopal_arg1_raising_verb.
 
-aci_verb := bse_inf_verb_le.
+aci_verb := bse_inf_verb_le & scopal_arg2_raising_verb.
 
-lassen_passive := bse_inf_verb_le & passive_aux_verb.
+lassen_passive := bse_inf_verb_le & passive_aux_verb & scopal_arg2_raising_verb.
 
 copula_verb := coherent_le & subj_raising_verb & non_flip_verb_stem.
 
@@ -930,20 +934,13 @@ arg3_relation := relation & [
 
 arg01_relation := arg0_relation & arg1_relation.
 
-arg02_relation := arg0_relation & arg2_relation.
+arg012_relation := arg01_relation & arg12_relation.
 
-arg03_relation := arg0_relation & arg3_relation.
+arg0123_relation := arg012_relation & arg3_relation.
 
-arg012_relation := arg01_relation & arg02_relation.
-
-arg013_relation := arg01_relation & arg03_relation.
-
-arg0123_relation := arg012_relation & arg013_relation.
-
-; decided to just number arguments in order of appearance.
-; maybe we have generalizations over roles, not sure yet.
-; 03.10.2026
-; arg023_relation := arg02_relation & arg03_relation.
+; Die Argumente sind einfach durchnummeriert: Das erste Argument jeder Relation ist ARG1, auch bei
+; grauen_rel, tochter_rel und bei skopalen Operatoren (nicht_rel, beginnen_rel, perfect_rel, ...).
+; An den Nummern sind also keine Rollen festgemacht. Er lacht los. = Er beginnt zu lachen.
 
 arg12_relation := arg1_relation & arg2_relation.
 
@@ -963,10 +960,10 @@ stolz_auf_rel :< arg012_relation.
 gerichtet_auf := verbal_arg012_relation.
 
 
-angeblich_rel      := arg3_relation.
-mutmaßlich_rel     := arg3_relation.
-nicht_rel          := arg3_relation.
-wahrscheinlich_rel := arg3_relation.
+angeblich_rel      := arg1_relation.
+mutmaßlich_rel     := arg1_relation.
+nicht_rel          := arg1_relation.
+wahrscheinlich_rel := arg1_relation.
 
 
 ; Am-Progressiv / Dynamizität: Er ist am Lachen. ✓ (Aktivität), ?Es ist am Stinken. ✗ (Zustand)
@@ -1039,30 +1036,27 @@ verbal_relation := arg0_relation & [
 ; Dadurch kann das dann auch für Koordinationen genutzt werden.
 
 verbal_arg01_relation   := verbal_relation & arg01_relation.
-verbal_arg02_relation   := verbal_relation & arg02_relation.
-verbal_arg03_relation   := verbal_relation & arg03_relation.
 verbal_arg012_relation  := verbal_relation & arg012_relation.
-verbal_arg013_relation  := verbal_relation & arg013_relation.
 verbal_arg0123_relation := verbal_relation & arg0123_relation.
 
 
-lassen_rel := verbal_arg013_relation.
-lassen_passive_rel := verbal_arg013_relation. ; nur zum Testen
-sehen_rel  := verbal_arg013_relation.
+lassen_rel := verbal_arg012_relation.
+lassen_passive_rel := verbal_arg012_relation. ; nur zum Testen
+sehen_rel  := verbal_arg012_relation.
 
-versuchen_rel := verbal_arg013_relation.
+versuchen_rel := verbal_arg012_relation.
 
 ; Es beginnt zu lachen.
 ; Es lacht los.
-beginnen_rel := verbal_arg03_relation.
-herum_rel := verbal_arg03_relation.
-vor_rel := verbal_arg03_relation.
+beginnen_rel := verbal_arg01_relation.
+herum_rel := verbal_arg01_relation.
+vor_rel := verbal_arg01_relation.
 
 
 ; Kopula
-support_rel :< arg03_relation.
+support_rel :< arg01_relation.
 
-scheinen_rel := verbal_arg03_relation.
+scheinen_rel := verbal_arg01_relation.
 
 
 arbeiten_rel  := verbal_arg01_relation.
@@ -1138,7 +1132,7 @@ versprechen_rel := verbal_arg0123_relation.
 zwingen_rel     := verbal_arg0123_relation.
 
 
-grauen_rel  := verbal_arg02_relation.
+grauen_rel  := verbal_arg01_relation.
 
 sterben_rel := verbal_arg01_relation.
 
@@ -1165,9 +1159,9 @@ an_temporal_rel := an_rel & temporal_arg12_rel.
 an_locative_rel := an_rel & locative_arg12_rel.
 
 
-bild_rel    := arg02_relation.
-tochter_rel := arg02_relation.
-sohn_rel    := arg02_relation.
+bild_rel    := arg01_relation.
+tochter_rel := arg01_relation.
+sohn_rel    := arg01_relation.
 
 
 conjunction_rel := arg0_relation & [
@@ -1187,7 +1181,7 @@ und_rel := conjunction_rel.
 und_n_rel := conjunction_n_rel & und_rel.
 und_v_rel := conjunction_v_rel & und_rel.
 
-modal_rel := verbal_arg03_relation.
+modal_rel := verbal_arg01_relation.
 
 dürfen_können_müssen_sollen_rel :< modal_rel.
 können_müssen_sollen_rel :< dürfen_können_müssen_sollen_rel.
@@ -1199,16 +1193,16 @@ dürfen_rel := dürfen_können_müssen_sollen_rel.
 können_rel := können_müssen_rel.
 
 ; Gelache, Gerenne: Nominalisierung eines wiederholten Ereignisses
-repeated_event_rel := arg03_relation.
+repeated_event_rel := arg01_relation.
 müssen_rel := können_müssen_rel & müssen_sollen_rel.
 sollen_rel := müssen_sollen_rel.
-wollen_rel := modal_rel. ; & verbal_arg013_relation.
+wollen_rel := modal_rel. ; & verbal_arg012_relation.
 
-futur_rel   := arg03_relation.
-perfect_rel := arg03_relation.
+futur_rel   := arg01_relation.
+perfect_rel := arg01_relation.
 
 ; placeholder for decompositional analysis
-stative_passive_rel := arg03_relation.
+stative_passive_rel := arg01_relation.
 
 
 event_or_index := bot & [
@@ -1246,7 +1240,7 @@ assertion  := assertion_or_imperative & assertion_or_interrogative.
 
 
 ; tense and mood are collapsed
-temo := arg03_relation.
+temo := arg01_relation.
 
 ;    tense
 pres := temo.
