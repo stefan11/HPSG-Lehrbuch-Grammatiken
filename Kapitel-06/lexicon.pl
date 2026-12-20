@@ -71,7 +71,6 @@ schwierige   ---> @attr_adj(schwierig_rel).
 
 affe   ---> @noun(nom,       mas,sg,affe_rel).
 affen  ---> @noun(gen_or_dat_or_acc,mas,sg,affe_rel).
-affen  ---> @noun(case,      mas,pl,affe_rel).
 
 beispiel ---> @noun(nom_or_dat_or_acc,neu,sg,beispiel_rel).
 

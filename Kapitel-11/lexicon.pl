@@ -98,7 +98,6 @@ schwierige   ---> @attr_adj(schwierig_rel).
 
 affe   ---> @noun(nom,       mas,sg,affe_rel,animal).
 affen  ---> @noun(gen_or_dat_or_acc,mas,sg,affe_rel,animal).
-affen  ---> @noun(case,      mas,pl,affe_rel,animal).
 
 ball ---> @noun(nom_or_dat_or_acc,mas,sg,ball_rel,thing).
 
