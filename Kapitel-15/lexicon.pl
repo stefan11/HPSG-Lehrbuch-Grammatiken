@@ -615,6 +615,17 @@ fetz ---> @np_or_cp_verb(fetzen_rel),
           @vflex_em(minus),
           @vflex_bet1(plus).
 
+% Dass Aicke lacht, freut mich.
+freu ---> @cp_np_verb(freuen_rel),
+          @vflex_fk(v_weak),
+          @vflex_ep(minus),
+          @vflex_sm(minus),
+          @vflex_pl_n(minus),
+          @vflex_spe(minus),
+          @vflex_tm(minus),
+          @vflex_em(minus),
+          @vflex_bet1(plus).
+
 glaub ---> @glauben_denken_verb(glauben_rel,agentive),
           @vflex_fk(v_weak),
           @vflex_ep(minus),

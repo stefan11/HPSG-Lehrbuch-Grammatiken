@@ -501,6 +501,9 @@ nerg_verb          := relational_verb_stem & non_aux_verb.
 ; stimmen, fetzen
 np_or_cp_verb := nerg_verb & non_scopal_le & incoherent_le.
 
+; Dass ... freut mich.
+cp_np_verb := nerg_verb & non_scopal_le & incoherent_le.
+
 intrans_nerg_verb  := intrans_verb & nerg_verb.
 intrans_unacc_verb := intrans_verb & non_aux_verb.
 
@@ -1075,6 +1078,9 @@ denken_an_rel := verbal_arg012_relation.
 
 
 glauben_rel   := verbal_arg012_relation.
+; * Ich werde gefreut.
+freuen_rel    := verbal_arg012_relation & [
+                 passive minus].
 
 erlauben_rel    := verbal_arg0123_relation.
 

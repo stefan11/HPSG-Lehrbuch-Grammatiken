@@ -346,6 +346,9 @@ intrans_verb := non_flip_verb_le.
 
 np_or_cp_verb := non_flip_verb_le & non_scopal_le.
 
+; Dass ... freut mich.
+cp_np_verb := non_flip_verb_le & non_scopal_le.
+
 non_scopal_verb_stem := verb_stem & non_scopal_le.
 
 non_scopal_intrans_verb := intrans_verb & non_scopal_verb_stem.
@@ -693,6 +696,7 @@ helfen_rel    := arg012_relation.
 
 denken_an_rel := arg012_relation.
 glauben_rel   := arg012_relation.
+freuen_rel    := arg012_relation.
 
 
 in_rel        := arg12_relation.

@@ -854,6 +854,25 @@ np_or_cp_verb(Relation,Aktionsart,_Sort) :=
   synsem:loc:cont:aktionsart:Aktionsart,
   rels:hd:Relation).
 
+% Dass Aicke lacht, freut mich.
+% Das Subjekt ist eine CP und steht wie alle Subjekte am Ende der ARG-ST.
+cp_np_verb *>
+ (% nerg_verb & non_scopal_le & incoherent_le
+  synsem:loc:cat:arg_st:[ @np_str(Ind),
+                          (@argument,
+                           arg:loc:(cat:(head:(comp,
+                                               cform:dass),
+                                         spr:list_of_spirits,
+                                         comps:list_of_spirits),
+                                    cont:ltop:LTop)) ],
+  rels:[(arg1:LTop,
+         arg2:Ind)]).
+
+cp_np_verb(Relation,Aktionsart) :=
+ (cp_np_verb,
+  synsem:loc:cont:aktionsart:Aktionsart,
+  rels:hd:Relation).
+
 glauben_denken_verb *>
  (%intrans_nerg_verb,
   synsem:loc:cat:arg_st:[ (@argument,

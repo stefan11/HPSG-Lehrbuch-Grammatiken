@@ -259,8 +259,10 @@ ts(413,"Jede Frau und jeder Mann kennen ein Buch.",@decl,1,_Scopes,_Generated,_G
 %t(125,"Er arbeitet der ganze Tag.", @decl,0,'Kapitel 13: Kasus').
 %t(126,"weil der ganze Tag gearbeitet wurde."@decl,0,'Kapitel 13: Kasus').
 
-%ts(150,"Dass Aicke lacht, freut mich.",@decl,1,[],'Kapitel 13: Kasus').
-%ts(151,"Dass Aicke lacht, freut er.",  @root,0,[],'Kapitel 13: Kasus').
+ts(150,"Dass Aicke lacht, freut mich.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
+ts(151,"Dass Aicke lacht, freut er.",@decl,0,[],_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
+ts(414,"Dass Aicke lacht, hat mich gefreut.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
+ts(415,"Dass Aicke lacht, wird mich freuen.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 13: Kasus').
 
 
 

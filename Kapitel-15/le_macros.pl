@@ -688,6 +688,22 @@ np_or_cp_verb(Relation) :=
  (np_or_cp_verb,
   rels:hd:Relation).
 
+% Dass Aicke lacht, freut mich.
+% Das Subjekt ist eine CP und steht wie alle Subjekte am Ende der ARG-ST.
+cp_np_verb *>
+ (synsem:loc:cat:arg_st:[ @np_str(Ind),
+                          loc:(cat:(head:(comp,
+                                          cform:dass),
+                                    spr:[],
+                                    comps:[]),
+                               cont:ltop:LTop) ],
+  rels:[(arg1:LTop,
+         arg2:Ind)]).
+
+cp_np_verb(Relation) :=
+ (cp_np_verb,
+  rels:hd:Relation).
+
 glauben_denken_verb *>
  (%intrans_verb,
   synsem:loc:cat:arg_st:[ (loc:(cat:(head:(comp,
