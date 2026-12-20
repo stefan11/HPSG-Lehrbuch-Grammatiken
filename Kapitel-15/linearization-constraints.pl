@@ -35,6 +35,15 @@ lp_rule('PP < dass-CP',
                       cform:dass),
         [apply(generation),penalty(hard)]).
 
+% Expletives es vor verbalen Projektionen. Andere NPen können vor es stehen:
+% dass er es regnen sieht
+% * dass zu regnen es beginnt
+lp_rule('NP[expl] < VP',
+        loc:(cat:head:noun,
+             cont:ind:expl),
+        loc:cat:head:verb,
+        [apply(both),penalty(hard)]).
+
 % Belebtes vor Unbelebtem (Sorten am Index, siehe signature.tdl).
 % Die Belohnung kann eine andere LP-Strafe für dasselbe Paar ausgleichen.
 lp_rule('belebt < unbelebt',

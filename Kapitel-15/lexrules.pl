@@ -98,20 +98,16 @@ morphs
 */
 
 infl_lr *>
-  (affix:fk:FK,
-   dtr:infl:fk:FK).
+  (dtr:infl:fk:FK,
+   affix:fk:FK).
 
 % Nomina und Verben haben morphophonologische Merkmale,
 % die mit dem Affix übereinstimmen müssen.
 n_v_infl_lr *>
   (%infl_lr,
-   affix:(Affix,
-          morphophon:Morphophon),
-   dtr:infl:(morphophon:Morphophon,
-               affix_:Affix)).           % Das wird theoretisch nicht gebraucht.
-                                          % Es ist nur hier, da die relationalen Beschränkungen an LRen
-                                          % nur auf den Input der Regel zugreifen können.
-                                          % Deshalb reicht es nicht, Information im Output zu haben.
+   dtr:infl:morphophon:Morphophon,
+   affix:morphophon:Morphophon).
+
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Flexionsregel für finite Verben
@@ -165,18 +161,16 @@ irreg_infl_lr *>
 
 fin_verb_infl_lr lex_rule
 ( stem,
-  infl:(v_stems:VStems,
-        affix_:(Affix,
-                fin_verb_i_suffix, % Das muß hier auch maximal spezifisch sein, da die Typinferenz, die
-                                              % aus dem Vorhandensein von NUM und PER auf die Finitheit schließt,
-                                              % erst angewendet wird, wenn die linke Regelseite angeguckt wird.
-                phon:[(a_ AffixPhon)])),
+  infl:v_stems:VStems,
   Dtr
 ) 
  **>
 ( reg_fin_verb_infl_lr,
 %  phon:[a_ lacht],
-  dtr:Dtr)
+  dtr:Dtr,
+  affix:(Affix,
+         fin_verb_i_suffix,
+         phon:[(a_ AffixPhon)]))
 if get_irreg_v_stem(Affix,VStems,a_ IStem) 
 morphs
   X becomes (X,AffixPhon) when IStem = none,
@@ -247,29 +241,20 @@ inf_verb_infl_lr *>
 
 
 bse_verb_infl_lr lex_rule
- (infl:affix_:(verb_i_suffix,             % Muß hier alles noch mal erwähnt werden, da nur der LR-Input berücksichtigt wird.
-               phon:[(a_ AffixPhon)],
-               per:first,
-               num:pl,
-               temo:pres_ind),
-  Dtr)
+  Dtr
  **>
 ( reg_bse_verb_infl_lr,
-  dtr:Dtr
-  )
+  dtr:Dtr,
+  affix:phon:[(a_ AffixPhon)])
 morphs
   X becomes (X,AffixPhon).
 
 inf_verb_infl_lr lex_rule
- (infl:affix_:(verb_i_suffix,
-               phon:[(a_ AffixPhon)],
-               per:first,
-               num:pl,
-               temo:pres_ind),
-  Dtr)
+  Dtr
  **>
 ( reg_inf_verb_infl_lr,
-  dtr:Dtr)
+  dtr:Dtr,
+  affix:phon:[(a_ AffixPhon)])
 morphs
   X becomes (X,AffixPhon).
 

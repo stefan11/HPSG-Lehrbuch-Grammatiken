@@ -247,7 +247,8 @@ np_lex :=
 
 np_str(Ind) :=
   (@np_str,
-   loc:cont:ind:Ind).
+   loc:cont:ind:(ref,
+                 Ind)).
 
 np_str(Per,Num) :=
   (@np_str,
@@ -260,7 +261,12 @@ lex(Case) :=
 
 np(Ind) :=
   (@np,
-   loc:cont:ind:Ind).
+   loc:cont:ind:(ref,
+                 Ind)).
+
+np_expl :=
+  (@np_str,
+   loc:cont:ind:expl).
 
 np(Case,Ind) :=
   (@np(Ind),
@@ -352,7 +358,7 @@ det_noun_word *>
                                               gen:Genus),
                                         spr:[],
                                         comps:[]))),
-              cont:ind:(        % Der Typ index folgt aus der Anwesneheit der Merkmale per, num, gen
+              cont:ind:(        % Der Typ ref folgt aus der Anwesneheit der Merkmale per, num, gen
                                 per:third,
                                 num:Numerus,
                                 gen:Genus) )).
@@ -468,6 +474,11 @@ pers_pronoun(Case,Person,Numerus) :=
  synsem:loc:cont:ind:per:second) *> synsem:loc:cont:ind:sort:agentive.
 
 
+expl_pronoun *>
+ synsem:loc:(cat:head:case:morph_case:nom_or_acc,
+             cont:ind:expl).
+
+
 % der, die, das
 rel_pronoun(Case,Person,Numerus,Genus) :=
  (nominal_rel_pronoun,
@@ -493,6 +504,7 @@ possessive_rel_pronoun(Genus,Numerus) :=
 % keine eigene Relation (KEY none). KEY von Eigennamen ist die named_rel.
 det_noun_word *> synsem:loc:cont:npro.
 pers_pronoun *> synsem:loc:cont:(ppro,definiteness:definite,key:none).
+expl_pronoun *> synsem:loc:cont:(pron,definiteness:nonreferential,key:none).
 nominal_rel_pronoun *> synsem:loc:cont:(pron,definiteness:definite,key:none).
 proper_noun *> synsem:loc:cont:(npro,definiteness:definite).
 proper_noun *> (synsem:loc:cont:key:Key,rels:tl:hd:Key).
@@ -568,7 +580,7 @@ intrans_verb(Relation,Sort) :=
 np_pp_verb *> 
  (%non_scopal_intrans_verb,
   %bi_or_more_val_verb, 
-  synsem:loc:cat:arg_st:[ @pp, _ ]).
+  synsem:loc:cat:arg_st:[ @pp(ref), _ ]).
 
 np_pp_verb(PForm,Case,Relation) :=
  (np_pp_verb,
@@ -596,6 +608,14 @@ subjlos_verb(Case,Relation,Sort) :=
  (@subjlos_verb(Case,Relation),
   rels:hd:(arg2:sort:Sort)).
 
+% regnen
+expl_np_verb *>
+ synsem:loc:cat:arg_st:[ @np_expl ].
+
+expl_np_verb(Relation) :=
+ (expl_np_verb,
+  rels:[Relation]).
+
 % kennen, helfen verbs with at least two arguments and a nominative
 bi_or_more_val_verb *>
  (%non_scopal_verb_word,
@@ -606,7 +626,7 @@ bi_or_more_val_verb *>
 % kennen
 strict_trans_verb *>
  (%trans_verb = bi_or_more_val_verb
-  synsem:loc:cat:arg_st:[ @np_str, _ ]).
+  synsem:loc:cat:arg_st:[ @np_str(_Ind), _ ]).
 
 trans_verb(Relation) :=
  (strict_trans_verb,

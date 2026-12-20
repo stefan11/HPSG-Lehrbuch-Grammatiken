@@ -263,7 +263,10 @@ nominal_pronoun := noun_word & pronoun.
 
 proper_noun  := saturated_word & noun_word & empty_rel_word.
 
-pers_pronoun := nominal_pronoun & empty_rel_word & non_scopal_non_relational_le.
+nominal_non_rel_pronoun := nominal_pronoun & empty_rel_word & non_scopal_non_relational_le.
+
+expl_pronoun :< nominal_non_rel_pronoun.
+pers_pronoun :< nominal_non_rel_pronoun.
 
 rel_pronoun := pronoun.
 
@@ -332,6 +335,7 @@ non_flip_raising_verb := non_flip_verb_le & raising_verb.
 non_flip_verb_le := verb_stem.
 
 subjlos_verb := non_flip_verb_le & non_scopal_verb_stem.
+expl_np_verb := non_flip_verb_le & non_scopal_verb_stem.
 intrans_verb := non_flip_verb_le.
 
 np_or_cp_verb := non_flip_verb_le & non_scopal_le.
@@ -584,6 +588,8 @@ wurst_rel        := arg0_relation.
 
 pronoun_rel      := arg0_relation.
 
+regnen_rel       := arg0_relation.
+
 named_rel := arg0_relation & [
   name string ].
 
@@ -807,7 +813,11 @@ intro_per := bot & [
   per per ].
 
 
-index := event_or_index & intro_gen & intro_num & intro_per.
+index := event_or_index & intro_num & intro_per.
+ref := index & intro_gen.
+expl := index & [
+  per third,
+  num sg ].
 
 handle := event_or_index.
 
@@ -928,10 +938,7 @@ v_strong := non_weak.
 
 
 
-; affix_ ist ein technisches Merkmal, das gebraucht wird, weil
-; für relationale Beschränkungen in LRs nur der Input berücksichtigt wird.
-infl := bot & [
-  affix_ affix ].
+infl := bot.
 
 noun_infl := infl & intro_fk & [
   umlaut string,
@@ -985,6 +992,7 @@ definiteness := bot.
 definite := definiteness.       ; def_q, Personalpronomen, Eigennamen
 indefinite := definiteness.     ; exists_q, udef_q
 universal := definiteness.      ; every_q
+nonreferential := definiteness. ; expletives es
 mixed_definiteness := definiteness. ; Koordination aus Konjunkten verschiedener Definitheit (coordination.pl)
 
 wclass := bot.

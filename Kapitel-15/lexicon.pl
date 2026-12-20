@@ -243,6 +243,7 @@ ihrer ---> @pers_pronoun(gen,       third,sg,fem).
 ihr   ---> @pers_pronoun(dat,       third,sg,fem).
 
 es    ---> @pers_pronoun(nom_or_acc,third,sg,neu).
+es    ---> expl_pronoun.
 
 
 wir     ---> @pers_pronoun(nom,       first,pl).
@@ -387,6 +388,17 @@ spiel  ---> @intrans_verb(spielen_rel,agentive),
             @vflex_em(minus),
             @vflex_bet1(plus).
 
+
+regn   ---> @expl_np_verb(regnen_rel),
+           @vflex_fk(v_weak),
+ 
+           @vflex_ep(plus),
+           @vflex_sm(minus),
+           @vflex_pl_n(minus),
+           @vflex_spe(minus),
+           @vflex_tm(minus),
+           @vflex_em(minus),
+           @vflex_bet1(plus).
 
 grau   ---> @subjlos_verb(dat,grauen_rel,human),
            @vflex_fk(v_weak),

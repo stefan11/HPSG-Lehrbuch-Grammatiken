@@ -96,10 +96,13 @@ undelayed_coord_sem((ind:Ind1,
          [(%und_rel
            lbl:ConjHandle,
            arg0:(Ind0,
+                 ref,
                  per:third,
                  num:pl),
-           lindex:Ind1,
-           rindex:Ind2
+           lindex:(ref,     % * es-expl und er
+                   Ind1),
+           rindex:(ref,     % * er und es-expl
+                   Ind2)
 % In the case of nouns, it is not the handle of the noun that is plugged in here.          
 %           ,l_handle:LHandle,
 %           r_handle:RHandle
@@ -137,8 +140,8 @@ undelayed_coord_sem((ind:Ind1,
 
 % Definitheit koordinierter NPs (coord_phrase unten).
 coord_definiteness(Def1,Def2,Def) if
-  when((Def1=(definite;indefinite;universal;mixed_definiteness),
-        Def2=(definite;indefinite;universal;mixed_definiteness)),
+  when((Def1=(definite;indefinite;universal;nonreferential;mixed_definiteness),
+        Def2=(definite;indefinite;universal;nonreferential;mixed_definiteness)),
        coord_definiteness_known(Def1,Def2,Def)).
 
 coord_definiteness_known(definite,definite,definite) if true.
