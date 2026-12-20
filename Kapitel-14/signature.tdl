@@ -499,15 +499,9 @@ arg3_relation := relation & [
 
 arg01_relation := arg0_relation & arg1_relation.
 
-arg02_relation := arg0_relation & arg2_relation.
+arg012_relation := arg01_relation & arg12_relation.
 
-arg03_relation := arg0_relation & arg3_relation.
-
-arg012_relation := arg01_relation & arg02_relation.
-
-arg0123_relation := arg012_relation & arg03_relation.
-
-arg023_relation := arg02_relation & arg03_relation.
+arg0123_relation := arg012_relation & arg3_relation.
 
 arg12_relation := arg1_relation & arg2_relation.
 
@@ -562,9 +556,9 @@ grauen_rel := arg01_relation.
 
 poss_rel := arg012_relation.
 
-bild_rel := arg02_relation.
+bild_rel := arg01_relation.
 
-tochter_rel := arg02_relation.
+tochter_rel := arg01_relation.
 
 
 conjunction_rel := arg0_relation & [
@@ -584,7 +578,7 @@ und_rel := conjunction_rel.
 und_n_rel := conjunction_n_rel & und_rel.
 und_v_rel := conjunction_v_rel & und_rel.
 
-modal_rel := arg03_relation.
+modal_rel := arg01_relation.
 
 dürfen_rel := modal_rel.
 können_rel := modal_rel.
@@ -592,8 +586,8 @@ müssen_rel := modal_rel.
 sollen_rel := modal_rel.
 wollen_rel := modal_rel.
 
-futur_rel   := arg03_relation.
-perfect_rel := arg03_relation.
+futur_rel   := arg01_relation.
+perfect_rel := arg01_relation.
 
 
 

@@ -350,7 +350,7 @@ relational_noun *>
                               loc:cat:head:case:morph_case:gen,
                               nonloc:slash:[])
                             ;@pp(von_pform,dat,Ind2))],
-   rels:hd:arg2:Ind2).
+   rels:hd:arg1:Ind2).
 
 % * Der Affe, ein Bild von dessen Kind er kennt lacht.
 % * Der Affe, ein Bild dessen Kindes er kennt lacht.
@@ -772,7 +772,7 @@ argument_raising_verb *>
   synsem:loc:cat:arg_st:hd:(loc:(cat:head:dsl:none, % the embedded verb is a real verb not a verb trace. 
                                  cont:ltop:VCont),
                             lex:plus),
-  rels:[arg3:VCont],
+  rels:[arg1:VCont],
   hcons:[]).
 
 argument_raising_verb(Relation) :=
