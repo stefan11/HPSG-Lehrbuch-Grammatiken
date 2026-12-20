@@ -741,7 +741,7 @@ tochter ---> (word,
         rels:[(tochter_rel,
                lbl:Lbl,
                arg0:Ind,
-               arg2:Ind2)],
+               arg1:Ind2)],
         hcons:[])).
 
 tochter ---> (word,
@@ -765,7 +765,7 @@ tochter ---> (word,
         rels:[(tochter_rel,
                lbl:Lbl,
                arg0:Ind,
-               arg2:Ind2)],
+               arg1:Ind2)],
         hcons:[]) ).
 
 tochter ---> (word,
@@ -789,7 +789,7 @@ tochter ---> (word,
         rels:[(tochter_rel,
                lbl:Lbl,
                arg0:Ind,
-               arg2:Ind2)],
+               arg1:Ind2)],
         hcons:[]) ).
 
 tochter ---> (word,
@@ -813,7 +813,7 @@ tochter ---> (word,
         rels:[(tochter_rel,
                lbl:Lbl,
                arg0:Ind,
-               arg2:Ind2)],
+               arg1:Ind2)],
         hcons:[]) ).
 
 
@@ -967,7 +967,7 @@ graut ---> (word,
         rels:[(grauen_rel,
                lbl:Lbl,
                arg0:Event,
-               arg2:Ind)],
+               arg1:Ind)],
         hcons:[]) ).
 
 jagt ---> (word,
