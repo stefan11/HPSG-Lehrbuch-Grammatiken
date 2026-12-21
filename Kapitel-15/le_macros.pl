@@ -668,10 +668,9 @@ ditrans_verb(Relation,Sort1,Sort2,Sort3) :=
 
 % NP- oder dass-Satz-Argument: IND bei Nomina, LTOP bei Sätzen.
 np_or_cp_verb *>
- (rels:[_],
-  synsem:loc:cat:arg_st:[loc:cat:(head:noun_or_comp,
-                                  spr:[],
-                                  comps:[])]).
+ synsem:loc:cat:arg_st:[loc:cat:(head:noun_or_comp,
+                                 spr:[],
+                                 comps:[])].
 
 (np_or_cp_verb,
  synsem:loc:cat:arg_st:hd:loc:cat:head:comp) *>
@@ -686,7 +685,7 @@ np_or_cp_verb *>
 
 np_or_cp_verb(Relation) :=
  (np_or_cp_verb,
-  rels:hd:Relation).
+  rels:[Relation]).
 
 % Dass Aicke lacht, freut mich.
 % Das Subjekt ist eine CP und steht wie alle Subjekte am Ende der ARG-ST.
