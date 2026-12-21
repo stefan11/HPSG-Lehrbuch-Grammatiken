@@ -636,68 +636,68 @@ ts(363,"Er versucht, ihm geschenkt zu werden.",@decl,1,_Scopes,_Generated,_Gener
 
 
 % Die Frau wäre mehrdeutig: vorschlagen bzw. vor (= im Voraus) + schlagen. Einen Roman kann man nicht schlagen.
-ts(364,"Aicke schlägt den Roman vor.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(365,"Er lacht los.",@decl,1,[1],[5],[3],'Kapitel 18: Partikelverben').
-ts(366,"Er lacht ihn los.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(367,"Er lacht ihn an.",@decl,1,[1],[12],[8],'Kapitel 18: Partikelverben').
-ts(368,"Er lacht an.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(369,"Er wird an gelacht.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(370,"Er wird angelacht.",@decl,1,[1],[15],[9],'Kapitel 18: Partikelverben').
-ts(371,"Er versucht, ihn an zu lachen.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(372,"Er versucht, ihn anzulachen.",@decl,1,[1],[24],[13],'Kapitel 18: Partikelverben').
-ts(373,"Er anlacht die Frau.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(374,"Er loslacht oft.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(364,"Aicke schlägt den Roman vor.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(365,"Er lacht los.",@decl,1,[1],[5],[3],'Kapitel 17: Partikelverben').
+ts(366,"Er lacht ihn los.",@decl,0,[],[],[],'Kapitel 17: Partikelverben').
+ts(367,"Er lacht ihn an.",@decl,1,[1],[12],[8],'Kapitel 17: Partikelverben').
+ts(368,"Er lacht an.",@decl,0,[],[],[],'Kapitel 17: Partikelverben').
+ts(369,"Er wird an gelacht.",@decl,0,[],[],[],'Kapitel 17: Partikelverben').
+ts(370,"Er wird angelacht.",@decl,1,[1],[15],[9],'Kapitel 17: Partikelverben').
+ts(371,"Er versucht, ihn an zu lachen.",@decl,0,[],[],[],'Kapitel 17: Partikelverben').
+ts(372,"Er versucht, ihn anzulachen.",@decl,1,[1],[24],[13],'Kapitel 17: Partikelverben').
+ts(373,"Er anlacht die Frau.",@decl,0,[],[],[],'Kapitel 17: Partikelverben').
+ts(374,"Er loslacht oft.",@decl,0,[],[],[],'Kapitel 17: Partikelverben').
 
-ts(375,"Das loslachende Kind fetzt.",@decl,1,[1],[3],[3],'Kapitel 18: Partikelverben').
-ts(376,"Das angelachte  Kind fetzt.",@decl,1,[1],[5],[5],'Kapitel 18: Partikelverben').
-ts(377,"Der das Kind anlachende Affe fetzt.",@decl,1,[1],[3],[3],'Kapitel 18: Partikelverben').
-ts(378,"Der anzulachende Affe fetzt.",@decl,1,[1],[7],[7],'Kapitel 18: Partikelverben').
+ts(375,"Das loslachende Kind fetzt.",@decl,1,[1],[3],[3],'Kapitel 17: Partikelverben').
+ts(376,"Das angelachte  Kind fetzt.",@decl,1,[1],[5],[5],'Kapitel 17: Partikelverben').
+ts(377,"Der das Kind anlachende Affe fetzt.",@decl,1,[1],[3],[3],'Kapitel 17: Partikelverben').
+ts(378,"Der anzulachende Affe fetzt.",@decl,1,[1],[7],[7],'Kapitel 17: Partikelverben').
 
 % Iteration von Partikeln: vor kann mit ein-, zwei- und dreistelligen Verben kombiniert werden.
-ts(379,"dass er vorschläft",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(380,"dass er vorvorschläft",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(381,"dass er das Buch vorliest",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(382,"dass er das Buch vorvorliest",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(383,"dass er ihm das Buch vorvorschenkt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(384,"dass das Buch vorvorgelesen wurde",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(385,"dass er vorvorgeschlafen hat",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(386,"Er versucht vorvorzuschlafen.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(387,"der vorschlafende Mann",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
+ts(379,"dass er vorschläft",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(380,"dass er vorvorschläft",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(381,"dass er das Buch vorliest",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(382,"dass er das Buch vorvorliest",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(383,"dass er ihm das Buch vorvorschenkt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(384,"dass das Buch vorvorgelesen wurde",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(385,"dass er vorvorgeschlafen hat",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(386,"Er versucht vorvorzuschlafen.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(387,"der vorschlafende Mann",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
 
 % Verschiedene Partikeln: los, herum und an verlangen ein Verb mit genau einem Argument, das Partikeln enthalten kann.
-ts(388,"dass er vorloslacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(389,"dass er losvorlacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(390,"dass er ihn voranlacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(391,"dass er ihn loslacht",@root,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(388,"dass er vorloslacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(389,"dass er losvorlacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(390,"dass er ihn voranlacht",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(391,"dass er ihn loslacht",@root,0,[],[],[],'Kapitel 17: Partikelverben').
 
 % Mit einer Partikel ist Verberststellung möglich, mit mehreren nicht, weil die Verbspur nur eine Partikel aufnehmen kann.
-ts(392,"Er schläft vor.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 18: Partikelverben').
-ts(393,"Er schläft vor vor.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(394,"Heute lacht er vor los.",@decl,0,[],[],[],'Kapitel 18: Partikelverben').
-ts(395,"dass er vor los lacht",@root,0,[],[],[],'Kapitel 18: Partikelverben').
+ts(392,"Er schläft vor.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 17: Partikelverben').
+ts(393,"Er schläft vor vor.",@decl,0,[],[],[],'Kapitel 17: Partikelverben').
+ts(394,"Heute lacht er vor los.",@decl,0,[],[],[],'Kapitel 17: Partikelverben').
+ts(395,"dass er vor los lacht",@root,0,[],[],[],'Kapitel 17: Partikelverben').
 
 
 
 
-ts(396,"das gelesen habbare Buch",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(397,"der das Buch gelesen habbare Mann",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(398,"die an lachbare Frau",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(399,"die anlachbare Frau",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(400,"die angelachte Frau",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(401,"das lesbare Buch",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(402,"das liestbare Buch",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(403,"das liest bar e Buch",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(404,"das Angelache",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(405,"das Gelachean",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(406,"das An gelache",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(407,"das gelache An",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(408,"das Herum gerenne",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(409,"das Herumgerenne",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(410,"Das dem Kind erzählbare Märchen fetzt.",@decl,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(411,"Er kennt das lesbare Buch.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(412,"der lesbare Mann",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(413,"das Gelache",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(414,"des Gelaches",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(415,"die Gelache",@root,0,[],[],[],'Kapitel 19: Morphologie').
-ts(416,"das Gelese",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
-ts(417,"das Vorgeschlafe",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 19: Morphologie').
+ts(396,"das gelesen habbare Buch",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(397,"der das Buch gelesen habbare Mann",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(398,"die an lachbare Frau",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(399,"die anlachbare Frau",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+ts(400,"die angelachte Frau",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+ts(401,"das lesbare Buch",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+ts(402,"das liestbare Buch",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(403,"das liest bar e Buch",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(404,"das Angelache",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+ts(405,"das Gelachean",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(406,"das An gelache",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(407,"das gelache An",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(408,"das Herum gerenne",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(409,"das Herumgerenne",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+ts(410,"Das dem Kind erzählbare Märchen fetzt.",@decl,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+ts(411,"Er kennt das lesbare Buch.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+ts(412,"der lesbare Mann",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(413,"das Gelache",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+ts(414,"des Gelaches",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+ts(415,"die Gelache",@root,0,[],[],[],'Kapitel 18: Morphologie').
+ts(416,"das Gelese",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+ts(417,"das Vorgeschlafe",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
