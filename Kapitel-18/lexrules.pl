@@ -777,14 +777,17 @@ transparent_particle_verb_lr *>
                        da:DA,
                        spr:Spr,
                        arg_st:append((Particles,
-                                      list_of_complex_forming_arguments),
-                                     (Args,
-                                      ne_list,
-                                      list_of_nominal_arguments))
+                                      list_of_particles % 0 oder 1 Partikel -> eine oder zwei Partikeln in der Ausgabe
+                                                        % Das ist nur eine Beschränkung, weil sonst alles zu langsam würde.
+                                      % Die linguistisch richtige Analyse ist:
+                                      %list_of_complex_forming_arguments
                                                % Die Eingabe kann bereits Partikeln enthalten
                                                % (vorvorschlafen, losvorlachen). Wie viele Argumente das
                                                % Verb haben darf, legen die Partikeln über MOD fest.
                                                % Die Iteration wird nur durch lex_rule_depth begrenzt.
+                                      ),
+                                     (Args,
+                                      ne_list_of_nominal_arguments))
                         ),
                 nonloc:Nonloc,
                 lex:Lex,
@@ -797,6 +800,17 @@ transparent_particle_verb_lr *>
 
 
 % Schließt Hilfsverben, Modalverben, Kontrollverben usw. aus.
+% Die Liste darf nicht leer sein. Das wird erst geprüft, wenn sie bekannt ist: Ein ne_list in der
+% Regel würde die wartenden append-Aufrufe wecken, die dann aufzählen, ob das erste Element aus
+% COMPS oder SUBJ der Partikel oder vom Verb kommt (drei Lexikoneinträge statt einem).
+fun ne_list_of_nominal_arguments(-).
+ne_list_of_nominal_arguments(L) if
+   when( (L=(e_list;ne_list)),
+         undelayed_ne_list_of_nominal_arguments(L) ).
+
+undelayed_ne_list_of_nominal_arguments([arg:loc:cat:head:noun|T]) if
+   list_of_nominal_arguments(T).
+
 fun list_of_nominal_arguments(-).
 list_of_nominal_arguments(L) if
    when( (L=(e_list;ne_list)),
@@ -805,6 +819,15 @@ list_of_nominal_arguments(L) if
 undelayed_list_of_nominal_arguments([]) if true.
 undelayed_list_of_nominal_arguments([arg:loc:cat:head:noun|T]) if
    list_of_nominal_arguments(T).
+
+fun list_of_particles(-).
+list_of_particles(L) if
+   when( (L=(e_list;ne_list)),
+         undelayed_list_of_particles(L) ).
+
+undelayed_list_of_particles([]) if true.
+undelayed_list_of_particles([arg:loc:cat:head:part]) if true.
+
 
 transparent_particle_verb_lr lex_rule
   Dtr
