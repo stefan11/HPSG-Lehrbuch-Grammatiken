@@ -652,7 +652,7 @@ generator_lexical_agreement(
 % and disabled OS memory polling. For "Ein Märchen erzählen muss er dem Kind",
 % article candidates fall from 17 to 6, retaining the neuter "ein" entry.
 % For "Dem Kind erzählen muss er das Märchen", they fall from 20 to 6.
-% Full item 157 paired generation with a fixed 4096 MiB budget reduces the
+% Full paired generation of "Ein Märchen erzählen muss er dem Kind." with a fixed 4096 MiB budget reduces the
 % chart from 5854 to 5821 edges, retaining all 174 outputs and zero residues.
 % CPU time was 362.772 versus 358.437 seconds in this single pair.
 % Four small paired controls
@@ -831,8 +831,10 @@ generator_candidate_filter(modal_participle_needs_perfect,initial,
 % blocked by this grammar. The covered modal label identifies this context.
 % Full generation vocabulary, DECL, one local run per example, 13 Nov 2026.
 % Adding these two rules retained all outputs and scores from the stored run:
-% item 168, 112 outputs, elapsed 21:53 -> 16:43, edges 6441 -> 5953;
-% item 279, 138 outputs, elapsed 34:00 -> 20:34, edges 13858 -> 13305.
+% "Einen Aufsatz lesen müssen, glaubt er, dass Aicke wird.":
+%   112 outputs, elapsed 21:53 -> 16:43, edges 6441 -> 5953;
+% "Den Aufsatz lesen sieht er ihn müssen.":
+%   138 outputs, elapsed 34:00 -> 20:34, edges 13858 -> 13305.
 % The stored comparison and local runs have different concurrent workloads.
 generator_candidate_filter(modal_participle_under_future_needs_perfect,initial,
     [type([synsem,loc,cat,head,vform],ppp),
@@ -849,15 +851,18 @@ generator_candidate_filter(modal_participle_under_seeing_needs_perfect,initial,
 
 % Active finite stems link their own primary ARG1 to the subject index.
 % Their full valence can still be open when that index is already specified
-% in the input MRS. For example, sehen_rel ARG1 is third/sg in item 279,
+% in the input MRS. For example, sehen_rel ARG1 is third/sg in
+% "Den Aufsatz lesen sieht er ihn müssen.",
 % so siehst, seht and plural sehen cannot be the active finite realization.
 % The stem type and its first relation establish this subject-link contract.
 % These guards do not assume it for arbitrary verbs or secondary relations.
 % Test all compatible covered input EPs. An unknown or compatible value
 % keeps the candidate, and the test never instantiates the input or affix.
 % With the two preceding PPP rules, the same full-vocabulary DECL runs give:
-% item 168, elapsed 16:24.630, 5953 edges, all 112 outputs;
-% item 279, elapsed 20:13.597, 13293 edges, all 138 outputs.
+% "Einen Aufsatz lesen müssen, glaubt er, dass Aicke wird.":
+%   elapsed 16:24.630, 5953 edges, all 112 outputs;
+% "Den Aufsatz lesen sieht er ihn müssen.":
+%   elapsed 20:13.597, 13293 edges, all 138 outputs.
 % Output sets and penalty scores match the stored run exactly, residues 0.
 % Single measurements with concurrent work do not isolate a per-rule speedup.
 generator_candidate_filter(active_seeing_person_agreement,initial,
@@ -894,7 +899,7 @@ generator_candidate_filter(aci_participle_needs_past_or_perfect,initial,
      type([dtr],aci_verb),
      type([synsem,loc,cat,da],e_list),
      no_input_type(perfect_rel),no_input_type(past_ind)]).
-% Item 279, full vocabulary and DECL: with the preceding filters,
+% "Den Aufsatz lesen sieht er ihn müssen.", full vocabulary and DECL: with the preceding filters,
 % elapsed 2:16.155, 2690 edges, the same 138 outputs and scores,
 % residues 0. Previous agreement-only run: 20:14 and 13293 edges.
 
@@ -1084,12 +1089,18 @@ parser_argument_support(
 
 % Input-context support. Cache ground reference positions, never input AVMs.
 % CP matrix filters and nominal/lexical-parent support resolve the private
-% timeout controls 52/175/176/178/66 under the 20-minute limit with the regular
+% timeout controls
+%   dass das Kind dem Affen den Stock morgen gibt
+%   dass den Aufsatz zu lesen der Mann dem Affen versprach
+%   dass den Aufsatz zu lesen der Mann den Affen zwingt
+%   dass der Mann den Aufsatz zu lesen morgen beginnt
+%   Oft gibt er nicht dem Affen den Stock.
+% under the 20-minute limit with the regular
 % generation vocabulary. These are historical combined-package measurements.
 % Integrated source recheck on 2026-11-14, regular generation vocabulary
-% Er versucht ihn anzulachen, item 343, 14 outputs and 798 edges, 32.178 s CPU.
-% Item 178, 20 outputs and 1687 edges, 122.461 s CPU, 142.147 s elapsed.
-% Ein Affe nimmt einen Stock und das Kind lacht, item 69, 42 outputs and
+% "Er versucht, ihn anzulachen.", 14 outputs and 798 edges, 32.178 s CPU.
+% "dass der Mann den Aufsatz zu lesen morgen beginnt", 20 outputs and 1687 edges, 122.461 s CPU, 142.147 s elapsed.
+% "Ein Affe nimmt einen Stock und das Kind lacht.", 42 outputs and
 % 1641 edges, 38.934 s CPU. All three retain the checked word sets and
 % penalties with zero residues. Runs were concurrent, so elapsed times
 % are not isolated timing comparisons. All 44 parse controls agree.
@@ -1273,7 +1284,8 @@ generator_lexical_parent_required(
 
 % Necessary-condition filters for existing irregular agreement values.
 % Irregular finite entries have no regular AFFIX agreement carrier. Example:
-% the phase-2 inventory for item 72 still contains werde/wirst/werdet although
+% the phase-2 inventory for "Dem Mann glaubt Aicke, dass er ein Buch gibt und
+% dass er ein Märchen erzählt." still contains werde/wirst/werdet although
 % no compatible first/second-person nominal source is available with Aicke.
 % Read the specifications already passed to subj_verb_agreement; do not force
 % an unknown subject, realization flag, nominal index, or inflection reading.
@@ -1297,7 +1309,8 @@ generator_candidate_filter(irregular_second_person_support,initial,
 % finite subject needs a compatible nominal provider unless nominal
 % coordination in the input can create a plural subject. Impersonal and
 % clause-subject default agreement is 3sg, so this rule never removes it.
-% Example: item 72 has only singular nominal referents; werden is still in
+% Example: "Dem Mann glaubt Aicke, dass er ein Buch gibt und dass er ein
+% Märchen erzählt." has only singular nominal referents; werden is still in
 % its second-phase inventory after the first/second-person-only filters.
 % Unknown nominal providers remain supported; no isolated speed claim.
 :- multifile generator_candidate_filter/3.
@@ -1315,7 +1328,9 @@ generator_candidate_filter(irregular_plural_support_without_nominal_coordination
 % overter Valenzelemente (realisierte Spuren werden verglichen). LP-Beobachtungen
 % der gespeicherten Kante gelten für beide (loose). NONLOC wird vollständig
 % verglichen, weil ein Füller noch mit SLASH unifizieren muss. Entfernt
-% scheinbare Mehrdeutigkeit optional kohärenter Verben (Items 230, 269).
+% scheinbare Mehrdeutigkeit optional kohärenter Verben ("Das den
+% Roman zu lesen den Mann zu zwingen versprechende Kind lacht.", "Ist der Kran
+% zu reparieren versucht worden?").
 generator_mother_ignore(head_dtr).
 generator_mother_ignore(non_head_dtrs).
 generator_mother_ignore(dtrs).
@@ -1330,7 +1345,8 @@ generator_mother_full([synsem,nonloc]).
 % gen_result_surface_redundant/2). Das Mutter-Packen kann z. B. bei
 % "von ihm den Aufsatz zu lesen gezwungen wird er" nicht greifen: kohärentes
 % und inkohärentes Vorfeld unterscheiden sich in SLASH, bis der Füller
-% kombiniert ist (Items 182, 232).
+% kombiniert ist ("Er zwingt ihn, den Aufsatz zu lesen.", "Er bekommt den
+% Aufsatz zu lesen versprochen.").
 generator_unique_surface_results.
 
 % Variantenpacken (generator_variants.pl): Eine fertige Kante mit derselben
