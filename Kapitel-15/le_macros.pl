@@ -842,7 +842,9 @@ modal_flip_verb(Relation) :=
 %   dtr:(modal_verb,
 %        synsem:loc:cat:head:vform:bse)
 % In Kapitel 15 schließt das den Ersatzinfinitiv aus ("dass Aicke den
-% Roman hat lesen dürfen", Items 163, 166-168: 0 Lesarten). Prüfen.
+% Roman hat lesen dürfen", "dass Aicke den Roman wird haben lesen dürfen",
+% "Aicke wird haben schlafen wollen.", "Schlafen wollen wird Aicke haben.":
+% 0 Lesarten). Prüfen.
 
 futur_aux_verb *>
   rels:hd:futur_rel.
