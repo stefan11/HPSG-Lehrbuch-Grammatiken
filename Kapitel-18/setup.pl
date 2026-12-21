@@ -546,6 +546,8 @@ lexical_valence_check([synsem,loc,cat,head],verb,
 lexical_valence_check([],bot,[rels],closed).
 lexical_valence_check([],bot,[hcons],closed).
 
+% lexical_valence_exception(Typ, Listenpfad): Einträge dieses Typs werden für diesen
+% Listenpfad nicht geprüft.
 % Koordination: Ob es einen Quantor und eine qeq-Beschränkung gibt (NPen) oder nicht (Verben), steht
 % erst fest, wenn die Konjunkte bekannt sind (coord_sem).
 lexical_valence_exception(conj_word,[rels]).
