@@ -530,14 +530,20 @@ v_trace *>
 % Wirkung beim Generieren (25.11.2026, TRALE 98d9fc2, 10 Worker):
 % Mit Soft-Constraints, ganze Suite gegen den Lauf ohne dieses Constraint
 % (TRALE fc26c3c): identische Sätze und Strafen; Wanduhr 13:20 -> 11:03 min,
-% Summe Generierungs-CPU 108:31 -> 98:00 min (-10 %). Einzelne Items:
-% 230 11:44 -> 10:02, 283 3:29 -> 2:47, 158 3:40 -> 2:44, 157 3:11 -> 2:33 min.
-% Ohne Soft-Constraints: identische Sätze bei 71 (176) und 72 (520);
-% 71 4:15 -> 3:52, 72 11:53 -> 11:01 min CPU, 9042 -> 7872 bzw.
-% 16615 -> 14529 Kanten. Ganze Suite ohne Soft-Constraints jetzt 24:42 min
-% Wanduhr ohne 71/72 (diese einzeln nachgerechnet), keine Timeouts
+% Summe Generierungs-CPU 108:31 -> 98:00 min (-10 %). Einzelne Sätze:
+%   Das den Roman zu lesen den Mann zu zwingen versprechende Kind lacht. 11:44 -> 10:02 min
+%   Dem Mann scheint nicht zu helfen zu sein.                             3:29 ->  2:47 min
+%   Ein Märchen erzählen wird er ihm müssen.                              3:40 ->  2:44 min
+%   Ein Märchen erzählen muss er dem Kind.                                3:11 ->  2:33 min
+% Ohne Soft-Constraints: identische Sätze bei
+%   Dem Mann glaubt Aicke, dass er ein Buch gibt und ein Märchen erzählt.
+%     (176 Sätze): 4:15 -> 3:52 min CPU, 9042 -> 7872 Kanten
+%   Dem Mann glaubt Aicke, dass er ein Buch gibt und dass er ein Märchen erzählt.
+%     (520 Sätze): 11:53 -> 11:01 min CPU, 16615 -> 14529 Kanten.
+% Ganze Suite ohne Soft-Constraints jetzt 24:42 min
+% Wanduhr ohne diese beiden (sie wurden einzeln nachgerechnet), keine Timeouts
 % (TSDB-Lauf vom 25.11.).
-% Hintergrund: Bei Item 66 lagen 742 vollständige Kanten "Partizip-VP mit
+% Hintergrund: Bei "Oft gibt er nicht dem Affen den Stock." lagen 742 vollständige Kanten "Partizip-VP mit
 % Extraktionsspur" im Chart, von denen keine in ein Ergebnis einging.
 
 (head_complement_phrase,

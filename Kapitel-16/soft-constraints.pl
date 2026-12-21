@@ -292,7 +292,7 @@ soft_constraint('AcI embedding an auxiliary',
 
 /*
 % Claude, 27.11.: Nominativ in einer vorangestellten (P)VP.
-% Grammatisch (Testsatz 273: "Der Aufsatz gelesen wurde in der Speisekammer"),
+% Grammatisch ("Der Aufsatz gelesen wurde in der Speisekammer."),
 % aber markiert. Bewertungen 70-100 bei bisher 22 Punkten:
 %   der kran repariert ist gewesen / der aufsatz gelesen hat zu werden
 soft_constraint('nominative in fronted VP',
@@ -316,7 +316,7 @@ soft_constraint('nominative in fronted VP',
 % Stefan, 27.11.: Das geht viel kompakter und in der grafischen Darstellung ist dann das Constraint auch nur
 % an die VP gelinkt.
 % Nominativ in einer vorangestellten (P)VP.
-% Grammatisch (Testsatz 273: "Der Aufsatz gelesen wurde in der Speisekammer"),
+% Grammatisch ("Der Aufsatz gelesen wurde in der Speisekammer."),
 % aber markiert. Bewertungen 70-100 bei bisher 22 Punkten:
 %   der kran repariert ist gewesen / der aufsatz gelesen hat zu werden
 soft_constraint('nominative in fronted VP',
