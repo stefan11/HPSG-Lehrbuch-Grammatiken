@@ -776,11 +776,15 @@ transparent_particle_verb_lr *>
                        da:DA,
                        spr:Spr,
                        arg_st:append((Particles,
-                                      list_of_particles), % 0 oder 1 Partikel -> eine oder zwei Partikeln in der Ausgabe
-                                               % Die Eingabe kann bereits eine Partikel enthalten
+                                      list_of_particles % 0 oder 1 Partikel -> eine oder zwei Partikeln in der Ausgabe
+                                                        % Das ist nur eine Beschränkung, weil sonst alles zu langsam würde.
+                                      % Die linguistisch richtige Analyse ist:
+                                      %list_of_complex_forming_arguments
+                                               % Die Eingabe kann bereits Partikeln enthalten
                                                % (vorvorschlafen, losvorlachen). Wie viele Argumente das
                                                % Verb haben darf, legen die Partikeln über MOD fest.
-                                               % Die Iteration wird durch list_of_particles begrenzt.
+                                               % Die Iteration wird nur durch lex_rule_depth begrenzt.
+                                      ),
                                      (Args,
                                       ne_list_of_nominal_arguments))
                         ),
