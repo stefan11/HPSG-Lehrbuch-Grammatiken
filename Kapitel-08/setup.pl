@@ -124,7 +124,7 @@ parser_head_movement_filter(
 % gen_result_surface_redundant/2).
 % Nicht übernommen: Mutter-Packen (generator_mother_*) und damit auch das
 % Variantenpacken. Es bringt in den Kapiteln 8-15 keine Zeit und verliert in
-% Kapitel 12 "Ich fetze." (Item 143): Zwei Kopf-Komplement-Kanten über "fetze"
+% Kapitel 12 "Ich fetze.": Zwei Kopf-Komplement-Kanten über "fetze"
 % (V1-Phrase mit VP//V) haben dieselbe Mutter, die gespeicherte führt aber zu
 % keinem Ergebnis (geprüft 07.12.2026).
 generator_unique_surface_results.
