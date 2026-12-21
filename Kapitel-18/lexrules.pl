@@ -710,19 +710,6 @@ morphs
   X becomes (X,Suffix).
 
 
-/*
-
-isect_attr_adj_infl_lr *>
-  (synsem:loc:cont:nucleus:restr:hd:Cont,
-   dtrs:[synsem:loc:cont:nucleus:(@not(psoa_rel),
-                                  Cont)]).
-
-scopal_attr_adj_infl_lr *>
-  (synsem:loc:cont:nucleus:restr:[Cont],
-   dtrs:[synsem:loc:cont:nucleus:(psoa_rel,
-                                  Cont)]).
-
-*/
 
 /*
 
@@ -775,17 +762,7 @@ transparent_particle_verb_lr *>
                                              cont:ParticleCont),
                                         lex:plus))
                                  |append(append(ParticleComps,ParticleSubj),Args)])),
-              cont:ParticleCont),
-                   % nucleus:non_psoa_rel\)\),        % Diese Beschränkung ist nur aus technischen Gründen hier.
-                                       % Sie sorgt dafür, daß die Adjektivflexionsregel für skopale
-                                       % Adjektive nicht angewendet wird. Die Information über den
-                                       % semantischen Beitrag ist in der Grammatik erst nach der Kombination
-                                       % mit der Verbpartikel bekannt, aber das Adjektiv wird vorher gebildet,
-                                       % ohne mit irgendwelchen Partikeln kompatibel zu sein, ist also unnütz.
-                                       %
-                                       % Das Laden hat sich von 3 min 11 sec auf  2 min 38 sec verkürzt.
-                                       % Statt 3410 Lexikoneinheiten wurden nur 3298 erzeugt.
-        
+              cont:ParticleCont),        
          nonloc:Nonloc,
          lex:Lex,
          trace:Trace),
