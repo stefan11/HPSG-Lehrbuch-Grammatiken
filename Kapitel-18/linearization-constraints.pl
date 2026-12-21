@@ -101,8 +101,8 @@ lp_rule('short < VP',
 % Die VP-Einbettung bekommt in soft-constraints.pl schon 11 Strafpunkte genau wie Verbalkomplexbildung.
 % Variante A (27.11.): abgeschaltet. Die Gym-Bewertungen bevorzugen keine
 % NP vor einer kohärent/inkohärent eingebetteten VP; mit 59 Punkten fielen
-% z. B. die Testsätze 175/176 ("dass den Aufsatz zu lesen der Mann dem Affen
-% versprach") aus dem Budget. Zum Wiedereinschalten: penalty(59).
+% z. B. "dass den Aufsatz zu lesen der Mann dem Affen versprach" und
+% "dass den Aufsatz zu lesen der Mann den Affen zwingt" aus dem Budget. Zum Wiedereinschalten: penalty(59).
 /*
 lp_rule('NP < VP',
         loc:cat:head:noun,
@@ -163,7 +163,8 @@ lp_rule('NP < PP',
 %   von ihm den Aufsatz zu lesen gezwungen wird er
 % stehen PP und NP in einer LP-Domäne, in der inkohärenten steckt die NP in der
 % VP. Ohne Ausgleich kostete nur die kohärente Lesart 'NP < PP' (26), und das
-% Mutter-Packen konnte die beiden Lesarten nicht zusammenlegen (Items 182, 232).
+% Mutter-Packen konnte die beiden Lesarten nicht zusammenlegen ("Er zwingt ihn,
+% den Aufsatz zu lesen.", "Er bekommt den Aufsatz zu lesen versprochen.").
 % Die Belohnung gleicht 'NP < PP' für genau dieses Paar aus. Nur für
 % eingebettete zu-Infinitive: Bei Passiv- und Perfekthilfsverben gibt es keine
 % inkohärente Alternative, dort bleibt 'NP < PP' bestehen.

@@ -80,7 +80,8 @@ close_argument_attraction_known(minus,(head:Head,attracted_comps_:Attracted)) if
 % CPU in one concurrent comparison (not a general timing guarantee).
 % All 216 positive testsuite inputs retain their semantic/case/score classes
 % and zero residues, including the updated Speisekammer examples. The deeper
-% item 230 still times out at native 1200000 ms with no generated output:
+% "Das den Roman zu lesen den Mann zu zwingen versprechende Kind lacht."
+% still times out at native 1200000 ms with no generated output:
 % 2031 active/2657 inactive edges, 1150.787 s CPU, 1215.675 s elapsed. The
 % timeout is NOT solved; no same-weights full baseline comparison was run.
 head_cluster_phrase *>
