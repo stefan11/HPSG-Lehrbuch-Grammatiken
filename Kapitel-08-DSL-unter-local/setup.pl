@@ -56,8 +56,11 @@ cont_path([loc,cont]).
 liszt_path([loc,cont,rels]).
 hcons_path([loc,cont,hcons]).
 
-% Warnungen für Lexikoneinträge, siehe Kapitel 16.
-:- ale_flag(lexical_valence_checks,_,on).
+% Prüfung der Lexikoneinträge (siehe Kapitel 16):
+%   off   = keine Prüfung
+%   on    = Warnungen, erst nachdem das ganze Lexikon geladen ist
+%   error = Abbruch beim ersten fehlerhaften Eintrag, mit Datei und Zeile des Stammeintrags
+:- ale_flag(lexical_valence_checks,_,error).
 
 % RELS und HCONS müssen geschlossen sein, sonst scheitert die Generierung. rels:hd:R legt nur das
 % erste Element fest, rels:[R] die ganze Liste.
