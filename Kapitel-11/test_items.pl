@@ -100,31 +100,31 @@ ts(70,"Den Roman glaubt Aicke, dass er kennt und liebt.",@decl,1,_Scopes,_Genera
 % Extraktion ist ATB
 ts(71,"Den Roman glaubt Aicke, dass er kennt und dass er liebt.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
 % Argumentspuren in koordinierten Verbletztprojektionen sind ausgeschlossen, alle Sätze sind eindeutig.
-ts(86,"dass er ihn kennt und liebt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
-ts(87,"dass er den Roman kennt und den Mann liebt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
-ts(88,"Den Roman kennt er und liebt sie.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
-ts(89,"Ihn kennt und liebt er.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
-ts(90,"Er kennt und liebt den Roman.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(72,"dass er ihn kennt und liebt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(73,"dass er den Roman kennt und den Mann liebt",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(74,"Den Roman kennt er und liebt sie.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(75,"Ihn kennt und liebt er.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
+ts(76,"Er kennt und liebt den Roman.",@decl,1,_Scopes,_Generated,_GeneratedSoft,'Kapitel 9: Vorfeldbesetzung').
 % Klaus ist ein Idiot und warum merkt das außer mir niemand?
 
 
-ts(72,"Der Affe, der schläft, kennt das Kind.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
-ts(73,"die Speisekammer, in der er schläft",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(77,"Der Affe, der schläft, kennt das Kind.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(78,"die Speisekammer, in der er schläft",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
 % Relativsatz als Prämodifier
-ts(74,"der, der schläft, Affe",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(79,"der, der schläft, Affe",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
 % Relativphrase nach dem finiten Satz
-ts(75,"Der Affe, schläft der, kennt das Kind.",@decl,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(80,"Der Affe, schläft der, kennt das Kind.",@decl,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
 % komplexe Relativphrase mit Relativwort in der postnominalen PP.
-ts(76,"die Speisekammer, der Affe in der schläft",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
-ts(77,"Ein Affe, dessen Kind schläft, lacht.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(81,"die Speisekammer, der Affe in der schläft",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(82,"Ein Affe, dessen Kind schläft, lacht.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
 % Wenn REL nicht nach oben gereicht wird, kann "der Affe" einfach als Relativphrase verwendet werden.
-ts(78,"Der Affe, der Affe schläft, lacht",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(83,"Der Affe, der Affe schläft, lacht",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
 % Relativsatz mit Verbspur statt mit overtem Verb
-ts(79,"Der Affe, der den Stock, lacht",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
-ts(80,"Der Affe, dessen Stock und dessen Roman ich kenne, schläft.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
-ts(81,"Der Affe, von dessen Kind er ein Bild malt, lacht.",@decl,1,[2],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(84,"Der Affe, der den Stock, lacht",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(85,"Der Affe, dessen Stock und dessen Roman ich kenne, schläft.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(86,"Der Affe, von dessen Kind er ein Bild malt, lacht.",@decl,1,[2],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
 
-ts(82,"Der Affe, ein Bild von dessen Kind er malt, lacht.",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
-ts(83,"Der Affe, ein Bild dessen Kindes er malt, lacht.",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
-ts(84,"Der Affe, dessen Kind er ein Bild von malt, lacht.",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
-ts(85,"Der Affe, dessen Kindes er ein Bild malt, lacht.",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(87,"Der Affe, ein Bild von dessen Kind er malt, lacht.",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(88,"Der Affe, ein Bild dessen Kindes er malt, lacht.",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(89,"Der Affe, dessen Kind er ein Bild von malt, lacht.",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
+ts(90,"Der Affe, dessen Kindes er ein Bild malt, lacht.",@root,0,[],_Generated,_GeneratedSoft,'Kapitel 10: Relativsätze').
