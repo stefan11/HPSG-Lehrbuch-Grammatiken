@@ -676,12 +676,20 @@ subj_isect_modifying_particle *>
   rels:hd:arg2:Ind).
 
 % loslachen = beginnen_rel(arg1:h1), h1:lachen(x)
+%
+% Iteration scheint prinzipiell möglich:
+%
+% weil er losvorschläft
+%
+% los kann an Verben, die eine NP verlangen und dann beliebig viele Partikeln.
 subj_less_scopal_modifying_particle *>
- (%modifying_particle & scopal_v_modifier_word & saturated_word
+ (%modifying_particle & non_scopal_le & ltop_lbl_le & v_modifier_word & saturated_word
   synsem:loc:(cat:head:(subj:[],
-                        mod:loc:cat:arg_st:append(list_of_complex_forming_arguments,[@np_str])),
+                        mod:loc:(cat:arg_st:append(list_of_complex_forming_arguments,[@np_str]),
+                                 cont:ltop:VLTop)),
               cont:ind:Event),
-  rels:hd:arg0:Event).
+  rels:[(arg0:Event,
+         arg1:VLTop)]).
 
 % vorvorschlafen = vor_rel(arg1:h1), h1:vor_rel(arg1:h2), h2:schlafen(x)
 % Anders als los und herum verbindet sich vor auch mit mehrstelligen Verben.

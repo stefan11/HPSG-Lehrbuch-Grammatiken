@@ -556,7 +556,8 @@ particle := overt_le & empty_rel_le & simple_word.
 
 modifying_particle           :< particle.
 
-subj_less_scopal_modifying_particle := modifying_particle & scopal_v_modifier_word & saturated_word.
+; Skopus wird direkt gemacht, nicht über HCONS. los = beginnen.
+subj_less_scopal_modifying_particle := modifying_particle & non_scopal_le & ltop_lbl_le & v_modifier_word & saturated_word.
 subj_isect_modifying_particle       := modifying_particle & isect_v_modifier_le & ltop_lbl_le.
 ; vor (= im Voraus): vor-schlafen, vor-vor-schenken
 unrestricted_scopal_modifying_particle := modifying_particle & scopal_v_modifier_word & saturated_word.
