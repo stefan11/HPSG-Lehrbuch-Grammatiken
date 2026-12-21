@@ -496,29 +496,29 @@ ts(296,"Die Aufsätze gelesen wurden in der Speisekammer.",@decl,1,[1],[29],[13]
 ts(297,"Die Aufsätze gelesen wurde.",@decl,0,[],[],[],'Kapitel 16: Passiv + Fernpassiv + Kohärenz + Kongruenz + PVP').
 ts(298,"Den Aufsatz lesen sieht er ihn müssen.",@decl,1,[1],[104],[_G124],'Kapitel 16: Passiv + Fernpassiv + Kohärenz + Kongruenz + PVP').
 ts(299,"Der Aufsatz lesen sieht er ihn müssen.",@decl,0,[],[],[],'Kapitel 16: Passiv + Fernpassiv + Kohärenz + Kongruenz + PVP').
-ts(300,"Das Buch ist zu lesen.",@decl,1,[1],[11],[11],'Kapitel 17: modaler Infinitiv + sein').
-ts(301,"Dem Mann ist zu helfen.",@decl,1,[1],[3],[3],'Kapitel 17: modaler Infinitiv + sein').
-ts(302,"Dem Mann scheint nicht zu helfen zu sein.",@decl,3,[4,4,4],[8,8,8],[5,5,7],'Kapitel 17: modaler Infinitiv + sein').
-ts(303,"Die Frau ist ihm zu helfen.",@decl,0,[],[],[],'Kapitel 17: modaler Infinitiv + sein').
-ts(304,"Die Frau ist das Buch zu lesen.",@decl,0,[],[],[],'Kapitel 17: modaler Infinitiv + sein').
+ts(300,"Das Buch ist zu lesen.",@decl,1,[1],[11],[11],'Kapitel 16: modaler Infinitiv + sein').
+ts(301,"Dem Mann ist zu helfen.",@decl,1,[1],[3],[3],'Kapitel 16: modaler Infinitiv + sein').
+ts(302,"Dem Mann scheint nicht zu helfen zu sein.",@decl,3,[4,4,4],[8,8,8],[5,5,7],'Kapitel 16: modaler Infinitiv + sein').
+ts(303,"Die Frau ist ihm zu helfen.",@decl,0,[],[],[],'Kapitel 16: modaler Infinitiv + sein').
+ts(304,"Die Frau ist das Buch zu lesen.",@decl,0,[],[],[],'Kapitel 16: modaler Infinitiv + sein').
 
 % Wenn die Bedeutung für modales Sein vom Verb abhängt, dann muss das auch für das Partizip so sein.
 % Aicke kennt den Aufsatz, der zu lesen ist.
-ts(305,"Aicke kennt den zu lesenden Aufsatz.",@decl,1,[1],[40],[40],'Kapitel 17: modaler Infinitiv + attributiv').
-ts(306,"Aicke kennt den von ihm zu lesenden Aufsatz.",@decl,1,[1],[20],[20],'Kapitel 17: modaler Infinitiv + attributiv').
-ts(307,"der das Buch zu lesende Mann",@root,0,[],[],[],'Kapitel 17: modaler Infinitiv + attributiv').
-ts(308,"der zu lesen zu habende Roman",@root,0,[],[],[],'Kapitel 17: modaler Infinitiv + attributiv').
-ts(309,"der erzählt zu bekommende Roman",@root,0,[],[],[],'Kapitel 17: modaler Infinitiv + attributiv').
-ts(310,"Der den Aufsatz lesende Affe lacht.",@decl,1,[1],[12],[12],'Kapitel 17: modaler Infinitiv + attributiv').
-ts(311,"Der den Aufsatz lesen wollende Affe lacht.",@decl,1,[1],[12],[12],'Kapitel 17: modaler Infinitiv + attributiv').
-ts(312,"Er hat den Aufsatz zu lesen.",@decl,1,[1],[24],[24],'Kapitel 17: modaler Infinitiv + haben').
-ts(313,"Der Mann hat ihm zu helfen.",@decl,1,[1],[46],[36],'Kapitel 17: modaler Infinitiv + haben').
-ts(314,"Der Frau hat zu helfen.",@decl,0,[],[],[],'Kapitel 17: modaler Infinitiv + haben').
-ts(315,"Dem Mann hat zu grauen.",@decl,1,[1],[3],[3],'Kapitel 17: modaler Infinitiv + haben + subjektloses Prädikat').
-ts(316,"Der Aufsatz hat gelesen zu werden.",@decl,1,[1],[31],[31],'Kapitel 17: modaler Infinitiv + haben + Passiv').
-ts(317,"Das Buch wird zu lesen gehabt.",@decl,0,[],[],[],'Kapitel 17: modaler Infinitiv + haben + Passiv').
-ts(318,"Ihm hat geholfen zu werden.",@decl,1,[1],[13],[13],'Kapitel 17: modaler Infinitiv + haben + Passiv + subjektloses Prädikat').
-ts(319,"dass ihm nicht geholfen zu werden ist",@root,0,[],[],[],'Kapitel 17: modaler Infinitiv + haben + Passiv + subjektloses Prädikat').
+ts(305,"Aicke kennt den zu lesenden Aufsatz.",@decl,1,[1],[40],[40],'Kapitel 16: modaler Infinitiv + attributiv').
+ts(306,"Aicke kennt den von ihm zu lesenden Aufsatz.",@decl,1,[1],[20],[20],'Kapitel 16: modaler Infinitiv + attributiv').
+ts(307,"der das Buch zu lesende Mann",@root,0,[],[],[],'Kapitel 16: modaler Infinitiv + attributiv').
+ts(308,"der zu lesen zu habende Roman",@root,0,[],[],[],'Kapitel 16: modaler Infinitiv + attributiv').
+ts(309,"der erzählt zu bekommende Roman",@root,0,[],[],[],'Kapitel 16: modaler Infinitiv + attributiv').
+ts(310,"Der den Aufsatz lesende Affe lacht.",@decl,1,[1],[12],[12],'Kapitel 16: modaler Infinitiv + attributiv').
+ts(311,"Der den Aufsatz lesen wollende Affe lacht.",@decl,1,[1],[12],[12],'Kapitel 16: modaler Infinitiv + attributiv').
+ts(312,"Er hat den Aufsatz zu lesen.",@decl,1,[1],[24],[24],'Kapitel 16: modaler Infinitiv + haben').
+ts(313,"Der Mann hat ihm zu helfen.",@decl,1,[1],[46],[36],'Kapitel 16: modaler Infinitiv + haben').
+ts(314,"Der Frau hat zu helfen.",@decl,0,[],[],[],'Kapitel 16: modaler Infinitiv + haben').
+ts(315,"Dem Mann hat zu grauen.",@decl,1,[1],[3],[3],'Kapitel 16: modaler Infinitiv + haben + subjektloses Prädikat').
+ts(316,"Der Aufsatz hat gelesen zu werden.",@decl,1,[1],[31],[31],'Kapitel 16: modaler Infinitiv + haben + Passiv').
+ts(317,"Das Buch wird zu lesen gehabt.",@decl,0,[],[],[],'Kapitel 16: modaler Infinitiv + haben + Passiv').
+ts(318,"Ihm hat geholfen zu werden.",@decl,1,[1],[13],[13],'Kapitel 16: modaler Infinitiv + haben + Passiv + subjektloses Prädikat').
+ts(319,"dass ihm nicht geholfen zu werden ist",@root,0,[],[],[],'Kapitel 16: modaler Infinitiv + haben + Passiv + subjektloses Prädikat').
 ts(320,"Dem Mann gelungen wurde nicht.",@decl,0,[],[],[],'Kapitel 16: Passiv + Voranstellung + PVP').
 
 % Realisierung der Passiv-von-Phrase im Aktiv. 
