@@ -85,10 +85,16 @@ cont_path([synsem,loc,cont]).
 liszt_path([rels]).
 hcons_path([hcons]).
 
-% Prüfung der Lexikoneinträge (siehe Kapitel 16):
+% Prüfung der Lexikoneinträge. Geprüft werden die fertigen Einträge, also auch die
+% Ergebnisse von Lexikonregeln. Es werden keine Werte ergänzt.
 %   off   = keine Prüfung
 %   on    = Warnungen, erst nachdem das ganze Lexikon geladen ist
 %   error = Abbruch beim ersten fehlerhaften Eintrag, mit Datei und Zeile des Stammeintrags
+%
+% Format: lexical_valence_check(Auswahlpfad, Auswahltyp, Listenpfad, Prüfung).
+% Geprüft werden nur Einträge, deren Wert am Auswahlpfad vom Auswahltyp oder einem Untertyp
+% ist. Mit [] und bot wird jeder Eintrag geprüft. Prüfung `closed`: Die Liste am Listenpfad
+% muss vollständig geschlossen sein, auch ihr Rest.
 :- ale_flag(lexical_valence_checks,_,error).
 
 % RELS und HCONS müssen geschlossen sein, sonst scheitert die Generierung. rels:hd:R legt nur das
@@ -96,6 +102,8 @@ hcons_path([hcons]).
 lexical_valence_check([],bot,[rels],closed).
 lexical_valence_check([],bot,[hcons],closed).
 
+% lexical_valence_exception(Typ, Listenpfad): Einträge dieses Typs werden für diesen
+% Listenpfad nicht geprüft.
 % Koordination: Ob es einen Quantor und eine qeq-Beschränkung gibt (NPen) oder nicht (Verben), steht
 % erst fest, wenn die Konjunkte bekannt sind (coord_sem).
 lexical_valence_exception(conj_word,[rels]).
