@@ -529,10 +529,13 @@ parser_head_movement_filter(
 
 % lexical_valence_check(Auswahlpfad, Auswahltyp, Listenpfad, Prüfung).
 
-% Als Prüfung sind außerdem `closed` für eine vollständig geschlossene Liste und `first` für ein bereits typmäßig spezifiziertes erstes Element möglich. Es werden ausschließlich Warnungen ausgegeben, keine Werte ergänzt.
+% Als Prüfung sind außerdem `closed` für eine vollständig geschlossene Liste und `first` für ein bereits typmäßig spezifiziertes erstes Element möglich. Es werden keine Werte ergänzt.
 
-
-:- ale_flag(lexical_valence_checks,_,on).
+% Prüfung der Lexikoneinträge:
+%   off   = keine Prüfung
+%   on    = Warnungen, erst nachdem das ganze Lexikon geladen ist
+%   error = Abbruch beim ersten fehlerhaften Eintrag, mit Datei und Zeile des Stammeintrags
+:- ale_flag(lexical_valence_checks,_,error).
 lexical_valence_check([synsem,loc,cat,head],verb,
                      [synsem,loc,cat,da],closed).
 lexical_valence_check([synsem,loc,cat,head],verb,
