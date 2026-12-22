@@ -614,7 +614,7 @@ ts(351,"dass gefetzt und gearbeitet wurde", @root,0,[],[],[],'Kapitel 16: Koordi
 ts(352,"Wurde gearbeitet und gelacht?", @interrog,1,[1],[42],[42],'Kapitel 16: Koordination und Passiv').
 
 
-% Von den Kindern wurde getanzt.
+% Von den Kindern wurde getanzt.      Testsatz 417
 % Von den Schneeflocken wurde getanzt.
 
 % * dass der Aufsatz gelesen zu werden haben wird
@@ -701,3 +701,6 @@ ts(413,"des Gelaches",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morpholo
 ts(414,"die Gelache",@root,0,[],[],[],'Kapitel 18: Morphologie').
 ts(415,"das Gelese",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
 ts(416,"das Vorgeschlafe",@root,1,[],_Generated,_GeneratedSoft,'Kapitel 18: Morphologie').
+
+% Unpersönliches Passiv mit von-PP: Das Agens muss belebt sein (Kaufmann, 1995).
+ts(417,"Von den Kindern wurde getanzt.",@decl,1,[1],_Generated,_GeneratedSoft,'Kapitel 16: Passiv').
