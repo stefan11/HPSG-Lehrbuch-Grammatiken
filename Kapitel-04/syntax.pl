@@ -21,8 +21,8 @@ headed_phrase *>
     head_dtr:head:Head).
 
 head_complement_phrase *>
-   (comps:Subcat,
-    head_dtr:comps:append(Subcat,[NonHeadDtr]),
+   (comps:Comps,
+    head_dtr:comps:append(Comps,[NonHeadDtr]),
     non_head_dtrs:[NonHeadDtr]).
 
 

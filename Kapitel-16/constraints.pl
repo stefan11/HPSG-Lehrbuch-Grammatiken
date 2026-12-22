@@ -185,9 +185,9 @@ last_of(X,L) if
 
 /*
 fun block_subject(+,-,+).
-block_subject([H|T],RestSubcat,Subj) if
+block_subject([H|T],RestComps,Subj) if
    when( T=(e_list;ne_list)
-       , undelayed_block_subject([H|T],RestSubcat,Subj)).
+       , undelayed_block_subject([H|T],RestComps,Subj)).
 
 
 % this case does not arise, since all verbs have at least
@@ -221,9 +221,9 @@ undelayed_block_subject([X|T1],[X|T2],Subj) if block_subject(T1,T2,Subj).
 %
 % Kopf und Kasus werden nur beobachtet, nicht festgelegt.
 fun block_subject(+,-,+).
-block_subject(Subcat,RestSubcat,Subj) if
-   when( Subcat=(e_list;ne_list)
-       , undelayed_block_subject(Subcat,RestSubcat,Subj)).
+block_subject(Comps,RestComps,Subj) if
+   when( Comps=(e_list;ne_list)
+       , undelayed_block_subject(Comps,RestComps,Subj)).
 
 undelayed_block_subject([],[],[]) if true.
 undelayed_block_subject([(H,arg:loc:cat:head:Head)|T],Rest,Subj) if
